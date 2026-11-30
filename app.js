@@ -5,11 +5,25 @@ const COLORS = ['#e63946', '#f4a261', '#2a9d8f', '#457b9d', '#9b5de5', '#06a77d'
 const THINGS = ['🍎', '⭐', '🐥', '🎈', '🐟', '🌸', '🚗', '🍪', '🐞', '🦋'];
 const app = document.getElementById('app');
 
+// Pick the friendliest English voice the device offers (warm, natural, female-sounding voices read best to toddlers).
+const PREFERRED = ['Microsoft Aria', 'Microsoft Jenny', 'Google US English', 'Samantha', 'Ava', 'Allison', 'Karen', 'Moira', 'Zira', 'Natural'];
+let voice = null;
+function pickVoice() {
+  const all = (window.speechSynthesis ? speechSynthesis.getVoices() : []).filter(v => v.lang.startsWith('en'));
+  for (const name of PREFERRED) {
+    const hit = all.find(v => v.name.includes(name));
+    if (hit) return (voice = hit);
+  }
+  voice = all.find(v => v.lang === 'en-US') || all[0] || null;
+}
+if (window.speechSynthesis) { pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
+
 function speak(text) {
   if (!('speechSynthesis' in window)) return;
   speechSynthesis.cancel();
   const u = new SpeechSynthesisUtterance(text);
-  u.rate = 0.8; u.pitch = 1.3; u.lang = 'en-US';
+  if (voice) u.voice = voice;
+  u.lang = 'en-US'; u.rate = 0.75; u.pitch = 1.25; u.volume = 1; // slow, clear and gently bright
   speechSynthesis.speak(u);
 }
 
@@ -30,10 +44,10 @@ function topbar(title, onBack) {
 }
 
 function home() {
-  app.replaceChildren(el('h1', 'title', 'Little Learners'));
+  app.replaceChildren(el('h1', 'hero hello', 'Little Learners'));
   const grid = el('div', 'grid');
-  const numbers = el('button', 'tile', '123');
-  numbers.style.background = '#2a9d8f';
+  const numbers = el('button', 'tile hello', '123');
+  numbers.style.setProperty('--c', '#2a9d8f');
   numbers.onclick = numbersMenu;
   grid.append(numbers);
   app.append(grid);
@@ -46,7 +60,7 @@ function numbersMenu() {
   for (let n = 1; n <= 10; n++) {
     const locked = !unlocked && n > FREE_LIMIT;
     const t = el('button', 'tile' + (locked ? ' locked' : ''), String(n));
-    t.style.background = COLORS[n - 1];
+    t.style.setProperty('--c', COLORS[n - 1]);
     if (locked) t.append(el('span', 'lock', '🔒'));
     t.onclick = () => {
       if (locked) { t.classList.add('shake'); setTimeout(() => t.classList.remove('shake'), 400); return; }
