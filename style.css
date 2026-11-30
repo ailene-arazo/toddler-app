@@ -277,3 +277,10 @@ body[data-theme="space"] .cardlab { color: #fff; } body[data-theme="space"] .spe
 .prow { display: grid; grid-template-columns: 9.5rem 1fr 2.4rem 4.2rem; align-items: center; gap: 10px; background: #fff; border-radius: 14px; padding: 10px 14px; }
 .pname { font-weight: 600; } .ptrack { height: 14px; background: #EFEAE0; border-radius: 999px; overflow: hidden; }
 .pbar { height: 100%; background: var(--meadow); border-radius: 999px; } .pnum { font-weight: 700; text-align: right; } .plvl { font-size: .85rem; opacity: .7; }
+
+/* ---------- Tap to start (unlocks sound on iPad / iPhone) ---------- */
+.startbtn { position: absolute; top: 34%; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 16px;
+  border: 8px solid #fff; border-radius: 999px; padding: 22px 46px 22px 34px; background: var(--meadow); font-weight: 900;
+  font-size: clamp(2rem, 6vw, 3.2rem); box-shadow: 0 10px 0 rgba(46, 58, 89, .2), 0 18px 30px rgba(46, 58, 89, .2); animation: glow 1.6s ease-in-out infinite; }
+.startbtn .ico { width: 60px; height: 60px; fill: var(--ink); }
+.startbtn:active { transform: translateX(-50%) scale(.95); }

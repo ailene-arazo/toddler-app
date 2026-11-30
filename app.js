@@ -65,6 +65,7 @@ try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } ca
 const SILENT_WAV = 'data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=';
 let unlockedAudio = false;
 function unlockAudio() {
+  if (typeof unlockPlayer === 'function') unlockPlayer();
   const c = ctx();
   if (c.state !== 'running') c.resume();
   if (!unlockedAudio) {
@@ -97,6 +98,37 @@ function pump() {
   while (preloading < 4 && preloadQ.length) { preloading++; load(preloadQ.shift()).finally(() => { preloading--; pump(); }); }
 }
 const preload = keys => { preloadQ.push(...keys); pump(); };
+// ---------- iPad / iPhone: play voices and sounds through ONE reused <audio> element ----------
+// Safari only lets an <audio> element play without a tap after it has played once inside a tap. Reusing a
+// single element (unlocked on the "Tap to start" button) is the most reliable way on iOS, and media
+// playback is not muted by Silent mode the way Web Audio is.
+const IS_IOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+const player = new Audio();
+player.setAttribute('playsinline', ''); player.preload = 'auto';
+let playerUnlocked = false;
+// Must be called synchronously inside a tap. Safari marks the element "user-activated" by the play() call
+// itself, so we do not wait for it: later play() calls on the same element are then allowed.
+function unlockPlayer() {
+  if (playerUnlocked) return;
+  playerUnlocked = true;
+  player.muted = true; player.src = 'audio/fec3758308.mp3';
+  const p = player.play();
+  const unmute = () => { player.pause(); player.muted = false; };
+  if (p && p.then) p.then(unmute, () => { playerUnlocked = false; player.muted = false; }); else unmute();
+}
+function playUrl(url, vol = 1) {
+  return new Promise(resolve => {
+    let done = false, timer;
+    const end = () => { if (!done) { done = true; clearTimeout(timer); player.onended = player.onerror = null; resolve(); } };
+    player.onended = end; player.onerror = end;
+    player.muted = false; player.volume = vol; player.src = url;
+    const p = player.play(); if (p && p.catch) p.catch(end);
+    stopCurrent = () => { player.pause(); end(); };
+    // safety net only: end shortly after the clip's real length (or 9 s if unknown)
+    player.onloadedmetadata = () => { clearTimeout(timer); timer = setTimeout(end, (isFinite(player.duration) ? player.duration : 8) * 1000 + 800); };
+    timer = setTimeout(end, 9000);
+  });
+}
 function playBuffer(buf, vol = 1) {
   return new Promise(async resolve => {
     const c = ctx(); if (c.state !== 'running') await c.resume().catch(() => {});
@@ -117,6 +149,7 @@ function say(text, hl) {
     const mine = stopCurrent = end;
     const rec = recs.get(text);
     if (rec) { const a = new Audio(rec); a.onended = end; a.onerror = end; a.play().catch(end); stopCurrent = () => { a.pause(); end(); }; return; }
+    if (IS_IOS && manifest[text]) { await playUrl(manifest[text]); return end(); }   // iOS: media element path
     const buf = await load(text);
     if (fin || stopCurrent !== mine) return end();
     if (buf) { await playBuffer(buf); return end(); }
@@ -129,6 +162,7 @@ function say(text, hl) {
 }
 // Real recorded sounds (animals, instruments). CC0, see sounds/LICENSES.md.
 async function sound(id, vol = 1) {
+  if (IS_IOS) { stopSpeech(); await playUrl(`sounds/${id}.mp3`, vol); return; }
   const buf = await loadFile(`sounds/${id}.mp3`);
   if (!buf) return;
   const c = ctx(); if (c.state !== 'running') await c.resume().catch(() => {});
@@ -900,11 +934,27 @@ function parentMenu() {
     const list = el('div', 'plist');
     list.append(
       button('pbtn', 'This week', progressScreen),
+      button('pbtn', 'Test sound', soundTest),
       button('pbtn', 'Record my voice', recordScreen),
       button('pbtn', 'Privacy', privacyScreen),
       el('p', 'pnote small', `Session timer: ${CONFIG.SESSION_MINUTES} minutes, then Mama Hettie says goodbye. Sounds: CC0 recordings from Freesound via Openverse.`),
     );
     screen('Grown-ups', home, {}, el('div', 'scroll', null, [list]));
+  }, 'grown');
+}
+// Sound check for grown-ups: plays each audio path and shows what the device reports.
+function soundTest() {
+  go(() => {
+    const out = el('pre', 'pnote small'); out.style.whiteSpace = 'pre-wrap';
+    const log = t => { out.textContent += t + String.fromCharCode(10); };
+    const row = el('div', 'plist', null, [
+      button('pbtn', '1. Voice (media player)', () => { unlockAudio(); log('voice...'); playUrl(manifest['Yay!'] || 'audio/fec3758308.mp3').then(() => log('voice finished')); }),
+      button('pbtn', '2. Cow (media player)', () => { unlockAudio(); log('cow...'); playUrl('sounds/cow.mp3').then(() => log('cow finished')); }),
+      button('pbtn', '3. Beep (Web Audio)', () => { unlockAudio(); sfx.win(); log('beep, audio engine: ' + (actx && actx.state)); }),
+      out,
+    ]);
+    log(`device: ${IS_IOS ? 'iPad/iPhone' : 'other'} | audio engine: ${actx ? actx.state : 'not started'} | voices loaded: ${Object.keys(manifest).length}`);
+    screen('Test sound', parentMenu, {}, el('div', 'scroll', null, [row]));
   }, 'grown');
 }
 function progressScreen() {
@@ -972,7 +1022,18 @@ function privacyScreen() {
 }
 
 // ---------- Boot ----------
-home();
+// A big "Tap to start" with Pip: the first tap unlocks sound on every browser (required on iPad/iPhone).
+function startScreen() {
+  go(() => {
+    const s = el('div', 'meadow start');
+    const pip = img(C('pip'), 'pip', 'Pip the lamb');
+    const b = button('startbtn', null, () => { unlockAudio(); home(); setTimeout(() => say(LINES.hello), 150); });
+    b.append(icon('play'), el('span', null, 'Tap to start'));
+    s.append(img('brand/kit/logo/wordmark.svg', 'homelogo', 'Little Lights'), b, pip);
+    app.append(s);
+  });
+}
+startScreen();
 loadRecs().catch(() => {});
 fetch('audio/manifest.json').then(r => r.json()).then(m => {
   manifest = m;
