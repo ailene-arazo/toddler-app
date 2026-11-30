@@ -1,0 +1,22 @@
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; user-select: none; }
+html, body { margin: 0; height: 100%; font-family: "Comic Sans MS", "Chalkboard SE", system-ui, sans-serif; background: #fff4d6; overflow: hidden; }
+#app { height: 100%; display: flex; flex-direction: column; }
+
+.topbar { display: flex; align-items: center; padding: 12px; min-height: 76px; }
+.back { font-size: 2.2rem; width: 64px; height: 64px; border-radius: 50%; border: 0; background: #ffd166; }
+.title { flex: 1; text-align: center; font-size: 2rem; margin: 0; color: #5a3e00; }
+
+.grid { flex: 1; display: grid; gap: 16px; padding: 16px; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); align-content: center; }
+.tile { position: relative; border: 0; border-radius: 28px; font-size: 4rem; font-weight: bold; color: #fff; min-height: 120px; box-shadow: 0 6px 0 rgba(0,0,0,.18); transition: transform .1s; }
+.tile:active { transform: scale(.92); }
+.tile.locked { opacity: .55; }
+.tile .lock { position: absolute; top: 6px; right: 10px; font-size: 1.4rem; }
+.tile .sub { display: block; font-size: 1.1rem; font-weight: normal; }
+
+.stage { flex: 1; display: flex; flex-wrap: wrap; align-content: center; justify-content: center; gap: 12px; padding: 16px; }
+.obj { font-size: 5rem; background: none; border: 0; transition: transform .25s, opacity .25s; }
+.obj.pop { transform: scale(1.6); opacity: .25; }
+.big { text-align: center; font-size: 7rem; margin: 0; color: #e63946; }
+
+.shake { animation: shake .4s; }
+@keyframes shake { 25% { transform: translateX(-10px); } 75% { transform: translateX(10px); } }

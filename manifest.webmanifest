@@ -1,0 +1,10 @@
+{
+  "name": "Little Learners",
+  "short_name": "Learners",
+  "start_url": "./index.html",
+  "display": "fullscreen",
+  "orientation": "any",
+  "background_color": "#fff4d6",
+  "theme_color": "#ffd166",
+  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}
