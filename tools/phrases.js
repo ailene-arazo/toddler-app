@@ -2,7 +2,7 @@
 // key = what app.js passes to say(); text = what the voice actually reads out.
 const fs = require('fs'), path = require('path');
 const src = fs.readFileSync(path.join(__dirname, '..', 'data.js'), 'utf8');
-const D = new Function(src + '; return { LETTERS, FAITH_ABC, CATS, PRAYERS, STORIES };')();
+const D = new Function(src + '; return { LETTERS, FAITH_ABC, CATS, PRAYERS, STORIES, COUNT_THINGS, NUM_WORDS, LINES, PRAISE };')();
 
 const NUM = ['one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'];
 const LET = ['ay', 'bee', 'see', 'dee', 'ee', 'eff', 'gee', 'aitch', 'eye', 'jay', 'kay', 'ell', 'em', 'en', 'oh', 'pee', 'cue', 'are',
@@ -13,8 +13,11 @@ const add = (key, text = key) => { if (!out.has(key)) out.set(key, text); };
 
 NUM.forEach((w, i) => add(String(i + 1), w));
 LET.forEach((w, i) => add(String.fromCharCode(65 + i), w));
-['Great job!', 'Yay!', 'Wonderful!', 'You did it!', 'Try again', 'Ask a grown-up',
-  'Hi! I am Lumi. Let us learn together!', 'Noah took the animals on the ark.'].forEach(p => add(p));
+[...D.PRAISE, ...Object.values(D.LINES)].forEach(p => add(p));
+D.COUNT_THINGS.forEach(t => {
+  add(`How many ${t.w}?`);
+  for (let n = 1; n <= 5; n++) add(`You found ${D.NUM_WORDS[n]} ${t.w}! Yay!`);
+});
 [...D.LETTERS, ...D.FAITH_ABC].forEach(i => add(i.w));
 D.CATS.forEach(c => c.items.forEach(i => {
   add(i.w);

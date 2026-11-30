@@ -160,20 +160,208 @@
   "text": "You did it!"
  },
  {
-  "key": "Try again",
-  "text": "Try again"
+  "key": "Hi! I'm Pip. Let's find out together!",
+  "text": "Hi! I'm Pip. Let's find out together!"
  },
  {
-  "key": "Ask a grown-up",
-  "text": "Ask a grown-up"
+  "key": "Let's learn!",
+  "text": "Let's learn!"
  },
  {
-  "key": "Hi! I am Lumi. Let us learn together!",
-  "text": "Hi! I am Lumi. Let us learn together!"
+  "key": "Let's play!",
+  "text": "Let's play!"
+ },
+ {
+  "key": "Let's talk to God.",
+  "text": "Let's talk to God."
+ },
+ {
+  "key": "Let's try another!",
+  "text": "Let's try another!"
+ },
+ {
+  "key": "Ask a grown-up to open this.",
+  "text": "Ask a grown-up to open this."
  },
  {
   "key": "Noah took the animals on the ark.",
   "text": "Noah took the animals on the ark."
+ },
+ {
+  "key": "Time to snuggle in!",
+  "text": "Time to snuggle in!"
+ },
+ {
+  "key": "Time to rest. See you tomorrow, little light!",
+  "text": "Time to rest. See you tomorrow, little light!"
+ },
+ {
+  "key": "You got three stars! Yay!",
+  "text": "You got three stars! Yay!"
+ },
+ {
+  "key": "Let's find out together!",
+  "text": "Let's find out together!"
+ },
+ {
+  "key": "I'll never forget!",
+  "text": "I'll never forget!"
+ },
+ {
+  "key": "God is with me. ROAR!",
+  "text": "God is with me. ROAR!"
+ },
+ {
+  "key": "Gather round, little listeners.",
+  "text": "Gather round, little listeners."
+ },
+ {
+  "key": "Slow and steady, I'm ready!",
+  "text": "Slow and steady, I'm ready!"
+ },
+ {
+  "key": "How many apples?",
+  "text": "How many apples?"
+ },
+ {
+  "key": "You found one apples! Yay!",
+  "text": "You found one apples! Yay!"
+ },
+ {
+  "key": "You found two apples! Yay!",
+  "text": "You found two apples! Yay!"
+ },
+ {
+  "key": "You found three apples! Yay!",
+  "text": "You found three apples! Yay!"
+ },
+ {
+  "key": "You found four apples! Yay!",
+  "text": "You found four apples! Yay!"
+ },
+ {
+  "key": "You found five apples! Yay!",
+  "text": "You found five apples! Yay!"
+ },
+ {
+  "key": "How many stars?",
+  "text": "How many stars?"
+ },
+ {
+  "key": "You found one stars! Yay!",
+  "text": "You found one stars! Yay!"
+ },
+ {
+  "key": "You found two stars! Yay!",
+  "text": "You found two stars! Yay!"
+ },
+ {
+  "key": "You found three stars! Yay!",
+  "text": "You found three stars! Yay!"
+ },
+ {
+  "key": "You found four stars! Yay!",
+  "text": "You found four stars! Yay!"
+ },
+ {
+  "key": "You found five stars! Yay!",
+  "text": "You found five stars! Yay!"
+ },
+ {
+  "key": "How many ducks?",
+  "text": "How many ducks?"
+ },
+ {
+  "key": "You found one ducks! Yay!",
+  "text": "You found one ducks! Yay!"
+ },
+ {
+  "key": "You found two ducks! Yay!",
+  "text": "You found two ducks! Yay!"
+ },
+ {
+  "key": "You found three ducks! Yay!",
+  "text": "You found three ducks! Yay!"
+ },
+ {
+  "key": "You found four ducks! Yay!",
+  "text": "You found four ducks! Yay!"
+ },
+ {
+  "key": "You found five ducks! Yay!",
+  "text": "You found five ducks! Yay!"
+ },
+ {
+  "key": "How many balloons?",
+  "text": "How many balloons?"
+ },
+ {
+  "key": "You found one balloons! Yay!",
+  "text": "You found one balloons! Yay!"
+ },
+ {
+  "key": "You found two balloons! Yay!",
+  "text": "You found two balloons! Yay!"
+ },
+ {
+  "key": "You found three balloons! Yay!",
+  "text": "You found three balloons! Yay!"
+ },
+ {
+  "key": "You found four balloons! Yay!",
+  "text": "You found four balloons! Yay!"
+ },
+ {
+  "key": "You found five balloons! Yay!",
+  "text": "You found five balloons! Yay!"
+ },
+ {
+  "key": "How many fish?",
+  "text": "How many fish?"
+ },
+ {
+  "key": "You found one fish! Yay!",
+  "text": "You found one fish! Yay!"
+ },
+ {
+  "key": "You found two fish! Yay!",
+  "text": "You found two fish! Yay!"
+ },
+ {
+  "key": "You found three fish! Yay!",
+  "text": "You found three fish! Yay!"
+ },
+ {
+  "key": "You found four fish! Yay!",
+  "text": "You found four fish! Yay!"
+ },
+ {
+  "key": "You found five fish! Yay!",
+  "text": "You found five fish! Yay!"
+ },
+ {
+  "key": "How many flowers?",
+  "text": "How many flowers?"
+ },
+ {
+  "key": "You found one flowers! Yay!",
+  "text": "You found one flowers! Yay!"
+ },
+ {
+  "key": "You found two flowers! Yay!",
+  "text": "You found two flowers! Yay!"
+ },
+ {
+  "key": "You found three flowers! Yay!",
+  "text": "You found three flowers! Yay!"
+ },
+ {
+  "key": "You found four flowers! Yay!",
+  "text": "You found four flowers! Yay!"
+ },
+ {
+  "key": "You found five flowers! Yay!",
+  "text": "You found five flowers! Yay!"
  },
  {
   "key": "Apple",

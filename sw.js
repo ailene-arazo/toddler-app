@@ -1,7 +1,10 @@
-const CACHE = 'little-learners-v4';
+const CACHE = 'little-lights-v1';
+const CAST = ['pip', 'pip-sleepy', 'dovey', 'dovey-pray', 'leo', 'ellie', 'hoot', 'hettie-pray', 'hettie-sleepy', 'chick-sleepy'];
 const FILES = [
-  './', 'index.html', 'style.css', 'data.js', 'app.js', 'manifest.webmanifest', 'Fredoka.ttf',
-  'brand/icon.svg', 'brand/mascot.svg', 'brand/icon-180.png', 'brand/icon-192.png', 'brand/icon-512.png',
+  './', 'index.html', 'style.css', 'data.js', 'app.js', 'manifest.webmanifest',
+  'fonts/Poppins-Regular.ttf', 'fonts/Poppins-Medium.ttf', 'fonts/Poppins-Bold.ttf', 'fonts/Andika-Bold.ttf',
+  'brand/kit/logo/wordmark.svg', 'brand/kit/logo/mark.svg', 'brand/kit/logo/icon-180.png', 'brand/kit/logo/icon-192.png', 'brand/kit/logo/icon-512.png',
+  'brand/kit/world/meadow.svg', 'brand/kit/world/night.svg', ...CAST.map(c => `brand/kit/cast/${c}.svg`),
 ];
 
 self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(CACHE).then(async c => {

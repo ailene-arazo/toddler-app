@@ -1,14 +1,15 @@
 {
-  "name": "Little Learners",
-  "short_name": "Learners",
+  "name": "Little Lights",
+  "short_name": "Little Lights",
+  "description": "Learn · Play · Pray. A gentle toddler app.",
   "start_url": "./index.html",
   "display": "fullscreen",
   "orientation": "any",
-  "background_color": "#fff8ec",
-  "theme_color": "#7b4bd8",
+  "background_color": "#FFF7EA",
+  "theme_color": "#5EC8F2",
   "icons": [
-    { "src": "brand/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
-    { "src": "brand/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" },
-    { "src": "brand/icon.svg", "sizes": "any", "type": "image/svg+xml" }
+    { "src": "brand/kit/logo/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "brand/kit/logo/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" },
+    { "src": "brand/kit/logo/mark.svg", "sizes": "any", "type": "image/svg+xml" }
   ]
 }

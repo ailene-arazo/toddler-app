@@ -1,5 +1,6 @@
 // All learning content lives here so it is easy to edit. w = word, e = emoji, c = colour swatch.
-const COLORS = ['#e63946', '#f4a261', '#2a9d8f', '#457b9d', '#9b5de5', '#06a77d', '#ef476f', '#118ab2', '#fb8500', '#6a4c93'];
+// Brand palette (Little Lights Brand Kit p.6). Ink text on every colour.
+const COLORS = ['#FFC93C', '#5EC8F2', '#6CC04A', '#FF7A59', '#FF8FB1', '#A98BEA', '#FFC93C', '#5EC8F2', '#6CC04A', '#FF7A59'];
 const THINGS = ['🍎', '⭐', '🐥', '🎈', '🐟', '🌸', '🚗', '🍪', '🐞', '🦋'];
 const NOAH = ['🐘', '🦒', '🦁', '🐑', '🐒', '🐢', '🦓', '🐻', '🐊', '🦆'];
 
@@ -46,16 +47,39 @@ const PRAYERS = [
 ];
 
 const STORIES = [
-  { id: 'creation', name: 'Creation', e: '🌍', pages: [
+  { id: 'creation', ref: 'Genesis 1', name: 'Creation', e: '🌍', pages: [
     { s: '🌍', t: 'God made the world.' }, { s: '☀️🌙⭐', t: 'God made the sun and the moon and the stars.' },
     { s: '🐘🐠🦜🌸', t: 'God made the animals and the flowers.' }, { s: '👶👧👦', t: 'God made you and me. God loves us!' }] },
-  { id: 'noah', name: 'Noah', e: '🚢', pages: [
+  { id: 'noah', ref: 'Genesis 6 to 9', name: 'Noah', e: '🚢', pages: [
     { s: '👴🔨🚢', t: 'God told Noah to build a big boat.' }, { s: '🐘🐘🦒🦒🦁🦁', t: 'Noah put two of every animal inside.' },
     { s: '🌧️🌧️🚢🌧️', t: 'It rained and rained and rained.' }, { s: '🌈🚢🕊️', t: 'Then God made a beautiful rainbow.' }] },
-  { id: 'david', name: 'David', e: '🐑', pages: [
+  { id: 'david', ref: '1 Samuel 16 and 17', name: 'David', e: '🐑', pages: [
     { s: '👦🐑🐑', t: 'David was a little shepherd boy.' }, { s: '👦💪', t: 'God helped David to be brave.' },
     { s: '👦🙏', t: 'David was small, but God was with him.' }, { s: '❤️👨‍👩‍👧', t: 'God is with us too!' }] },
-  { id: 'christmas', name: 'Christmas', e: '👶', pages: [
+  { id: 'christmas', ref: 'Luke 2', name: 'Christmas', e: '👶', pages: [
     { s: '👩👨🐴', t: 'Mary and Joseph went to Bethlehem.' }, { s: '👶🌾🐄', t: 'Baby Jesus was born in a manger.' },
     { s: '⭐✨🌟', t: 'A bright star shone in the sky.' }, { s: '👼🎶❤️', t: 'The angels sang! Jesus is God\'s gift of love.' }] },
 ];
+
+// Things to count in the "How many?" game (plural word for the question).
+const COUNT_THINGS = [
+  { e: '🍎', w: 'apples' }, { e: '⭐', w: 'stars' }, { e: '🐥', w: 'ducks' },
+  { e: '🎈', w: 'balloons' }, { e: '🐟', w: 'fish' }, { e: '🌸', w: 'flowers' },
+];
+const NUM_WORDS = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'];
+
+// Every fixed line the app speaks (Brand Kit voice: short, warm, "we" and "let's", never "wrong").
+const LINES = {
+  hello: "Hi! I'm Pip. Let's find out together!",
+  learn: "Let's learn!", play: "Let's play!", pray: "Let's talk to God.",
+  tryAnother: "Let's try another!",
+  locked: 'Ask a grown-up to open this.',
+  noah: 'Noah took the animals on the ark.',
+  snuggle: 'Time to snuggle in!',
+  goodbye: 'Time to rest. See you tomorrow, little light!',
+  stars: 'You got three stars! Yay!',
+  pip: "Let's find out together!", ellie: "I'll never forget!", leo: 'God is with me. ROAR!',
+  dovey: "Let's talk to God.", hoot: 'Gather round, little listeners.', hettie: 'Time to snuggle in!',
+  dusty: "Slow and steady, I'm ready!",
+};
+const PRAISE = ['Great job!', 'Yay!', 'Wonderful!', 'You did it!'];
