@@ -58,21 +58,48 @@ let manifest = {}, voice = null, stopCurrent = () => {};
 const buffers = new Map();
 let actx;
 const ctx = () => (actx = actx || new (window.AudioContext || window.webkitAudioContext)());
+
+// iPad/iPhone Safari: audio stays muted until it is unlocked *synchronously inside* a touch, and Web Audio
+// follows the silent switch unless the page is marked as media playback. Unlock on every touch until it sticks.
+try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch {}
+const SILENT_WAV = 'data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=';
+let unlockedAudio = false;
+function unlockAudio() {
+  const c = ctx();
+  if (c.state !== 'running') c.resume();
+  if (!unlockedAudio) {
+    const b = c.createBuffer(1, 1, 22050), s = c.createBufferSource();   // a silent blip starts the engine
+    s.buffer = b; s.connect(c.destination); s.start(0);
+    const a = new Audio(SILENT_WAV); a.setAttribute('playsinline', ''); a.play().catch(() => {}); // media channel: ignore silent switch
+  }
+  if (c.state === 'running') unlockedAudio = true;
+}
+['touchstart', 'touchend', 'pointerdown', 'click', 'keydown'].forEach(ev => document.addEventListener(ev, unlockAudio, { capture: true, passive: true }));
+// iOS suspends ("interrupted") audio when the app goes to the background; wake it again on return.
+document.addEventListener('visibilitychange', () => { if (!document.hidden && actx && actx.state !== 'running') actx.resume().catch(() => {}); });
 function pickVoice() {
   const all = (window.speechSynthesis ? speechSynthesis.getVoices() : []).filter(v => v.lang.startsWith('en'));
   voice = all.find(v => /Aria|Jenny|Samantha|Google US/.test(v.name)) || all.find(v => v.lang === 'en-US') || all[0] || null;
 }
 if (window.speechSynthesis) { pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
 
+// Callback form of decodeAudioData: older iPad Safari does not return a promise from it.
+const decode = b => new Promise((ok, no) => { try { const p = ctx().decodeAudioData(b, ok, no); if (p && p.then) p.then(ok, no); } catch (e) { no(e); } });
 function loadFile(url) {
-  if (!buffers.has(url)) buffers.set(url, fetch(url).then(r => r.ok ? r.arrayBuffer() : Promise.reject()).then(b => ctx().decodeAudioData(b)).catch(() => null));
+  if (!buffers.has(url)) buffers.set(url, fetch(url).then(r => r.ok ? r.arrayBuffer() : Promise.reject()).then(decode).catch(() => { buffers.delete(url); return null; }));
   return buffers.get(url);
 }
 const load = key => manifest[key] ? loadFile(manifest[key]) : Promise.resolve(null);
-const preload = keys => keys.forEach(k => load(k));
+// Preload a few at a time: decoding hundreds of files at once runs iPads out of audio memory.
+const preloadQ = [];
+let preloading = 0;
+function pump() {
+  while (preloading < 4 && preloadQ.length) { preloading++; load(preloadQ.shift()).finally(() => { preloading--; pump(); }); }
+}
+const preload = keys => { preloadQ.push(...keys); pump(); };
 function playBuffer(buf, vol = 1) {
   return new Promise(async resolve => {
-    const c = ctx(); if (c.state === 'suspended') await c.resume();
+    const c = ctx(); if (c.state !== 'running') await c.resume().catch(() => {});
     const src = c.createBufferSource(), g = c.createGain(); g.gain.value = vol;
     src.buffer = buf; src.connect(g); g.connect(c.destination); src.onended = resolve; src.start();
     stopCurrent = () => { try { src.stop(); } catch {} resolve(); };
@@ -104,7 +131,7 @@ function say(text, hl) {
 async function sound(id, vol = 1) {
   const buf = await loadFile(`sounds/${id}.mp3`);
   if (!buf) return;
-  const c = ctx(); if (c.state === 'suspended') await c.resume();
+  const c = ctx(); if (c.state !== 'running') await c.resume().catch(() => {});
   const src = c.createBufferSource(), g = c.createGain(); g.gain.value = vol;
   src.buffer = buf; src.connect(g); g.connect(c.destination); src.start();
   await new Promise(r => { src.onended = r; setTimeout(r, Math.min(buf.duration, 3.2) * 1000); });
@@ -141,7 +168,7 @@ const wobble = n => { n.classList.remove('wobble'); void n.offsetWidth; n.classL
 const hop = n => { n.classList.remove('hop'); void n.offsetWidth; n.classList.add('hop'); };
 
 document.addEventListener('pointerdown', e => {
-  const t = e.target.closest('button, .tapme'); if (!t || t.closest('.gate, .grownup, .nopop')) return;
+  const t = e.target.closest && e.target.closest('button, .tapme'); if (!t || t.closest('.gate, .grownup, .nopop')) return;
   sfx.pop();
   if (reduceMotion) return;
   for (let i = 0; i < 4; i++) {
@@ -949,8 +976,7 @@ home();
 loadRecs().catch(() => {});
 fetch('audio/manifest.json').then(r => r.json()).then(m => {
   manifest = m;
+  // Only the common lines are decoded ahead of time; everything else decodes on first use (iPad memory).
   preload(Object.keys(m).filter(k => /^(\d+|[A-Z])$/.test(k) || PRAISE.includes(k) || Object.values(LINES).includes(k)));
-  setTimeout(() => preload(Object.keys(m)), 1500);
 }).catch(() => {});
-ANIMALS.forEach(a => setTimeout(() => loadFile(`sounds/${a.s}.mp3`), 2500));
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
