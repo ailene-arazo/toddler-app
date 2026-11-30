@@ -1,5 +1,5 @@
 // Offline cache for Little Lights. Every asset the app uses is listed in assets.json (built by tools/build_assets.js).
-const CACHE = 'little-lights-v2';
+const CACHE = 'little-lights-v3';
 
 self.addEventListener('install', e => {
   self.skipWaiting();
