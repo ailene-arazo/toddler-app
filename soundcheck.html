@@ -6,49 +6,76 @@
 <title>Little Lights: sound check</title>
 <style>
   body { font: 20px/1.4 -apple-system, system-ui, sans-serif; margin: 0; padding: 20px; background: #FFF7EA; color: #2E3A59; }
-  h1 { font-size: 28px; margin: 0 0 14px; }
-  button { display: block; width: 100%; margin: 12px 0; padding: 22px; font-size: 22px; font-weight: 700; border: 0; border-radius: 18px; background: #FFC93C; color: #2E3A59; }
-  pre { white-space: pre-wrap; background: #fff; border-radius: 14px; padding: 14px; font-size: 16px; }
+  h1 { font-size: 30px; margin: 0 0 6px; }
+  .row { display: flex; align-items: center; gap: 12px; margin: 12px 0; }
+  button { flex: 1; padding: 20px; font-size: 22px; font-weight: 700; border: 0; border-radius: 18px; background: #FFC93C; color: #2E3A59; text-align: left; }
+  .res { width: 46%; font-size: 22px; font-weight: 800; }
+  .ok { color: #2F7D32; } .bad { color: #C62828; } .wait { color: #8A6D00; }
+  #info { font-size: 16px; background: #fff; border-radius: 14px; padding: 12px; white-space: pre-wrap; }
 </style>
 </head>
 <body>
 <h1>Sound check</h1>
-<p>Tap each button. Tell us which ones you hear.</p>
-<button id="a">A. Cow sound (plain HTML audio)</button>
-<button id="b">B. Voice "Yay!" (plain HTML audio)</button>
-<button id="c">C. Beep (Web Audio)</button>
-<button id="d">D. Robot voice (speech)</button>
-<pre id="log"></pre>
+<p>Turn the volume up. Tap each yellow button. Each one shows a result in big letters on the right.</p>
+<div class="row"><button data-t="a">A. Cow sound</button><span class="res" id="ra"></span></div>
+<div class="row"><button data-t="b">B. Voice "Yay!"</button><span class="res" id="rb"></span></div>
+<div class="row"><button data-t="c">C. Beep</button><span class="res" id="rc"></span></div>
+<div class="row"><button data-t="d">D. Robot voice</button><span class="res" id="rd"></span></div>
+<div class="row"><button data-t="e">E. Beep (Silent-mode safe)</button><span class="res" id="re"></span></div>
+<div class="row"><button data-t="f">F. Cow (as video)</button><span class="res" id="rf"></span></div>
+<div class="row"><button data-t="r" style="background:#2E3A59;color:#fff">Reset old app storage</button><span class="res" id="rr"></span></div>
+<div id="info"></div>
 <!-- No app code and no offline cache: tests the iPad directly. -->
 <script>
-  const log = t => { document.getElementById('log').textContent += t + '\n'; };
-  log('browser: ' + navigator.userAgent);
-  log('service worker controlling page: ' + !!(navigator.serviceWorker && navigator.serviceWorker.controller));
-  const play = (url, name) => {
-    const a = new Audio(url);
-    a.onplaying = () => log(name + ': playing');
-    a.onended = () => log(name + ': ended');
-    a.onerror = () => log(name + ': ERROR code ' + (a.error && a.error.code));
-    a.play().then(() => log(name + ': play() ok'), e => log(name + ': play() refused: ' + e.name + ' ' + e.message));
-  };
-  document.getElementById('a').onclick = () => play('sounds/cow.mp3?nocache=' + Date.now(), 'cow');
-  document.getElementById('b').onclick = () => fetch('audio/manifest.json').then(r => r.json()).then(m => play(m['Yay!'] + '?nocache=' + Date.now(), 'voice'));
+  const $ = id => document.getElementById(id);
+  const show = (k, text, cls) => { const r = $('r' + k); r.textContent = text; r.className = 'res ' + cls; };
+  const info = t => { $('info').textContent += t + '\n'; };
+  info('Safari: ' + (navigator.userAgent.match(/Version\/([\d.]+)/) || [, '?'])[1] + ' | audioSession API: ' + ('audioSession' in navigator) +
+       ' | old app storage active: ' + !!(navigator.serviceWorker && navigator.serviceWorker.controller));
+  const bust = u => u + (u.includes('?') ? '&' : '?') + 'v=' + Date.now();
+
+  function playEl(k, el, url) {
+    show(k, 'loading...', 'wait');
+    el.onplaying = () => show(k, 'PLAYING', 'ok');
+    el.onerror = () => show(k, 'ERROR ' + (el.error ? el.error.code : ''), 'bad');
+    el.src = bust(url);
+    const p = el.play();
+    if (p) p.catch(e => show(k, 'BLOCKED: ' + e.name, 'bad'));
+  }
   let ac;
-  document.getElementById('c').onclick = () => {
+  function beep(k) {
     try {
       ac = ac || new (window.AudioContext || window.webkitAudioContext)();
       ac.resume();
       const o = ac.createOscillator(), g = ac.createGain();
-      g.gain.value = .3; o.frequency.value = 660; o.connect(g); g.connect(ac.destination); o.start(); o.stop(ac.currentTime + .4);
-      setTimeout(() => log('beep: audio engine state = ' + ac.state), 300);
-    } catch (e) { log('beep ERROR ' + e.message); }
+      g.gain.value = .35; o.frequency.value = 660; o.connect(g); g.connect(ac.destination); o.start(); o.stop(ac.currentTime + .5);
+      setTimeout(() => show(k, 'engine: ' + ac.state, ac.state === 'running' ? 'ok' : 'bad'), 250);
+    } catch (e) { show(k, 'ERROR ' + e.message, 'bad'); }
+  }
+  const T = {
+    a: () => playEl('a', new Audio(), 'sounds/cow.mp3'),
+    b: () => fetch('audio/manifest.json').then(r => r.json()).then(m => playEl('b', new Audio(), m['Yay!'])),
+    c: () => beep('c'),
+    d: () => {
+      if (!window.speechSynthesis) return show('d', 'not available', 'bad');
+      const u = new SpeechSynthesisUtterance('Hello! This is a sound test.');
+      u.onstart = () => show('d', 'SPEAKING', 'ok'); u.onerror = e => show('d', 'error ' + e.error, 'bad');
+      speechSynthesis.speak(u);
+    },
+    e: () => {   // ask iOS to treat this page like a music player, which ignores Silent mode
+      try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) {}
+      const s = new Audio(bust('sounds/cow.mp3')); s.volume = 0.01; s.play().catch(() => {});
+      setTimeout(() => { s.pause(); beep('e'); }, 120);
+    },
+    f: () => { const v = document.createElement('video'); v.setAttribute('playsinline', ''); v.style.display = 'none'; document.body.append(v); playEl('f', v, 'sounds/cow.mp3'); },
+    r: async () => {
+      const regs = navigator.serviceWorker ? await navigator.serviceWorker.getRegistrations() : [];
+      for (const r of regs) await r.unregister();
+      if (window.caches) for (const k of await caches.keys()) await caches.delete(k);
+      show('r', 'done, reloading', 'ok'); setTimeout(() => location.reload(), 1000);
+    },
   };
-  document.getElementById('d').onclick = () => {
-    if (!window.speechSynthesis) return log('speech: not available');
-    const u = new SpeechSynthesisUtterance('Hello! This is a sound test.');
-    u.onstart = () => log('speech: started'); u.onerror = e => log('speech: error ' + e.error);
-    speechSynthesis.speak(u);
-  };
+  document.querySelectorAll('button').forEach(b => b.onclick = () => T[b.dataset.t]());
 </script>
 </body>
 </html>

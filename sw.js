@@ -1,5 +1,5 @@
 // Offline cache for Little Lights. Every asset the app uses is listed in assets.json (built by tools/build_assets.js).
-const CACHE = 'little-lights-v6';
+const CACHE = 'little-lights-v7';
 
 self.addEventListener('install', e => {
   self.skipWaiting();
@@ -31,10 +31,9 @@ async function rangeReply(req, res) {
 self.addEventListener('fetch', e => {
   const req = e.request;
   if (req.method !== 'GET' || new URL(req.url).origin !== location.origin) return;
-  if (req.headers.has('range')) {   // audio: network first, cached slice when offline
-    e.respondWith(fetch(req).catch(async () => rangeReply(req, await caches.match(req.url))));
-    return;
-  }
+  // Audio is never routed through the service worker: iPad Safari often refuses to play media that a
+  // service worker answered (even a plain pass-through). The browser loads it directly instead.
+  if (req.headers.has('range') || /\.(mp3|m4a|ogg|wav)(\?|$)/.test(req.url) || req.destination === 'audio') return;
   // Network-first for our own files so updates show up; fall back to the cache when offline.
   e.respondWith(fetch(req).then(r => {
     if (r.status === 200) { const copy = r.clone(); caches.open(CACHE).then(c => c.put(req, copy)); }
