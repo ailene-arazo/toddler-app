@@ -23,6 +23,7 @@
 <div class="row"><button data-t="d">D. Robot voice</button><span class="res" id="rd"></span></div>
 <div class="row"><button data-t="e">E. Beep (Silent-mode safe)</button><span class="res" id="re"></span></div>
 <div class="row"><button data-t="f">F. Cow (as video)</button><span class="res" id="rf"></span></div>
+<div class="row"><button data-t="g">G. Loud 3-second tone (WAV)</button><span class="res" id="rg"></span></div>
 <div class="row"><button data-t="r" style="background:#2E3A59;color:#fff">Reset old app storage</button><span class="res" id="rr"></span></div>
 <div id="info"></div>
 <!-- No app code and no offline cache: tests the iPad directly. -->
@@ -31,7 +32,7 @@
   const show = (k, text, cls) => { const r = $('r' + k); r.textContent = text; r.className = 'res ' + cls; };
   const info = t => { $('info').textContent += t + '\n'; };
   info('Safari: ' + (navigator.userAgent.match(/Version\/([\d.]+)/) || [, '?'])[1] + ' | audioSession API: ' + ('audioSession' in navigator) +
-       ' | old app storage active: ' + !!(navigator.serviceWorker && navigator.serviceWorker.controller));
+       ' | session: ' + (navigator.audioSession ? navigator.audioSession.type : 'n/a') + ' | old app storage active: ' + !!(navigator.serviceWorker && navigator.serviceWorker.controller));
   const bust = u => u + (u.includes('?') ? '&' : '?') + 'v=' + Date.now();
 
   function playEl(k, el, url) {
@@ -54,6 +55,7 @@
   }
   const T = {
     a: () => playEl('a', new Audio(), 'sounds/cow.mp3'),
+    g: () => playEl('g', new Audio(), 'sounds/test-tone.wav'),
     b: () => fetch('audio/manifest.json').then(r => r.json()).then(m => playEl('b', new Audio(), m['Yay!'])),
     c: () => beep('c'),
     d: () => {
