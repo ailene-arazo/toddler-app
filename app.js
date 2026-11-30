@@ -59,23 +59,21 @@ const buffers = new Map();
 let actx;
 const ctx = () => (actx = actx || new (window.AudioContext || window.webkitAudioContext)());
 
-// iPad/iPhone Safari: audio stays muted until it is unlocked *synchronously inside* a touch, and Web Audio
-// follows the silent switch unless the page is marked as media playback. Unlock on every touch until it sticks.
+// iPad/iPhone Safari: audio stays muted until it is unlocked *synchronously inside* a touch.
+// Only touchend/click count as a real gesture on iOS (touchstart does not), so unlock there, once.
 try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch {}
-const SILENT_WAV = 'data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=';
 let unlockedAudio = false;
 function unlockAudio() {
   if (typeof unlockPlayer === 'function') unlockPlayer();
   const c = ctx();
-  if (c.state !== 'running') c.resume();
+  if (c.state !== 'running') c.resume().catch(() => {});
   if (!unlockedAudio) {
     const b = c.createBuffer(1, 1, 22050), s = c.createBufferSource();   // a silent blip starts the engine
     s.buffer = b; s.connect(c.destination); s.start(0);
-    const a = new Audio(SILENT_WAV); a.setAttribute('playsinline', ''); a.play().catch(() => {}); // media channel: ignore silent switch
   }
   if (c.state === 'running') unlockedAudio = true;
 }
-['touchstart', 'touchend', 'pointerdown', 'click', 'keydown'].forEach(ev => document.addEventListener(ev, unlockAudio, { capture: true, passive: true }));
+['touchend', 'click', 'keydown'].forEach(ev => document.addEventListener(ev, unlockAudio, { capture: true, passive: true }));
 // iOS suspends ("interrupted") audio when the app goes to the background; wake it again on return.
 document.addEventListener('visibilitychange', () => { if (!document.hidden && actx && actx.state !== 'running') actx.resume().catch(() => {}); });
 function pickVoice() {
@@ -106,15 +104,15 @@ const IS_IOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platfo
 const player = new Audio();
 player.setAttribute('playsinline', ''); player.preload = 'auto';
 let playerUnlocked = false;
-// Must be called synchronously inside a tap. Safari marks the element "user-activated" by the play() call
-// itself, so we do not wait for it: later play() calls on the same element are then allowed.
+// Must be called synchronously inside a tap. Plays the shortest real clip at volume 0 (NOT muted: muted
+// playback does not count as a user-started sound on iOS). The first real sound then follows straight on.
 function unlockPlayer() {
   if (playerUnlocked) return;
   playerUnlocked = true;
-  player.muted = true; player.src = 'audio/fec3758308.mp3';
+  player.src = 'audio/fec3758308.mp3'; player.volume = 0;
   const p = player.play();
-  const unmute = () => { player.pause(); player.muted = false; };
-  if (p && p.then) p.then(unmute, () => { playerUnlocked = false; player.muted = false; }); else unmute();
+  const done = () => { if (player.src.endsWith('fec3758308.mp3')) player.pause(); player.volume = 1; };
+  if (p && p.then) p.then(done, () => { playerUnlocked = false; player.volume = 1; }); else done();
 }
 function playUrl(url, vol = 1) {
   return new Promise(resolve => {
@@ -945,7 +943,7 @@ function parentMenu() {
 // Sound check for grown-ups: plays each audio path and shows what the device reports.
 function soundTest() {
   go(() => {
-    const out = el('pre', 'pnote small'); out.style.whiteSpace = 'pre-wrap';
+    const out = el('pre', 'pnote'); out.style.cssText = 'white-space:pre-wrap;background:#fff;border-radius:14px;padding:14px;font-size:18px;color:#2E3A59;opacity:1;min-height:6em';
     const log = t => { out.textContent += t + String.fromCharCode(10); };
     const row = el('div', 'plist', null, [
       button('pbtn', '1. Voice (media player)', () => { unlockAudio(); log('voice...'); playUrl(manifest['Yay!'] || 'audio/fec3758308.mp3').then(() => log('voice finished')); }),

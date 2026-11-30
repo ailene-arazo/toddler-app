@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Little Lights: sound check</title>
+<style>
+  body { font: 20px/1.4 -apple-system, system-ui, sans-serif; margin: 0; padding: 20px; background: #FFF7EA; color: #2E3A59; }
+  h1 { font-size: 28px; margin: 0 0 14px; }
+  button { display: block; width: 100%; margin: 12px 0; padding: 22px; font-size: 22px; font-weight: 700; border: 0; border-radius: 18px; background: #FFC93C; color: #2E3A59; }
+  pre { white-space: pre-wrap; background: #fff; border-radius: 14px; padding: 14px; font-size: 16px; }
+</style>
+</head>
+<body>
+<h1>Sound check</h1>
+<p>Tap each button. Tell us which ones you hear.</p>
+<button id="a">A. Cow sound (plain HTML audio)</button>
+<button id="b">B. Voice "Yay!" (plain HTML audio)</button>
+<button id="c">C. Beep (Web Audio)</button>
+<button id="d">D. Robot voice (speech)</button>
+<pre id="log"></pre>
+<!-- No app code and no offline cache: tests the iPad directly. -->
+<script>
+  const log = t => { document.getElementById('log').textContent += t + '\n'; };
+  log('browser: ' + navigator.userAgent);
+  log('service worker controlling page: ' + !!(navigator.serviceWorker && navigator.serviceWorker.controller));
+  const play = (url, name) => {
+    const a = new Audio(url);
+    a.onplaying = () => log(name + ': playing');
+    a.onended = () => log(name + ': ended');
+    a.onerror = () => log(name + ': ERROR code ' + (a.error && a.error.code));
+    a.play().then(() => log(name + ': play() ok'), e => log(name + ': play() refused: ' + e.name + ' ' + e.message));
+  };
+  document.getElementById('a').onclick = () => play('sounds/cow.mp3?nocache=' + Date.now(), 'cow');
+  document.getElementById('b').onclick = () => fetch('audio/manifest.json').then(r => r.json()).then(m => play(m['Yay!'] + '?nocache=' + Date.now(), 'voice'));
+  let ac;
+  document.getElementById('c').onclick = () => {
+    try {
+      ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+      ac.resume();
+      const o = ac.createOscillator(), g = ac.createGain();
+      g.gain.value = .3; o.frequency.value = 660; o.connect(g); g.connect(ac.destination); o.start(); o.stop(ac.currentTime + .4);
+      setTimeout(() => log('beep: audio engine state = ' + ac.state), 300);
+    } catch (e) { log('beep ERROR ' + e.message); }
+  };
+  document.getElementById('d').onclick = () => {
+    if (!window.speechSynthesis) return log('speech: not available');
+    const u = new SpeechSynthesisUtterance('Hello! This is a sound test.');
+    u.onstart = () => log('speech: started'); u.onerror = e => log('speech: error ' + e.error);
+    speechSynthesis.speak(u);
+  };
+</script>
+</body>
+</html>
