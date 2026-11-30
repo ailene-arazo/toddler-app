@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="124pt" height="62pt" viewBox="0 0 124 62" version="1.2">
+<g id="surface1">
+<path style=" stroke:none;fill-rule:evenodd;fill:rgb(100%,100%,100%);fill-opacity:1;" d="M 56 31 C 42 9 22 1 4 5 C 12 11 10 15 16 19 C 22 23 22 29 30 31 C 40 35 48 39 56 39 Z M 56 31 "/>
+<path style=" stroke:none;fill-rule:evenodd;fill:rgb(100%,100%,100%);fill-opacity:1;" d="M 68 31 C 82 9 102 1 120 5 C 112 11 114 15 108 19 C 102 23 102 29 94 31 C 84 35 76 39 68 39 Z M 68 31 "/>
+<path style=" stroke:none;fill-rule:evenodd;fill:rgb(100%,100%,100%);fill-opacity:1;" d="M 70 35 C 70 26.714844 66.417969 20 62 20 C 57.582031 20 54 26.714844 54 35 C 54 43.285156 57.582031 50 62 50 C 66.417969 50 70 43.285156 70 35 "/>
+<path style=" stroke:none;fill-rule:evenodd;fill:rgb(100%,100%,100%);fill-opacity:1;" d="M 68 51 C 68 47.410156 65.3125 44.5 62 44.5 C 58.6875 44.5 56 47.410156 56 51 C 56 54.589844 58.6875 57.5 62 57.5 C 65.3125 57.5 68 54.589844 68 51 "/>
+<path style=" stroke:none;fill-rule:evenodd;fill:rgb(100%,100%,100%);fill-opacity:1;" d="M 56 23 L 68 23 L 62 9 Z M 56 23 "/>
+</g>
+</svg>

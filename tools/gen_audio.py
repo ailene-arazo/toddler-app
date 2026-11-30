@@ -10,14 +10,23 @@ import asyncio, hashlib, json, pathlib, sys
 import edge_tts
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-VOICE = 'en-US-AnaNeural'   # child-like, "cartoon, cute"
-RATE, PITCH = '-6%', '+0Hz'
+# One voice per cast member, following the Brand Kit's voice direction (p.11-14).
+VOICES = {
+    'pip':    ('en-US-AnaNeural', '-4%', '+0Hz'),        # bright, young, slightly breathy
+    'ellie':  ('en-GB-MaisieNeural', '-4%', '+0Hz'),     # cheerful and melodic
+    'leo':    ('en-US-GuyNeural', '-6%', '+6Hz'),         # big, warm, sing-song
+    'dusty':  ('en-US-AndrewNeural', '-14%', '-2Hz'),     # slow, gentle drawl
+    'hoot':   ('en-GB-RyanNeural', '-12%', '-4Hz'),       # cosy, unhurried grandparent
+    'dovey':  ('en-US-AvaNeural', '-14%', '+0Hz'),        # soft, slow and warm
+    'hettie': ('en-GB-SoniaNeural', '-10%', '+0Hz'),      # warm, motherly and calm
+}
 OUT = ROOT / 'audio'
 force = '--force' in sys.argv
 
 
 async def one(sem, item, manifest):
-    name = hashlib.sha1(f"{VOICE}|{RATE}|{item['text']}".encode()).hexdigest()[:10] + '.mp3'
+    voice, rate, pitch = VOICES.get(item.get('voice', 'pip'), VOICES['pip'])
+    name = hashlib.sha1(f"{voice}|{rate}|{pitch}|{item['text']}".encode()).hexdigest()[:10] + '.mp3'
     path = OUT / name
     manifest[item['key']] = 'audio/' + name
     if path.exists() and not force:
@@ -25,7 +34,7 @@ async def one(sem, item, manifest):
     async with sem:
         for attempt in range(4):
             try:
-                await edge_tts.Communicate(item['text'], VOICE, rate=RATE, pitch=PITCH).save(str(path))
+                await edge_tts.Communicate(item['text'], voice, rate=rate, pitch=pitch).save(str(path))
                 return
             except Exception as e:  # network hiccup: retry
                 if attempt == 3:

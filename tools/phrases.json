@@ -1,1186 +1,2652 @@
 [
  {
   "key": "1",
+  "voice": "pip",
   "text": "one"
  },
  {
   "key": "2",
+  "voice": "pip",
   "text": "two"
  },
  {
   "key": "3",
+  "voice": "pip",
   "text": "three"
  },
  {
   "key": "4",
+  "voice": "pip",
   "text": "four"
  },
  {
   "key": "5",
+  "voice": "pip",
   "text": "five"
  },
  {
   "key": "6",
+  "voice": "pip",
   "text": "six"
  },
  {
   "key": "7",
+  "voice": "pip",
   "text": "seven"
  },
  {
   "key": "8",
+  "voice": "pip",
   "text": "eight"
  },
  {
   "key": "9",
+  "voice": "pip",
   "text": "nine"
  },
  {
   "key": "10",
+  "voice": "pip",
   "text": "ten"
  },
  {
   "key": "A",
+  "voice": "ellie",
   "text": "ay"
  },
  {
   "key": "B",
+  "voice": "ellie",
   "text": "bee"
  },
  {
   "key": "C",
+  "voice": "ellie",
   "text": "see"
  },
  {
   "key": "D",
+  "voice": "ellie",
   "text": "dee"
  },
  {
   "key": "E",
+  "voice": "ellie",
   "text": "ee"
  },
  {
   "key": "F",
+  "voice": "ellie",
   "text": "eff"
  },
  {
   "key": "G",
+  "voice": "ellie",
   "text": "gee"
  },
  {
   "key": "H",
+  "voice": "ellie",
   "text": "aitch"
  },
  {
   "key": "I",
+  "voice": "ellie",
   "text": "eye"
  },
  {
   "key": "J",
+  "voice": "ellie",
   "text": "jay"
  },
  {
   "key": "K",
+  "voice": "ellie",
   "text": "kay"
  },
  {
   "key": "L",
+  "voice": "ellie",
   "text": "ell"
  },
  {
   "key": "M",
+  "voice": "ellie",
   "text": "em"
  },
  {
   "key": "N",
+  "voice": "ellie",
   "text": "en"
  },
  {
   "key": "O",
+  "voice": "ellie",
   "text": "oh"
  },
  {
   "key": "P",
+  "voice": "ellie",
   "text": "pee"
  },
  {
   "key": "Q",
+  "voice": "ellie",
   "text": "cue"
  },
  {
   "key": "R",
+  "voice": "ellie",
   "text": "are"
  },
  {
   "key": "S",
+  "voice": "ellie",
   "text": "ess"
  },
  {
   "key": "T",
+  "voice": "ellie",
   "text": "tee"
  },
  {
   "key": "U",
+  "voice": "ellie",
   "text": "you"
  },
  {
   "key": "V",
+  "voice": "ellie",
   "text": "vee"
  },
  {
   "key": "W",
+  "voice": "ellie",
   "text": "double you"
  },
  {
   "key": "X",
+  "voice": "ellie",
   "text": "ex"
  },
  {
   "key": "Y",
+  "voice": "ellie",
   "text": "why"
  },
  {
   "key": "Z",
+  "voice": "ellie",
   "text": "zee"
  },
  {
   "key": "Great job!",
+  "voice": "pip",
   "text": "Great job!"
  },
  {
   "key": "Yay!",
+  "voice": "pip",
   "text": "Yay!"
  },
  {
   "key": "Wonderful!",
+  "voice": "pip",
   "text": "Wonderful!"
  },
  {
   "key": "You did it!",
+  "voice": "pip",
   "text": "You did it!"
  },
  {
+  "key": "Hooray!",
+  "voice": "pip",
+  "text": "Hooray!"
+ },
+ {
   "key": "Hi! I'm Pip. Let's find out together!",
+  "voice": "pip",
   "text": "Hi! I'm Pip. Let's find out together!"
  },
  {
   "key": "Let's learn!",
+  "voice": "pip",
   "text": "Let's learn!"
  },
  {
   "key": "Let's play!",
+  "voice": "pip",
   "text": "Let's play!"
  },
  {
   "key": "Let's talk to God.",
+  "voice": "dovey",
   "text": "Let's talk to God."
  },
  {
   "key": "Let's try another!",
+  "voice": "pip",
   "text": "Let's try another!"
  },
  {
-  "key": "Ask a grown-up to open this.",
-  "text": "Ask a grown-up to open this."
+  "key": "Uh-oh! Let's try that one together.",
+  "voice": "pip",
+  "text": "Uh-oh! Let's try that one together."
  },
  {
   "key": "Noah took the animals on the ark.",
+  "voice": "ellie",
   "text": "Noah took the animals on the ark."
  },
  {
   "key": "Time to snuggle in!",
+  "voice": "hettie",
   "text": "Time to snuggle in!"
  },
  {
   "key": "Time to rest. See you tomorrow, little light!",
+  "voice": "hettie",
   "text": "Time to rest. See you tomorrow, little light!"
  },
  {
   "key": "You got three stars! Yay!",
+  "voice": "pip",
   "text": "You got three stars! Yay!"
  },
  {
+  "key": "You got a sticker!",
+  "voice": "pip",
+  "text": "You got a sticker!"
+ },
+ {
+  "key": "Now let's play!",
+  "voice": "pip",
+  "text": "Now let's play!"
+ },
+ {
+  "key": "Which one is big?",
+  "voice": "leo",
+  "text": "Which one is big?"
+ },
+ {
+  "key": "Which one is small?",
+  "voice": "leo",
+  "text": "Which one is small?"
+ },
+ {
+  "key": "Put the shape in its home.",
+  "voice": "dusty",
+  "text": "Put the shape in its home."
+ },
+ {
+  "key": "Tap to make music!",
+  "voice": "leo",
+  "text": "Tap to make music!"
+ },
+ {
+  "key": "Let's sing!",
+  "voice": "leo",
+  "text": "Let's sing!"
+ },
+ {
+  "key": "Let's breathe with Dovey.",
+  "voice": "dovey",
+  "text": "Let's breathe with Dovey."
+ },
+ {
+  "key": "Breathe in.",
+  "voice": "dovey",
+  "text": "Breathe in."
+ },
+ {
+  "key": "And out.",
+  "voice": "dovey",
+  "text": "And out."
+ },
+ {
+  "key": "Tap the planets in order from the sun!",
+  "voice": "hoot",
+  "text": "Tap the planets in order from the sun!"
+ },
+ {
+  "key": "God made the sun, moon and stars.",
+  "voice": "hoot",
+  "text": "God made the sun, moon and stars."
+ },
+ {
+  "key": "Here are all your stickers!",
+  "voice": "pip",
+  "text": "Here are all your stickers!"
+ },
+ {
+  "key": "Find two the same!",
+  "voice": "ellie",
+  "text": "Find two the same!"
+ },
+ {
   "key": "Let's find out together!",
+  "voice": "pip",
   "text": "Let's find out together!"
  },
  {
   "key": "I'll never forget!",
+  "voice": "ellie",
   "text": "I'll never forget!"
  },
  {
   "key": "God is with me. ROAR!",
+  "voice": "leo",
   "text": "God is with me. ROAR!"
  },
  {
   "key": "Gather round, little listeners.",
+  "voice": "hoot",
   "text": "Gather round, little listeners."
  },
  {
   "key": "Slow and steady, I'm ready!",
+  "voice": "dusty",
   "text": "Slow and steady, I'm ready!"
  },
  {
-  "key": "How many apples?",
-  "text": "How many apples?"
- },
- {
-  "key": "You found one apples! Yay!",
-  "text": "You found one apples! Yay!"
- },
- {
-  "key": "You found two apples! Yay!",
-  "text": "You found two apples! Yay!"
- },
- {
-  "key": "You found three apples! Yay!",
-  "text": "You found three apples! Yay!"
- },
- {
-  "key": "You found four apples! Yay!",
-  "text": "You found four apples! Yay!"
- },
- {
-  "key": "You found five apples! Yay!",
-  "text": "You found five apples! Yay!"
- },
- {
-  "key": "How many stars?",
-  "text": "How many stars?"
- },
- {
-  "key": "You found one stars! Yay!",
-  "text": "You found one stars! Yay!"
- },
- {
-  "key": "You found two stars! Yay!",
-  "text": "You found two stars! Yay!"
- },
- {
-  "key": "You found three stars! Yay!",
-  "text": "You found three stars! Yay!"
- },
- {
-  "key": "You found four stars! Yay!",
-  "text": "You found four stars! Yay!"
- },
- {
-  "key": "You found five stars! Yay!",
-  "text": "You found five stars! Yay!"
- },
- {
-  "key": "How many ducks?",
-  "text": "How many ducks?"
- },
- {
-  "key": "You found one ducks! Yay!",
-  "text": "You found one ducks! Yay!"
- },
- {
-  "key": "You found two ducks! Yay!",
-  "text": "You found two ducks! Yay!"
- },
- {
-  "key": "You found three ducks! Yay!",
-  "text": "You found three ducks! Yay!"
- },
- {
-  "key": "You found four ducks! Yay!",
-  "text": "You found four ducks! Yay!"
- },
- {
-  "key": "You found five ducks! Yay!",
-  "text": "You found five ducks! Yay!"
- },
- {
-  "key": "How many balloons?",
-  "text": "How many balloons?"
- },
- {
-  "key": "You found one balloons! Yay!",
-  "text": "You found one balloons! Yay!"
- },
- {
-  "key": "You found two balloons! Yay!",
-  "text": "You found two balloons! Yay!"
- },
- {
-  "key": "You found three balloons! Yay!",
-  "text": "You found three balloons! Yay!"
- },
- {
-  "key": "You found four balloons! Yay!",
-  "text": "You found four balloons! Yay!"
- },
- {
-  "key": "You found five balloons! Yay!",
-  "text": "You found five balloons! Yay!"
- },
- {
-  "key": "How many fish?",
-  "text": "How many fish?"
- },
- {
-  "key": "You found one fish! Yay!",
-  "text": "You found one fish! Yay!"
- },
- {
-  "key": "You found two fish! Yay!",
-  "text": "You found two fish! Yay!"
- },
- {
-  "key": "You found three fish! Yay!",
-  "text": "You found three fish! Yay!"
- },
- {
-  "key": "You found four fish! Yay!",
-  "text": "You found four fish! Yay!"
- },
- {
-  "key": "You found five fish! Yay!",
-  "text": "You found five fish! Yay!"
- },
- {
-  "key": "How many flowers?",
-  "text": "How many flowers?"
- },
- {
-  "key": "You found one flowers! Yay!",
-  "text": "You found one flowers! Yay!"
- },
- {
-  "key": "You found two flowers! Yay!",
-  "text": "You found two flowers! Yay!"
- },
- {
-  "key": "You found three flowers! Yay!",
-  "text": "You found three flowers! Yay!"
- },
- {
-  "key": "You found four flowers! Yay!",
-  "text": "You found four flowers! Yay!"
- },
- {
-  "key": "You found five flowers! Yay!",
-  "text": "You found five flowers! Yay!"
- },
- {
-  "key": "Apple",
-  "text": "Apple"
- },
- {
-  "key": "Ball",
-  "text": "Ball"
- },
- {
-  "key": "Cat",
-  "text": "Cat"
- },
- {
-  "key": "Dog",
-  "text": "Dog"
- },
- {
-  "key": "Elephant",
-  "text": "Elephant"
- },
- {
-  "key": "Fish",
-  "text": "Fish"
- },
- {
-  "key": "Grapes",
-  "text": "Grapes"
- },
- {
-  "key": "Hat",
-  "text": "Hat"
- },
- {
-  "key": "Ice cream",
-  "text": "Ice cream"
- },
- {
-  "key": "Juice",
-  "text": "Juice"
- },
- {
-  "key": "Kite",
-  "text": "Kite"
- },
- {
-  "key": "Lion",
-  "text": "Lion"
- },
- {
-  "key": "Moon",
-  "text": "Moon"
- },
- {
-  "key": "Nose",
-  "text": "Nose"
- },
- {
-  "key": "Orange",
-  "text": "Orange"
- },
- {
-  "key": "Pig",
-  "text": "Pig"
- },
- {
-  "key": "Queen",
-  "text": "Queen"
- },
- {
-  "key": "Rabbit",
-  "text": "Rabbit"
- },
- {
-  "key": "Sun",
-  "text": "Sun"
- },
- {
-  "key": "Tree",
-  "text": "Tree"
- },
- {
-  "key": "Umbrella",
-  "text": "Umbrella"
- },
- {
-  "key": "Van",
-  "text": "Van"
- },
- {
-  "key": "Water",
-  "text": "Water"
- },
- {
-  "key": "X-ray",
-  "text": "X-ray"
- },
- {
-  "key": "Yellow",
-  "text": "Yellow"
- },
- {
-  "key": "Zebra",
-  "text": "Zebra"
- },
- {
-  "key": "Angel",
-  "text": "Angel"
- },
- {
-  "key": "Bible",
-  "text": "Bible"
- },
- {
-  "key": "Cross",
-  "text": "Cross"
- },
- {
-  "key": "Dove",
-  "text": "Dove"
- },
- {
-  "key": "Easter",
-  "text": "Easter"
- },
- {
-  "key": "Family",
-  "text": "Family"
- },
- {
-  "key": "Gift",
-  "text": "Gift"
- },
- {
-  "key": "Heaven",
-  "text": "Heaven"
- },
- {
-  "key": "Inn",
-  "text": "Inn"
- },
- {
-  "key": "Jesus",
-  "text": "Jesus"
- },
- {
-  "key": "King",
-  "text": "King"
- },
- {
-  "key": "Lamb",
-  "text": "Lamb"
- },
- {
-  "key": "Mary",
-  "text": "Mary"
- },
- {
-  "key": "Noah's ark",
-  "text": "Noah's ark"
- },
- {
-  "key": "Olive branch",
-  "text": "Olive branch"
- },
- {
-  "key": "Prayer",
-  "text": "Prayer"
- },
- {
-  "key": "Quiet time",
-  "text": "Quiet time"
- },
- {
-  "key": "Rainbow",
-  "text": "Rainbow"
- },
- {
-  "key": "Star",
-  "text": "Star"
- },
- {
-  "key": "Thankful",
-  "text": "Thankful"
- },
- {
-  "key": "Us. God loves us",
-  "text": "Us. God loves us"
- },
- {
-  "key": "Vine",
-  "text": "Vine"
- },
- {
-  "key": "Wise men",
-  "text": "Wise men"
- },
- {
-  "key": "Christmas",
-  "text": "Christmas"
- },
- {
-  "key": "Yes. Jesus loves me",
-  "text": "Yes. Jesus loves me"
- },
- {
-  "key": "Zacchaeus",
-  "text": "Zacchaeus"
- },
- {
-  "key": "dog",
-  "text": "dog"
- },
- {
-  "key": "Where is the dog?",
-  "text": "Where is the dog?"
- },
- {
-  "key": "Yes! dog!",
-  "text": "Yes! dog!"
- },
- {
-  "key": "cat",
-  "text": "cat"
- },
- {
-  "key": "Where is the cat?",
-  "text": "Where is the cat?"
- },
- {
-  "key": "Yes! cat!",
-  "text": "Yes! cat!"
- },
- {
   "key": "cow",
+  "voice": "pip",
   "text": "cow"
  },
  {
-  "key": "Where is the cow?",
-  "text": "Where is the cow?"
+  "key": "The cow says moo!",
+  "voice": "pip",
+  "text": "The cow says moo!"
  },
  {
-  "key": "Yes! cow!",
-  "text": "Yes! cow!"
+  "key": "Who says moo?",
+  "voice": "ellie",
+  "text": "Who says moo?"
  },
  {
-  "key": "pig",
-  "text": "pig"
+  "key": "Yes! The cow!",
+  "voice": "ellie",
+  "text": "Yes! The cow!"
  },
  {
-  "key": "Where is the pig?",
-  "text": "Where is the pig?"
+  "key": "dog",
+  "voice": "pip",
+  "text": "dog"
  },
  {
-  "key": "Yes! pig!",
-  "text": "Yes! pig!"
+  "key": "The dog says woof woof!",
+  "voice": "pip",
+  "text": "The dog says woof woof!"
+ },
+ {
+  "key": "Who says woof woof?",
+  "voice": "ellie",
+  "text": "Who says woof woof?"
+ },
+ {
+  "key": "Yes! The dog!",
+  "voice": "ellie",
+  "text": "Yes! The dog!"
+ },
+ {
+  "key": "cat",
+  "voice": "pip",
+  "text": "cat"
+ },
+ {
+  "key": "The cat says meow!",
+  "voice": "pip",
+  "text": "The cat says meow!"
+ },
+ {
+  "key": "Who says meow?",
+  "voice": "ellie",
+  "text": "Who says meow?"
+ },
+ {
+  "key": "Yes! The cat!",
+  "voice": "ellie",
+  "text": "Yes! The cat!"
  },
  {
   "key": "duck",
+  "voice": "pip",
   "text": "duck"
  },
  {
-  "key": "Where is the duck?",
-  "text": "Where is the duck?"
+  "key": "The duck says quack quack!",
+  "voice": "pip",
+  "text": "The duck says quack quack!"
  },
  {
-  "key": "Yes! duck!",
-  "text": "Yes! duck!"
+  "key": "Who says quack quack?",
+  "voice": "ellie",
+  "text": "Who says quack quack?"
  },
  {
-  "key": "horse",
-  "text": "horse"
- },
- {
-  "key": "Where is the horse?",
-  "text": "Where is the horse?"
- },
- {
-  "key": "Yes! horse!",
-  "text": "Yes! horse!"
+  "key": "Yes! The duck!",
+  "voice": "ellie",
+  "text": "Yes! The duck!"
  },
  {
   "key": "sheep",
+  "voice": "pip",
   "text": "sheep"
  },
  {
-  "key": "Where is the sheep?",
-  "text": "Where is the sheep?"
+  "key": "The sheep says baa!",
+  "voice": "pip",
+  "text": "The sheep says baa!"
  },
  {
-  "key": "Yes! sheep!",
-  "text": "Yes! sheep!"
+  "key": "Who says baa?",
+  "voice": "ellie",
+  "text": "Who says baa?"
+ },
+ {
+  "key": "Yes! The sheep!",
+  "voice": "ellie",
+  "text": "Yes! The sheep!"
+ },
+ {
+  "key": "pig",
+  "voice": "pip",
+  "text": "pig"
+ },
+ {
+  "key": "The pig says oink oink!",
+  "voice": "pip",
+  "text": "The pig says oink oink!"
+ },
+ {
+  "key": "Who says oink oink?",
+  "voice": "ellie",
+  "text": "Who says oink oink?"
+ },
+ {
+  "key": "Yes! The pig!",
+  "voice": "ellie",
+  "text": "Yes! The pig!"
+ },
+ {
+  "key": "horse",
+  "voice": "pip",
+  "text": "horse"
+ },
+ {
+  "key": "The horse says neigh!",
+  "voice": "pip",
+  "text": "The horse says neigh!"
+ },
+ {
+  "key": "Who says neigh?",
+  "voice": "ellie",
+  "text": "Who says neigh?"
+ },
+ {
+  "key": "Yes! The horse!",
+  "voice": "ellie",
+  "text": "Yes! The horse!"
  },
  {
   "key": "chicken",
+  "voice": "pip",
   "text": "chicken"
  },
  {
-  "key": "Where is the chicken?",
-  "text": "Where is the chicken?"
+  "key": "The chicken says cluck cluck!",
+  "voice": "pip",
+  "text": "The chicken says cluck cluck!"
  },
  {
-  "key": "Yes! chicken!",
-  "text": "Yes! chicken!"
+  "key": "Who says cluck cluck?",
+  "voice": "ellie",
+  "text": "Who says cluck cluck?"
+ },
+ {
+  "key": "Yes! The chicken!",
+  "voice": "ellie",
+  "text": "Yes! The chicken!"
+ },
+ {
+  "key": "rooster",
+  "voice": "pip",
+  "text": "rooster"
+ },
+ {
+  "key": "The rooster says cock a doodle doo!",
+  "voice": "pip",
+  "text": "The rooster says cock a doodle doo!"
+ },
+ {
+  "key": "Who says cock a doodle doo?",
+  "voice": "ellie",
+  "text": "Who says cock a doodle doo?"
+ },
+ {
+  "key": "Yes! The rooster!",
+  "voice": "ellie",
+  "text": "Yes! The rooster!"
  },
  {
   "key": "lion",
+  "voice": "pip",
   "text": "lion"
  },
  {
-  "key": "Where is the lion?",
-  "text": "Where is the lion?"
+  "key": "The lion says roar!",
+  "voice": "pip",
+  "text": "The lion says roar!"
  },
  {
-  "key": "Yes! lion!",
-  "text": "Yes! lion!"
+  "key": "Who says roar?",
+  "voice": "ellie",
+  "text": "Who says roar?"
+ },
+ {
+  "key": "Yes! The lion!",
+  "voice": "ellie",
+  "text": "Yes! The lion!"
+ },
+ {
+  "key": "elephant",
+  "voice": "pip",
+  "text": "elephant"
+ },
+ {
+  "key": "The elephant says toot toot!",
+  "voice": "pip",
+  "text": "The elephant says toot toot!"
+ },
+ {
+  "key": "Who says toot toot?",
+  "voice": "ellie",
+  "text": "Who says toot toot?"
+ },
+ {
+  "key": "Yes! The elephant!",
+  "voice": "ellie",
+  "text": "Yes! The elephant!"
+ },
+ {
+  "key": "owl",
+  "voice": "pip",
+  "text": "owl"
+ },
+ {
+  "key": "The owl says hoo hoo!",
+  "voice": "pip",
+  "text": "The owl says hoo hoo!"
+ },
+ {
+  "key": "Who says hoo hoo?",
+  "voice": "ellie",
+  "text": "Who says hoo hoo?"
+ },
+ {
+  "key": "Yes! The owl!",
+  "voice": "ellie",
+  "text": "Yes! The owl!"
+ },
+ {
+  "key": "frog",
+  "voice": "pip",
+  "text": "frog"
+ },
+ {
+  "key": "The frog says ribbit!",
+  "voice": "pip",
+  "text": "The frog says ribbit!"
+ },
+ {
+  "key": "Who says ribbit?",
+  "voice": "ellie",
+  "text": "Who says ribbit?"
+ },
+ {
+  "key": "Yes! The frog!",
+  "voice": "ellie",
+  "text": "Yes! The frog!"
+ },
+ {
+  "key": "bird",
+  "voice": "pip",
+  "text": "bird"
+ },
+ {
+  "key": "The bird says tweet tweet!",
+  "voice": "pip",
+  "text": "The bird says tweet tweet!"
+ },
+ {
+  "key": "Who says tweet tweet?",
+  "voice": "ellie",
+  "text": "Who says tweet tweet?"
+ },
+ {
+  "key": "Yes! The bird!",
+  "voice": "ellie",
+  "text": "Yes! The bird!"
+ },
+ {
+  "key": "bee",
+  "voice": "pip",
+  "text": "bee"
+ },
+ {
+  "key": "The bee says buzz!",
+  "voice": "pip",
+  "text": "The bee says buzz!"
+ },
+ {
+  "key": "Who says buzz?",
+  "voice": "ellie",
+  "text": "Who says buzz?"
+ },
+ {
+  "key": "Yes! The bee!",
+  "voice": "ellie",
+  "text": "Yes! The bee!"
+ },
+ {
+  "key": "donkey",
+  "voice": "pip",
+  "text": "donkey"
+ },
+ {
+  "key": "The donkey says hee haw!",
+  "voice": "pip",
+  "text": "The donkey says hee haw!"
+ },
+ {
+  "key": "Who says hee haw?",
+  "voice": "ellie",
+  "text": "Who says hee haw?"
+ },
+ {
+  "key": "Yes! The donkey!",
+  "voice": "ellie",
+  "text": "Yes! The donkey!"
  },
  {
   "key": "monkey",
+  "voice": "pip",
   "text": "monkey"
  },
  {
-  "key": "Where is the monkey?",
-  "text": "Where is the monkey?"
+  "key": "The monkey says ooh ooh ah ah!",
+  "voice": "pip",
+  "text": "The monkey says ooh ooh ah ah!"
  },
  {
-  "key": "Yes! monkey!",
-  "text": "Yes! monkey!"
+  "key": "Who says ooh ooh ah ah?",
+  "voice": "ellie",
+  "text": "Who says ooh ooh ah ah?"
+ },
+ {
+  "key": "Yes! The monkey!",
+  "voice": "ellie",
+  "text": "Yes! The monkey!"
+ },
+ {
+  "key": "goat",
+  "voice": "pip",
+  "text": "goat"
+ },
+ {
+  "key": "The goat says maa!",
+  "voice": "pip",
+  "text": "The goat says maa!"
+ },
+ {
+  "key": "Who says maa?",
+  "voice": "ellie",
+  "text": "Who says maa?"
+ },
+ {
+  "key": "Yes! The goat!",
+  "voice": "ellie",
+  "text": "Yes! The goat!"
+ },
+ {
+  "key": "sun",
+  "voice": "hoot",
+  "text": "sun"
+ },
+ {
+  "key": "The sun keeps us warm.",
+  "voice": "hoot",
+  "text": "The sun keeps us warm."
+ },
+ {
+  "key": "Where is the sun?",
+  "voice": "hoot",
+  "text": "Where is the sun?"
+ },
+ {
+  "key": "Find sun!",
+  "voice": "hoot",
+  "text": "Find sun!"
+ },
+ {
+  "key": "Yes! That's sun!",
+  "voice": "hoot",
+  "text": "Yes! That's sun!"
+ },
+ {
+  "key": "moon",
+  "voice": "hoot",
+  "text": "moon"
+ },
+ {
+  "key": "The moon shines at night.",
+  "voice": "hoot",
+  "text": "The moon shines at night."
+ },
+ {
+  "key": "Where is the moon?",
+  "voice": "hoot",
+  "text": "Where is the moon?"
+ },
+ {
+  "key": "Find moon!",
+  "voice": "hoot",
+  "text": "Find moon!"
+ },
+ {
+  "key": "Yes! That's moon!",
+  "voice": "hoot",
+  "text": "Yes! That's moon!"
+ },
+ {
+  "key": "star",
+  "voice": "hoot",
+  "text": "star"
+ },
+ {
+  "key": "Stars twinkle in the sky.",
+  "voice": "hoot",
+  "text": "Stars twinkle in the sky."
+ },
+ {
+  "key": "Where is the star?",
+  "voice": "hoot",
+  "text": "Where is the star?"
+ },
+ {
+  "key": "Find star!",
+  "voice": "hoot",
+  "text": "Find star!"
+ },
+ {
+  "key": "Yes! That's star!",
+  "voice": "hoot",
+  "text": "Yes! That's star!"
+ },
+ {
+  "key": "Earth",
+  "voice": "hoot",
+  "text": "Earth"
+ },
+ {
+  "key": "Earth is our home.",
+  "voice": "hoot",
+  "text": "Earth is our home."
+ },
+ {
+  "key": "Where is the Earth?",
+  "voice": "hoot",
+  "text": "Where is the Earth?"
+ },
+ {
+  "key": "Find Earth!",
+  "voice": "hoot",
+  "text": "Find Earth!"
+ },
+ {
+  "key": "Yes! That's Earth!",
+  "voice": "hoot",
+  "text": "Yes! That's Earth!"
+ },
+ {
+  "key": "cloud",
+  "voice": "hoot",
+  "text": "cloud"
+ },
+ {
+  "key": "Clouds bring the rain.",
+  "voice": "hoot",
+  "text": "Clouds bring the rain."
+ },
+ {
+  "key": "Where is the cloud?",
+  "voice": "hoot",
+  "text": "Where is the cloud?"
+ },
+ {
+  "key": "Find cloud!",
+  "voice": "hoot",
+  "text": "Find cloud!"
+ },
+ {
+  "key": "Yes! That's cloud!",
+  "voice": "hoot",
+  "text": "Yes! That's cloud!"
+ },
+ {
+  "key": "rainbow",
+  "voice": "hoot",
+  "text": "rainbow"
+ },
+ {
+  "key": "A rainbow comes after rain.",
+  "voice": "hoot",
+  "text": "A rainbow comes after rain."
+ },
+ {
+  "key": "Where is the rainbow?",
+  "voice": "hoot",
+  "text": "Where is the rainbow?"
+ },
+ {
+  "key": "Find rainbow!",
+  "voice": "hoot",
+  "text": "Find rainbow!"
+ },
+ {
+  "key": "Yes! That's rainbow!",
+  "voice": "hoot",
+  "text": "Yes! That's rainbow!"
+ },
+ {
+  "key": "Mercury",
+  "voice": "hoot",
+  "text": "Mercury"
+ },
+ {
+  "key": "Mercury is closest to the sun.",
+  "voice": "hoot",
+  "text": "Mercury is closest to the sun."
+ },
+ {
+  "key": "Where is the Mercury?",
+  "voice": "hoot",
+  "text": "Where is the Mercury?"
+ },
+ {
+  "key": "Find Mercury!",
+  "voice": "hoot",
+  "text": "Find Mercury!"
+ },
+ {
+  "key": "Yes! That's Mercury!",
+  "voice": "hoot",
+  "text": "Yes! That's Mercury!"
+ },
+ {
+  "key": "Venus",
+  "voice": "hoot",
+  "text": "Venus"
+ },
+ {
+  "key": "Venus is very bright.",
+  "voice": "hoot",
+  "text": "Venus is very bright."
+ },
+ {
+  "key": "Where is the Venus?",
+  "voice": "hoot",
+  "text": "Where is the Venus?"
+ },
+ {
+  "key": "Find Venus!",
+  "voice": "hoot",
+  "text": "Find Venus!"
+ },
+ {
+  "key": "Yes! That's Venus!",
+  "voice": "hoot",
+  "text": "Yes! That's Venus!"
+ },
+ {
+  "key": "Mars",
+  "voice": "hoot",
+  "text": "Mars"
+ },
+ {
+  "key": "Mars is the red planet.",
+  "voice": "hoot",
+  "text": "Mars is the red planet."
+ },
+ {
+  "key": "Where is the Mars?",
+  "voice": "hoot",
+  "text": "Where is the Mars?"
+ },
+ {
+  "key": "Find Mars!",
+  "voice": "hoot",
+  "text": "Find Mars!"
+ },
+ {
+  "key": "Yes! That's Mars!",
+  "voice": "hoot",
+  "text": "Yes! That's Mars!"
+ },
+ {
+  "key": "Jupiter",
+  "voice": "hoot",
+  "text": "Jupiter"
+ },
+ {
+  "key": "Jupiter is the biggest planet.",
+  "voice": "hoot",
+  "text": "Jupiter is the biggest planet."
+ },
+ {
+  "key": "Where is the Jupiter?",
+  "voice": "hoot",
+  "text": "Where is the Jupiter?"
+ },
+ {
+  "key": "Find Jupiter!",
+  "voice": "hoot",
+  "text": "Find Jupiter!"
+ },
+ {
+  "key": "Yes! That's Jupiter!",
+  "voice": "hoot",
+  "text": "Yes! That's Jupiter!"
+ },
+ {
+  "key": "Saturn",
+  "voice": "hoot",
+  "text": "Saturn"
+ },
+ {
+  "key": "Saturn has big rings.",
+  "voice": "hoot",
+  "text": "Saturn has big rings."
+ },
+ {
+  "key": "Where is the Saturn?",
+  "voice": "hoot",
+  "text": "Where is the Saturn?"
+ },
+ {
+  "key": "Find Saturn!",
+  "voice": "hoot",
+  "text": "Find Saturn!"
+ },
+ {
+  "key": "Yes! That's Saturn!",
+  "voice": "hoot",
+  "text": "Yes! That's Saturn!"
+ },
+ {
+  "key": "Uranus",
+  "voice": "hoot",
+  "text": "Uranus"
+ },
+ {
+  "key": "Uranus is light blue.",
+  "voice": "hoot",
+  "text": "Uranus is light blue."
+ },
+ {
+  "key": "Where is the Uranus?",
+  "voice": "hoot",
+  "text": "Where is the Uranus?"
+ },
+ {
+  "key": "Find Uranus!",
+  "voice": "hoot",
+  "text": "Find Uranus!"
+ },
+ {
+  "key": "Yes! That's Uranus!",
+  "voice": "hoot",
+  "text": "Yes! That's Uranus!"
+ },
+ {
+  "key": "Neptune",
+  "voice": "hoot",
+  "text": "Neptune"
+ },
+ {
+  "key": "Neptune is far, far away.",
+  "voice": "hoot",
+  "text": "Neptune is far, far away."
+ },
+ {
+  "key": "Where is the Neptune?",
+  "voice": "hoot",
+  "text": "Where is the Neptune?"
+ },
+ {
+  "key": "Find Neptune!",
+  "voice": "hoot",
+  "text": "Find Neptune!"
+ },
+ {
+  "key": "Yes! That's Neptune!",
+  "voice": "hoot",
+  "text": "Yes! That's Neptune!"
+ },
+ {
+  "key": "Find the grey planet!",
+  "voice": "hoot",
+  "text": "Find the grey planet!"
+ },
+ {
+  "key": "Find the yellow planet!",
+  "voice": "hoot",
+  "text": "Find the yellow planet!"
+ },
+ {
+  "key": "Find the blue planet!",
+  "voice": "hoot",
+  "text": "Find the blue planet!"
+ },
+ {
+  "key": "Find the red planet!",
+  "voice": "hoot",
+  "text": "Find the red planet!"
+ },
+ {
+  "key": "Find the orange planet!",
+  "voice": "hoot",
+  "text": "Find the orange planet!"
+ },
+ {
+  "key": "Find the gold planet!",
+  "voice": "hoot",
+  "text": "Find the gold planet!"
+ },
+ {
+  "key": "Find the light blue planet!",
+  "voice": "hoot",
+  "text": "Find the light blue planet!"
+ },
+ {
+  "key": "Find the dark blue planet!",
+  "voice": "hoot",
+  "text": "Find the dark blue planet!"
  },
  {
   "key": "red",
+  "voice": "pip",
   "text": "red"
  },
  {
+  "key": "Find red!",
+  "voice": "pip",
+  "text": "Find red!"
+ },
+ {
+  "key": "Yes! red!",
+  "voice": "pip",
+  "text": "Yes! red!"
+ },
+ {
   "key": "blue",
+  "voice": "pip",
   "text": "blue"
  },
  {
+  "key": "Find blue!",
+  "voice": "pip",
+  "text": "Find blue!"
+ },
+ {
+  "key": "Yes! blue!",
+  "voice": "pip",
+  "text": "Yes! blue!"
+ },
+ {
   "key": "yellow",
+  "voice": "pip",
   "text": "yellow"
  },
  {
+  "key": "Find yellow!",
+  "voice": "pip",
+  "text": "Find yellow!"
+ },
+ {
+  "key": "Yes! yellow!",
+  "voice": "pip",
+  "text": "Yes! yellow!"
+ },
+ {
   "key": "green",
+  "voice": "pip",
   "text": "green"
  },
  {
+  "key": "Find green!",
+  "voice": "pip",
+  "text": "Find green!"
+ },
+ {
+  "key": "Yes! green!",
+  "voice": "pip",
+  "text": "Yes! green!"
+ },
+ {
   "key": "orange",
+  "voice": "pip",
   "text": "orange"
  },
  {
+  "key": "Find orange!",
+  "voice": "pip",
+  "text": "Find orange!"
+ },
+ {
+  "key": "Yes! orange!",
+  "voice": "pip",
+  "text": "Yes! orange!"
+ },
+ {
   "key": "purple",
+  "voice": "pip",
   "text": "purple"
  },
  {
+  "key": "Find purple!",
+  "voice": "pip",
+  "text": "Find purple!"
+ },
+ {
+  "key": "Yes! purple!",
+  "voice": "pip",
+  "text": "Yes! purple!"
+ },
+ {
   "key": "pink",
+  "voice": "pip",
   "text": "pink"
  },
  {
+  "key": "Find pink!",
+  "voice": "pip",
+  "text": "Find pink!"
+ },
+ {
+  "key": "Yes! pink!",
+  "voice": "pip",
+  "text": "Yes! pink!"
+ },
+ {
   "key": "brown",
+  "voice": "pip",
   "text": "brown"
  },
  {
-  "key": "black",
-  "text": "black"
+  "key": "Find brown!",
+  "voice": "pip",
+  "text": "Find brown!"
+ },
+ {
+  "key": "Yes! brown!",
+  "voice": "pip",
+  "text": "Yes! brown!"
  },
  {
   "key": "white",
+  "voice": "pip",
   "text": "white"
  },
  {
+  "key": "Find white!",
+  "voice": "pip",
+  "text": "Find white!"
+ },
+ {
+  "key": "Yes! white!",
+  "voice": "pip",
+  "text": "Yes! white!"
+ },
+ {
+  "key": "circle",
+  "voice": "dusty",
+  "text": "circle"
+ },
+ {
+  "key": "Where does the circle go?",
+  "voice": "dusty",
+  "text": "Where does the circle go?"
+ },
+ {
+  "key": "Yes! The circle!",
+  "voice": "dusty",
+  "text": "Yes! The circle!"
+ },
+ {
+  "key": "square",
+  "voice": "dusty",
+  "text": "square"
+ },
+ {
+  "key": "Where does the square go?",
+  "voice": "dusty",
+  "text": "Where does the square go?"
+ },
+ {
+  "key": "Yes! The square!",
+  "voice": "dusty",
+  "text": "Yes! The square!"
+ },
+ {
+  "key": "triangle",
+  "voice": "dusty",
+  "text": "triangle"
+ },
+ {
+  "key": "Where does the triangle go?",
+  "voice": "dusty",
+  "text": "Where does the triangle go?"
+ },
+ {
+  "key": "Yes! The triangle!",
+  "voice": "dusty",
+  "text": "Yes! The triangle!"
+ },
+ {
+  "key": "Where does the star go?",
+  "voice": "dusty",
+  "text": "Where does the star go?"
+ },
+ {
+  "key": "Yes! The star!",
+  "voice": "dusty",
+  "text": "Yes! The star!"
+ },
+ {
+  "key": "heart",
+  "voice": "dusty",
+  "text": "heart"
+ },
+ {
+  "key": "Where does the heart go?",
+  "voice": "dusty",
+  "text": "Where does the heart go?"
+ },
+ {
+  "key": "Yes! The heart!",
+  "voice": "dusty",
+  "text": "Yes! The heart!"
+ },
+ {
+  "key": "rectangle",
+  "voice": "dusty",
+  "text": "rectangle"
+ },
+ {
+  "key": "Where does the rectangle go?",
+  "voice": "dusty",
+  "text": "Where does the rectangle go?"
+ },
+ {
+  "key": "Yes! The rectangle!",
+  "voice": "dusty",
+  "text": "Yes! The rectangle!"
+ },
+ {
+  "key": "oval",
+  "voice": "dusty",
+  "text": "oval"
+ },
+ {
+  "key": "Where does the oval go?",
+  "voice": "dusty",
+  "text": "Where does the oval go?"
+ },
+ {
+  "key": "Yes! The oval!",
+  "voice": "dusty",
+  "text": "Yes! The oval!"
+ },
+ {
+  "key": "diamond",
+  "voice": "dusty",
+  "text": "diamond"
+ },
+ {
+  "key": "Where does the diamond go?",
+  "voice": "dusty",
+  "text": "Where does the diamond go?"
+ },
+ {
+  "key": "Yes! The diamond!",
+  "voice": "dusty",
+  "text": "Yes! The diamond!"
+ },
+ {
   "key": "apple",
+  "voice": "pip",
   "text": "apple"
  },
  {
   "key": "Where is the apple?",
+  "voice": "ellie",
   "text": "Where is the apple?"
  },
  {
   "key": "Yes! apple!",
+  "voice": "ellie",
   "text": "Yes! apple!"
  },
  {
   "key": "banana",
+  "voice": "pip",
   "text": "banana"
  },
  {
   "key": "Where is the banana?",
+  "voice": "ellie",
   "text": "Where is the banana?"
  },
  {
   "key": "Yes! banana!",
+  "voice": "ellie",
   "text": "Yes! banana!"
  },
  {
   "key": "Where is the orange?",
+  "voice": "ellie",
   "text": "Where is the orange?"
  },
  {
-  "key": "Yes! orange!",
-  "text": "Yes! orange!"
- },
- {
   "key": "grapes",
+  "voice": "pip",
   "text": "grapes"
  },
  {
   "key": "Where is the grapes?",
+  "voice": "ellie",
   "text": "Where is the grapes?"
  },
  {
   "key": "Yes! grapes!",
+  "voice": "ellie",
   "text": "Yes! grapes!"
  },
  {
   "key": "strawberry",
+  "voice": "pip",
   "text": "strawberry"
  },
  {
   "key": "Where is the strawberry?",
+  "voice": "ellie",
   "text": "Where is the strawberry?"
  },
  {
   "key": "Yes! strawberry!",
+  "voice": "ellie",
   "text": "Yes! strawberry!"
  },
  {
   "key": "watermelon",
+  "voice": "pip",
   "text": "watermelon"
  },
  {
   "key": "Where is the watermelon?",
+  "voice": "ellie",
   "text": "Where is the watermelon?"
  },
  {
   "key": "Yes! watermelon!",
+  "voice": "ellie",
   "text": "Yes! watermelon!"
  },
  {
   "key": "pear",
+  "voice": "pip",
   "text": "pear"
  },
  {
   "key": "Where is the pear?",
+  "voice": "ellie",
   "text": "Where is the pear?"
  },
  {
   "key": "Yes! pear!",
+  "voice": "ellie",
   "text": "Yes! pear!"
  },
  {
   "key": "cherries",
+  "voice": "pip",
   "text": "cherries"
  },
  {
   "key": "Where is the cherries?",
+  "voice": "ellie",
   "text": "Where is the cherries?"
  },
  {
   "key": "Yes! cherries!",
+  "voice": "ellie",
   "text": "Yes! cherries!"
  },
  {
-  "key": "lemon",
-  "text": "lemon"
+  "key": "carrot",
+  "voice": "pip",
+  "text": "carrot"
  },
  {
-  "key": "Where is the lemon?",
-  "text": "Where is the lemon?"
+  "key": "Where is the carrot?",
+  "voice": "ellie",
+  "text": "Where is the carrot?"
  },
  {
-  "key": "Yes! lemon!",
-  "text": "Yes! lemon!"
+  "key": "Yes! carrot!",
+  "voice": "ellie",
+  "text": "Yes! carrot!"
  },
  {
-  "key": "pineapple",
-  "text": "pineapple"
+  "key": "bread",
+  "voice": "pip",
+  "text": "bread"
  },
  {
-  "key": "Where is the pineapple?",
-  "text": "Where is the pineapple?"
+  "key": "Where is the bread?",
+  "voice": "ellie",
+  "text": "Where is the bread?"
  },
  {
-  "key": "Yes! pineapple!",
-  "text": "Yes! pineapple!"
+  "key": "Yes! bread!",
+  "voice": "ellie",
+  "text": "Yes! bread!"
  },
  {
-  "key": "eyes",
-  "text": "eyes"
+  "key": "milk",
+  "voice": "pip",
+  "text": "milk"
  },
  {
-  "key": "Where is the eyes?",
-  "text": "Where is the eyes?"
+  "key": "Where is the milk?",
+  "voice": "ellie",
+  "text": "Where is the milk?"
  },
  {
-  "key": "Yes! eyes!",
-  "text": "Yes! eyes!"
+  "key": "Yes! milk!",
+  "voice": "ellie",
+  "text": "Yes! milk!"
  },
  {
-  "key": "ear",
-  "text": "ear"
+  "key": "cookie",
+  "voice": "pip",
+  "text": "cookie"
  },
  {
-  "key": "Where is the ear?",
-  "text": "Where is the ear?"
+  "key": "Where is the cookie?",
+  "voice": "ellie",
+  "text": "Where is the cookie?"
  },
  {
-  "key": "Yes! ear!",
-  "text": "Yes! ear!"
- },
- {
-  "key": "nose",
-  "text": "nose"
- },
- {
-  "key": "Where is the nose?",
-  "text": "Where is the nose?"
- },
- {
-  "key": "Yes! nose!",
-  "text": "Yes! nose!"
- },
- {
-  "key": "mouth",
-  "text": "mouth"
- },
- {
-  "key": "Where is the mouth?",
-  "text": "Where is the mouth?"
- },
- {
-  "key": "Yes! mouth!",
-  "text": "Yes! mouth!"
- },
- {
-  "key": "hand",
-  "text": "hand"
- },
- {
-  "key": "Where is the hand?",
-  "text": "Where is the hand?"
- },
- {
-  "key": "Yes! hand!",
-  "text": "Yes! hand!"
- },
- {
-  "key": "foot",
-  "text": "foot"
- },
- {
-  "key": "Where is the foot?",
-  "text": "Where is the foot?"
- },
- {
-  "key": "Yes! foot!",
-  "text": "Yes! foot!"
- },
- {
-  "key": "tooth",
-  "text": "tooth"
- },
- {
-  "key": "Where is the tooth?",
-  "text": "Where is the tooth?"
- },
- {
-  "key": "Yes! tooth!",
-  "text": "Yes! tooth!"
- },
- {
-  "key": "arm",
-  "text": "arm"
- },
- {
-  "key": "Where is the arm?",
-  "text": "Where is the arm?"
- },
- {
-  "key": "Yes! arm!",
-  "text": "Yes! arm!"
+  "key": "Yes! cookie!",
+  "voice": "ellie",
+  "text": "Yes! cookie!"
  },
  {
   "key": "car",
+  "voice": "pip",
   "text": "car"
  },
  {
   "key": "Where is the car?",
+  "voice": "ellie",
   "text": "Where is the car?"
  },
  {
   "key": "Yes! car!",
+  "voice": "ellie",
   "text": "Yes! car!"
  },
  {
   "key": "bus",
+  "voice": "pip",
   "text": "bus"
  },
  {
   "key": "Where is the bus?",
+  "voice": "ellie",
   "text": "Where is the bus?"
  },
  {
   "key": "Yes! bus!",
+  "voice": "ellie",
   "text": "Yes! bus!"
  },
  {
   "key": "train",
+  "voice": "pip",
   "text": "train"
  },
  {
   "key": "Where is the train?",
+  "voice": "ellie",
   "text": "Where is the train?"
  },
  {
   "key": "Yes! train!",
+  "voice": "ellie",
   "text": "Yes! train!"
  },
  {
   "key": "plane",
+  "voice": "pip",
   "text": "plane"
  },
  {
   "key": "Where is the plane?",
+  "voice": "ellie",
   "text": "Where is the plane?"
  },
  {
   "key": "Yes! plane!",
+  "voice": "ellie",
   "text": "Yes! plane!"
  },
  {
   "key": "boat",
+  "voice": "pip",
   "text": "boat"
  },
  {
   "key": "Where is the boat?",
+  "voice": "ellie",
   "text": "Where is the boat?"
  },
  {
   "key": "Yes! boat!",
+  "voice": "ellie",
   "text": "Yes! boat!"
  },
  {
   "key": "bike",
+  "voice": "pip",
   "text": "bike"
  },
  {
   "key": "Where is the bike?",
+  "voice": "ellie",
   "text": "Where is the bike?"
  },
  {
   "key": "Yes! bike!",
+  "voice": "ellie",
   "text": "Yes! bike!"
  },
  {
   "key": "truck",
+  "voice": "pip",
   "text": "truck"
  },
  {
   "key": "Where is the truck?",
+  "voice": "ellie",
   "text": "Where is the truck?"
  },
  {
   "key": "Yes! truck!",
+  "voice": "ellie",
   "text": "Yes! truck!"
  },
  {
   "key": "helicopter",
+  "voice": "pip",
   "text": "helicopter"
  },
  {
   "key": "Where is the helicopter?",
+  "voice": "ellie",
   "text": "Where is the helicopter?"
  },
  {
   "key": "Yes! helicopter!",
+  "voice": "ellie",
   "text": "Yes! helicopter!"
  },
  {
   "key": "fire truck",
+  "voice": "pip",
   "text": "fire truck"
  },
  {
   "key": "Where is the fire truck?",
+  "voice": "ellie",
   "text": "Where is the fire truck?"
  },
  {
   "key": "Yes! fire truck!",
+  "voice": "ellie",
   "text": "Yes! fire truck!"
  },
  {
   "key": "rocket",
+  "voice": "pip",
   "text": "rocket"
  },
  {
   "key": "Where is the rocket?",
+  "voice": "ellie",
   "text": "Where is the rocket?"
  },
  {
   "key": "Yes! rocket!",
+  "voice": "ellie",
   "text": "Yes! rocket!"
  },
  {
-  "key": "Thank you God for our food. Thank you for mommy and daddy. Amen.",
-  "text": "Thank you God for our food. Thank you for mommy and daddy. Amen."
+  "key": "eyes",
+  "voice": "pip",
+  "text": "eyes"
  },
  {
-  "key": "Dear God, thank you for today. Keep me safe tonight. I love you. Amen.",
-  "text": "Dear God, thank you for today. Keep me safe tonight. I love you. Amen."
+  "key": "Where is the eyes?",
+  "voice": "ellie",
+  "text": "Where is the eyes?"
  },
  {
-  "key": "Good morning God! Thank you for a brand new day. Amen.",
-  "text": "Good morning God! Thank you for a brand new day. Amen."
+  "key": "Yes! eyes!",
+  "voice": "ellie",
+  "text": "Yes! eyes!"
  },
  {
-  "key": "Thank you God for my family, my friends, and all the animals. You made everything. Amen.",
-  "text": "Thank you God for my family, my friends, and all the animals. You made everything. Amen."
+  "key": "Touch your eyes!",
+  "voice": "pip",
+  "text": "Touch your eyes!"
  },
  {
-  "key": "God made the world.",
-  "text": "God made the world."
+  "key": "nose",
+  "voice": "pip",
+  "text": "nose"
  },
  {
-  "key": "God made the sun and the moon and the stars.",
-  "text": "God made the sun and the moon and the stars."
+  "key": "Where is the nose?",
+  "voice": "ellie",
+  "text": "Where is the nose?"
  },
  {
-  "key": "God made the animals and the flowers.",
-  "text": "God made the animals and the flowers."
+  "key": "Yes! nose!",
+  "voice": "ellie",
+  "text": "Yes! nose!"
  },
  {
-  "key": "God made you and me. God loves us!",
-  "text": "God made you and me. God loves us!"
+  "key": "Touch your nose!",
+  "voice": "pip",
+  "text": "Touch your nose!"
  },
  {
-  "key": "God told Noah to build a big boat.",
-  "text": "God told Noah to build a big boat."
+  "key": "mouth",
+  "voice": "pip",
+  "text": "mouth"
  },
  {
-  "key": "Noah put two of every animal inside.",
-  "text": "Noah put two of every animal inside."
+  "key": "Where is the mouth?",
+  "voice": "ellie",
+  "text": "Where is the mouth?"
  },
  {
-  "key": "It rained and rained and rained.",
-  "text": "It rained and rained and rained."
+  "key": "Yes! mouth!",
+  "voice": "ellie",
+  "text": "Yes! mouth!"
  },
  {
-  "key": "Then God made a beautiful rainbow.",
-  "text": "Then God made a beautiful rainbow."
+  "key": "Touch your mouth!",
+  "voice": "pip",
+  "text": "Touch your mouth!"
  },
  {
-  "key": "David was a little shepherd boy.",
-  "text": "David was a little shepherd boy."
+  "key": "ear",
+  "voice": "pip",
+  "text": "ear"
  },
  {
-  "key": "God helped David to be brave.",
-  "text": "God helped David to be brave."
+  "key": "Where is the ear?",
+  "voice": "ellie",
+  "text": "Where is the ear?"
  },
  {
-  "key": "David was small, but God was with him.",
-  "text": "David was small, but God was with him."
+  "key": "Yes! ear!",
+  "voice": "ellie",
+  "text": "Yes! ear!"
  },
  {
-  "key": "God is with us too!",
-  "text": "God is with us too!"
+  "key": "Touch your ear!",
+  "voice": "pip",
+  "text": "Touch your ear!"
  },
  {
-  "key": "Mary and Joseph went to Bethlehem.",
-  "text": "Mary and Joseph went to Bethlehem."
+  "key": "hand",
+  "voice": "pip",
+  "text": "hand"
  },
  {
-  "key": "Baby Jesus was born in a manger.",
-  "text": "Baby Jesus was born in a manger."
+  "key": "Where is the hand?",
+  "voice": "ellie",
+  "text": "Where is the hand?"
  },
  {
-  "key": "A bright star shone in the sky.",
-  "text": "A bright star shone in the sky."
+  "key": "Yes! hand!",
+  "voice": "ellie",
+  "text": "Yes! hand!"
  },
  {
-  "key": "The angels sang! Jesus is God's gift of love.",
-  "text": "The angels sang! Jesus is God's gift of love."
+  "key": "Wave your hand!",
+  "voice": "pip",
+  "text": "Wave your hand!"
+ },
+ {
+  "key": "foot",
+  "voice": "pip",
+  "text": "foot"
+ },
+ {
+  "key": "Where is the foot?",
+  "voice": "ellie",
+  "text": "Where is the foot?"
+ },
+ {
+  "key": "Yes! foot!",
+  "voice": "ellie",
+  "text": "Yes! foot!"
+ },
+ {
+  "key": "Stomp your foot!",
+  "voice": "pip",
+  "text": "Stomp your foot!"
+ },
+ {
+  "key": "tooth",
+  "voice": "pip",
+  "text": "tooth"
+ },
+ {
+  "key": "Where is the tooth?",
+  "voice": "ellie",
+  "text": "Where is the tooth?"
+ },
+ {
+  "key": "Yes! tooth!",
+  "voice": "ellie",
+  "text": "Yes! tooth!"
+ },
+ {
+  "key": "Show your teeth!",
+  "voice": "pip",
+  "text": "Show your teeth!"
+ },
+ {
+  "key": "arm",
+  "voice": "pip",
+  "text": "arm"
+ },
+ {
+  "key": "Where is the arm?",
+  "voice": "ellie",
+  "text": "Where is the arm?"
+ },
+ {
+  "key": "Yes! arm!",
+  "voice": "ellie",
+  "text": "Yes! arm!"
+ },
+ {
+  "key": "Make strong arms!",
+  "voice": "pip",
+  "text": "Make strong arms!"
+ },
+ {
+  "key": "Apple",
+  "voice": "ellie",
+  "text": "Apple"
+ },
+ {
+  "key": "Ball",
+  "voice": "ellie",
+  "text": "Ball"
+ },
+ {
+  "key": "Cat",
+  "voice": "ellie",
+  "text": "Cat"
+ },
+ {
+  "key": "Dog",
+  "voice": "ellie",
+  "text": "Dog"
+ },
+ {
+  "key": "Elephant",
+  "voice": "ellie",
+  "text": "Elephant"
+ },
+ {
+  "key": "Fish",
+  "voice": "ellie",
+  "text": "Fish"
+ },
+ {
+  "key": "Grapes",
+  "voice": "ellie",
+  "text": "Grapes"
+ },
+ {
+  "key": "Horse",
+  "voice": "ellie",
+  "text": "Horse"
+ },
+ {
+  "key": "Ice cream",
+  "voice": "ellie",
+  "text": "Ice cream"
+ },
+ {
+  "key": "Juice",
+  "voice": "ellie",
+  "text": "Juice"
+ },
+ {
+  "key": "Kite",
+  "voice": "ellie",
+  "text": "Kite"
+ },
+ {
+  "key": "Lion",
+  "voice": "ellie",
+  "text": "Lion"
+ },
+ {
+  "key": "Moon",
+  "voice": "ellie",
+  "text": "Moon"
+ },
+ {
+  "key": "Nose",
+  "voice": "ellie",
+  "text": "Nose"
+ },
+ {
+  "key": "Orange",
+  "voice": "ellie",
+  "text": "Orange"
+ },
+ {
+  "key": "Pig",
+  "voice": "ellie",
+  "text": "Pig"
+ },
+ {
+  "key": "Queen",
+  "voice": "ellie",
+  "text": "Queen"
+ },
+ {
+  "key": "Rocket",
+  "voice": "ellie",
+  "text": "Rocket"
+ },
+ {
+  "key": "Sun",
+  "voice": "ellie",
+  "text": "Sun"
+ },
+ {
+  "key": "Train",
+  "voice": "ellie",
+  "text": "Train"
+ },
+ {
+  "key": "Umbrella",
+  "voice": "ellie",
+  "text": "Umbrella"
+ },
+ {
+  "key": "Van",
+  "voice": "ellie",
+  "text": "Van"
+ },
+ {
+  "key": "Watermelon",
+  "voice": "ellie",
+  "text": "Watermelon"
+ },
+ {
+  "key": "Xylophone",
+  "voice": "ellie",
+  "text": "Xylophone"
+ },
+ {
+  "key": "Yellow",
+  "voice": "ellie",
+  "text": "Yellow"
+ },
+ {
+  "key": "Zebra",
+  "voice": "ellie",
+  "text": "Zebra"
+ },
+ {
+  "key": "Angel",
+  "voice": "ellie",
+  "text": "Angel"
+ },
+ {
+  "key": "Bible",
+  "voice": "ellie",
+  "text": "Bible"
+ },
+ {
+  "key": "Cross",
+  "voice": "ellie",
+  "text": "Cross"
+ },
+ {
+  "key": "Dove",
+  "voice": "ellie",
+  "text": "Dove"
+ },
+ {
+  "key": "Easter",
+  "voice": "ellie",
+  "text": "Easter"
+ },
+ {
+  "key": "Family",
+  "voice": "ellie",
+  "text": "Family"
+ },
+ {
+  "key": "Gift",
+  "voice": "ellie",
+  "text": "Gift"
+ },
+ {
+  "key": "Heaven",
+  "voice": "ellie",
+  "text": "Heaven"
+ },
+ {
+  "key": "Inn",
+  "voice": "ellie",
+  "text": "Inn"
+ },
+ {
+  "key": "Jesus",
+  "voice": "ellie",
+  "text": "Jesus"
+ },
+ {
+  "key": "King",
+  "voice": "ellie",
+  "text": "King"
+ },
+ {
+  "key": "Lamb",
+  "voice": "ellie",
+  "text": "Lamb"
+ },
+ {
+  "key": "Mary",
+  "voice": "ellie",
+  "text": "Mary"
+ },
+ {
+  "key": "Noah's ark",
+  "voice": "ellie",
+  "text": "Noah's ark"
+ },
+ {
+  "key": "Olive branch",
+  "voice": "ellie",
+  "text": "Olive branch"
+ },
+ {
+  "key": "Prayer",
+  "voice": "ellie",
+  "text": "Prayer"
+ },
+ {
+  "key": "Quiet time",
+  "voice": "ellie",
+  "text": "Quiet time"
+ },
+ {
+  "key": "Rainbow",
+  "voice": "ellie",
+  "text": "Rainbow"
+ },
+ {
+  "key": "Star",
+  "voice": "ellie",
+  "text": "Star"
+ },
+ {
+  "key": "Thankful",
+  "voice": "ellie",
+  "text": "Thankful"
+ },
+ {
+  "key": "Us. God loves us",
+  "voice": "ellie",
+  "text": "Us. God loves us"
+ },
+ {
+  "key": "Vine",
+  "voice": "ellie",
+  "text": "Vine"
+ },
+ {
+  "key": "Wise men",
+  "voice": "ellie",
+  "text": "Wise men"
+ },
+ {
+  "key": "Christmas",
+  "voice": "ellie",
+  "text": "Christmas"
+ },
+ {
+  "key": "Yes. Jesus loves me",
+  "voice": "ellie",
+  "text": "Yes. Jesus loves me"
+ },
+ {
+  "key": "Zacchaeus",
+  "voice": "ellie",
+  "text": "Zacchaeus"
+ },
+ {
+  "key": "How many apples?",
+  "voice": "pip",
+  "text": "How many apples?"
+ },
+ {
+  "key": "You found one apples! Yay!",
+  "voice": "pip",
+  "text": "You found one apples! Yay!"
+ },
+ {
+  "key": "You found two apples! Yay!",
+  "voice": "pip",
+  "text": "You found two apples! Yay!"
+ },
+ {
+  "key": "You found three apples! Yay!",
+  "voice": "pip",
+  "text": "You found three apples! Yay!"
+ },
+ {
+  "key": "You found four apples! Yay!",
+  "voice": "pip",
+  "text": "You found four apples! Yay!"
+ },
+ {
+  "key": "You found five apples! Yay!",
+  "voice": "pip",
+  "text": "You found five apples! Yay!"
+ },
+ {
+  "key": "How many stars?",
+  "voice": "pip",
+  "text": "How many stars?"
+ },
+ {
+  "key": "You found one stars! Yay!",
+  "voice": "pip",
+  "text": "You found one stars! Yay!"
+ },
+ {
+  "key": "You found two stars! Yay!",
+  "voice": "pip",
+  "text": "You found two stars! Yay!"
+ },
+ {
+  "key": "You found three stars! Yay!",
+  "voice": "pip",
+  "text": "You found three stars! Yay!"
+ },
+ {
+  "key": "You found four stars! Yay!",
+  "voice": "pip",
+  "text": "You found four stars! Yay!"
+ },
+ {
+  "key": "You found five stars! Yay!",
+  "voice": "pip",
+  "text": "You found five stars! Yay!"
+ },
+ {
+  "key": "How many ducks?",
+  "voice": "pip",
+  "text": "How many ducks?"
+ },
+ {
+  "key": "You found one ducks! Yay!",
+  "voice": "pip",
+  "text": "You found one ducks! Yay!"
+ },
+ {
+  "key": "You found two ducks! Yay!",
+  "voice": "pip",
+  "text": "You found two ducks! Yay!"
+ },
+ {
+  "key": "You found three ducks! Yay!",
+  "voice": "pip",
+  "text": "You found three ducks! Yay!"
+ },
+ {
+  "key": "You found four ducks! Yay!",
+  "voice": "pip",
+  "text": "You found four ducks! Yay!"
+ },
+ {
+  "key": "You found five ducks! Yay!",
+  "voice": "pip",
+  "text": "You found five ducks! Yay!"
+ },
+ {
+  "key": "How many balloons?",
+  "voice": "pip",
+  "text": "How many balloons?"
+ },
+ {
+  "key": "You found one balloons! Yay!",
+  "voice": "pip",
+  "text": "You found one balloons! Yay!"
+ },
+ {
+  "key": "You found two balloons! Yay!",
+  "voice": "pip",
+  "text": "You found two balloons! Yay!"
+ },
+ {
+  "key": "You found three balloons! Yay!",
+  "voice": "pip",
+  "text": "You found three balloons! Yay!"
+ },
+ {
+  "key": "You found four balloons! Yay!",
+  "voice": "pip",
+  "text": "You found four balloons! Yay!"
+ },
+ {
+  "key": "You found five balloons! Yay!",
+  "voice": "pip",
+  "text": "You found five balloons! Yay!"
+ },
+ {
+  "key": "How many fish?",
+  "voice": "pip",
+  "text": "How many fish?"
+ },
+ {
+  "key": "You found one fish! Yay!",
+  "voice": "pip",
+  "text": "You found one fish! Yay!"
+ },
+ {
+  "key": "You found two fish! Yay!",
+  "voice": "pip",
+  "text": "You found two fish! Yay!"
+ },
+ {
+  "key": "You found three fish! Yay!",
+  "voice": "pip",
+  "text": "You found three fish! Yay!"
+ },
+ {
+  "key": "You found four fish! Yay!",
+  "voice": "pip",
+  "text": "You found four fish! Yay!"
+ },
+ {
+  "key": "You found five fish! Yay!",
+  "voice": "pip",
+  "text": "You found five fish! Yay!"
+ },
+ {
+  "key": "How many flowers?",
+  "voice": "pip",
+  "text": "How many flowers?"
+ },
+ {
+  "key": "You found one flowers! Yay!",
+  "voice": "pip",
+  "text": "You found one flowers! Yay!"
+ },
+ {
+  "key": "You found two flowers! Yay!",
+  "voice": "pip",
+  "text": "You found two flowers! Yay!"
+ },
+ {
+  "key": "You found three flowers! Yay!",
+  "voice": "pip",
+  "text": "You found three flowers! Yay!"
+ },
+ {
+  "key": "You found four flowers! Yay!",
+  "voice": "pip",
+  "text": "You found four flowers! Yay!"
+ },
+ {
+  "key": "You found five flowers! Yay!",
+  "voice": "pip",
+  "text": "You found five flowers! Yay!"
+ },
+ {
+  "key": "How many strawberries?",
+  "voice": "pip",
+  "text": "How many strawberries?"
+ },
+ {
+  "key": "You found one strawberries! Yay!",
+  "voice": "pip",
+  "text": "You found one strawberries! Yay!"
+ },
+ {
+  "key": "You found two strawberries! Yay!",
+  "voice": "pip",
+  "text": "You found two strawberries! Yay!"
+ },
+ {
+  "key": "You found three strawberries! Yay!",
+  "voice": "pip",
+  "text": "You found three strawberries! Yay!"
+ },
+ {
+  "key": "You found four strawberries! Yay!",
+  "voice": "pip",
+  "text": "You found four strawberries! Yay!"
+ },
+ {
+  "key": "You found five strawberries! Yay!",
+  "voice": "pip",
+  "text": "You found five strawberries! Yay!"
+ },
+ {
+  "key": "How many bees?",
+  "voice": "pip",
+  "text": "How many bees?"
+ },
+ {
+  "key": "You found one bees! Yay!",
+  "voice": "pip",
+  "text": "You found one bees! Yay!"
+ },
+ {
+  "key": "You found two bees! Yay!",
+  "voice": "pip",
+  "text": "You found two bees! Yay!"
+ },
+ {
+  "key": "You found three bees! Yay!",
+  "voice": "pip",
+  "text": "You found three bees! Yay!"
+ },
+ {
+  "key": "You found four bees! Yay!",
+  "voice": "pip",
+  "text": "You found four bees! Yay!"
+ },
+ {
+  "key": "You found five bees! Yay!",
+  "voice": "pip",
+  "text": "You found five bees! Yay!"
  },
  {
   "key": "1 animal!",
+  "voice": "ellie",
   "text": "one animal!"
  },
  {
   "key": "2 animals!",
+  "voice": "ellie",
   "text": "two animals!"
  },
  {
   "key": "3 animals!",
+  "voice": "ellie",
   "text": "three animals!"
  },
  {
   "key": "4 animals!",
+  "voice": "ellie",
   "text": "four animals!"
  },
  {
   "key": "5 animals!",
+  "voice": "ellie",
   "text": "five animals!"
  },
  {
   "key": "6 animals!",
+  "voice": "ellie",
   "text": "six animals!"
  },
  {
   "key": "7 animals!",
+  "voice": "ellie",
   "text": "seven animals!"
  },
  {
   "key": "8 animals!",
+  "voice": "ellie",
   "text": "eight animals!"
  },
  {
   "key": "9 animals!",
+  "voice": "ellie",
   "text": "nine animals!"
  },
  {
   "key": "10 animals!",
+  "voice": "ellie",
   "text": "ten animals!"
+ },
+ {
+  "key": "Yes! The big elephant!",
+  "voice": "leo",
+  "text": "Yes! The big elephant!"
+ },
+ {
+  "key": "Yes! The small elephant!",
+  "voice": "leo",
+  "text": "Yes! The small elephant!"
+ },
+ {
+  "key": "Yes! The big ball!",
+  "voice": "leo",
+  "text": "Yes! The big ball!"
+ },
+ {
+  "key": "Yes! The small ball!",
+  "voice": "leo",
+  "text": "Yes! The small ball!"
+ },
+ {
+  "key": "Yes! The big sun!",
+  "voice": "leo",
+  "text": "Yes! The big sun!"
+ },
+ {
+  "key": "Yes! The small sun!",
+  "voice": "leo",
+  "text": "Yes! The small sun!"
+ },
+ {
+  "key": "Yes! The big apple!",
+  "voice": "leo",
+  "text": "Yes! The big apple!"
+ },
+ {
+  "key": "Yes! The small apple!",
+  "voice": "leo",
+  "text": "Yes! The small apple!"
+ },
+ {
+  "key": "Yes! The big cow!",
+  "voice": "leo",
+  "text": "Yes! The big cow!"
+ },
+ {
+  "key": "Yes! The small cow!",
+  "voice": "leo",
+  "text": "Yes! The small cow!"
+ },
+ {
+  "key": "Yes! The big star!",
+  "voice": "leo",
+  "text": "Yes! The big star!"
+ },
+ {
+  "key": "Yes! The small star!",
+  "voice": "leo",
+  "text": "Yes! The small star!"
+ },
+ {
+  "key": "Yes! The big car!",
+  "voice": "leo",
+  "text": "Yes! The big car!"
+ },
+ {
+  "key": "Yes! The small car!",
+  "voice": "leo",
+  "text": "Yes! The small car!"
+ },
+ {
+  "key": "Yes! The big balloon!",
+  "voice": "leo",
+  "text": "Yes! The big balloon!"
+ },
+ {
+  "key": "Yes! The small balloon!",
+  "voice": "leo",
+  "text": "Yes! The small balloon!"
+ },
+ {
+  "key": "drum",
+  "voice": "leo",
+  "text": "drum"
+ },
+ {
+  "key": "bell",
+  "voice": "leo",
+  "text": "bell"
+ },
+ {
+  "key": "xylophone",
+  "voice": "leo",
+  "text": "xylophone"
+ },
+ {
+  "key": "shaker",
+  "voice": "leo",
+  "text": "shaker"
+ },
+ {
+  "key": "This little light of mine,",
+  "voice": "leo",
+  "text": "This little light of mine,"
+ },
+ {
+  "key": "I'm gonna let it shine.",
+  "voice": "leo",
+  "text": "I'm gonna let it shine."
+ },
+ {
+  "key": "Let it shine, let it shine, let it shine!",
+  "voice": "leo",
+  "text": "Let it shine, let it shine, let it shine!"
+ },
+ {
+  "key": "happy",
+  "voice": "dovey",
+  "text": "happy"
+ },
+ {
+  "key": "I feel happy! Thank you God!",
+  "voice": "dovey",
+  "text": "I feel happy! Thank you God!"
+ },
+ {
+  "key": "Who feels happy?",
+  "voice": "dovey",
+  "text": "Who feels happy?"
+ },
+ {
+  "key": "sad",
+  "voice": "dovey",
+  "text": "sad"
+ },
+ {
+  "key": "When I'm sad, God is with me.",
+  "voice": "dovey",
+  "text": "When I'm sad, God is with me."
+ },
+ {
+  "key": "Who feels sad?",
+  "voice": "dovey",
+  "text": "Who feels sad?"
+ },
+ {
+  "key": "scared",
+  "voice": "dovey",
+  "text": "scared"
+ },
+ {
+  "key": "When I'm scared, God keeps me safe.",
+  "voice": "dovey",
+  "text": "When I'm scared, God keeps me safe."
+ },
+ {
+  "key": "Who feels scared?",
+  "voice": "dovey",
+  "text": "Who feels scared?"
+ },
+ {
+  "key": "calm",
+  "voice": "dovey",
+  "text": "calm"
+ },
+ {
+  "key": "Let's breathe slowly. In, and out.",
+  "voice": "dovey",
+  "text": "Let's breathe slowly. In, and out."
+ },
+ {
+  "key": "Who feels calm?",
+  "voice": "dovey",
+  "text": "Who feels calm?"
+ },
+ {
+  "key": "brave",
+  "voice": "dovey",
+  "text": "brave"
+ },
+ {
+  "key": "God helps me be brave!",
+  "voice": "dovey",
+  "text": "God helps me be brave!"
+ },
+ {
+  "key": "Who feels brave?",
+  "voice": "dovey",
+  "text": "Who feels brave?"
+ },
+ {
+  "key": "Thank you God for our food. Thank you for mommy and daddy. Amen.",
+  "voice": "dovey",
+  "text": "Thank you God for our food. Thank you for mommy and daddy. Amen."
+ },
+ {
+  "key": "Dear God, thank you for today. Keep me safe tonight. I love you. Amen.",
+  "voice": "hettie",
+  "text": "Dear God, thank you for today. Keep me safe tonight. I love you. Amen."
+ },
+ {
+  "key": "Good morning God! Thank you for a brand new day. Amen.",
+  "voice": "dovey",
+  "text": "Good morning God! Thank you for a brand new day. Amen."
+ },
+ {
+  "key": "Thank you God for my family, my friends, and all the animals. You made everything. Amen.",
+  "voice": "dovey",
+  "text": "Thank you God for my family, my friends, and all the animals. You made everything. Amen."
+ },
+ {
+  "key": "Our Father in heaven, hallowed be your name. Your kingdom come, your will be done, on earth as in heaven. Give us today our daily bread. Forgive us our sins, as we forgive those who sin against us. Lead us not into temptation, but deliver us from evil. Amen.",
+  "voice": "dovey",
+  "text": "Our Father in heaven, hallowed be your name. Your kingdom come, your will be done, on earth as in heaven. Give us today our daily bread. Forgive us our sins, as we forgive those who sin against us. Lead us not into temptation, but deliver us from evil. Amen."
+ },
+ {
+  "key": "God made the world.",
+  "voice": "hoot",
+  "text": "God made the world."
+ },
+ {
+  "key": "God made the sun and the moon and the stars.",
+  "voice": "hoot",
+  "text": "God made the sun and the moon and the stars."
+ },
+ {
+  "key": "God made the animals and the flowers.",
+  "voice": "hoot",
+  "text": "God made the animals and the flowers."
+ },
+ {
+  "key": "God made you and me. God loves us!",
+  "voice": "hoot",
+  "text": "God made you and me. God loves us!"
+ },
+ {
+  "key": "God told Noah to build a big boat.",
+  "voice": "hoot",
+  "text": "God told Noah to build a big boat."
+ },
+ {
+  "key": "Noah put two of every animal inside.",
+  "voice": "hoot",
+  "text": "Noah put two of every animal inside."
+ },
+ {
+  "key": "It rained and rained and rained.",
+  "voice": "hoot",
+  "text": "It rained and rained and rained."
+ },
+ {
+  "key": "Then God made a beautiful rainbow.",
+  "voice": "hoot",
+  "text": "Then God made a beautiful rainbow."
+ },
+ {
+  "key": "David was a little shepherd boy.",
+  "voice": "hoot",
+  "text": "David was a little shepherd boy."
+ },
+ {
+  "key": "God helped David to be brave.",
+  "voice": "hoot",
+  "text": "God helped David to be brave."
+ },
+ {
+  "key": "David was small, but God was with him.",
+  "voice": "hoot",
+  "text": "David was small, but God was with him."
+ },
+ {
+  "key": "God is with us too!",
+  "voice": "hoot",
+  "text": "God is with us too!"
+ },
+ {
+  "key": "Mary and Joseph went to Bethlehem.",
+  "voice": "hoot",
+  "text": "Mary and Joseph went to Bethlehem."
+ },
+ {
+  "key": "Baby Jesus was born in a manger.",
+  "voice": "hoot",
+  "text": "Baby Jesus was born in a manger."
+ },
+ {
+  "key": "A bright star shone in the sky.",
+  "voice": "hoot",
+  "text": "A bright star shone in the sky."
+ },
+ {
+  "key": "The angels sang! Jesus is God's gift of love.",
+  "voice": "hoot",
+  "text": "The angels sang! Jesus is God's gift of love."
  }
 ]

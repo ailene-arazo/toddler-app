@@ -20,96 +20,36 @@ SUN, SKY, MEADOW, CORAL, BLOSSOM, LAV, CREAM, INK = '#FFC93C', '#5EC8F2', '#6CC0
 FACE, EYE, MOUTH, TONGUE, CHEEK, BEAK = '#FFFBF3', '#232A45', '#E8473F', '#FF95A8', '#FF8FB1', '#FFB52E'
 
 
-def mix(h, o, t):
-    a = [int(h[i:i + 2], 16) for i in (1, 3, 5)]; b = [int(o[i:i + 2], 16) for i in (1, 3, 5)]
-    return '#%02x%02x%02x' % tuple(round(x + (y - x) * t) for x, y in zip(a, b))
+import sys
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from artlib import Art, mix, rpoly, rrect, heart  # noqa: E402
 
 
-class Art:
-    def __init__(self):
-        self.defs, self.body, self.n = [], [], 0
-
-    def nid(self):
-        self.n += 1
-        return f'k{self.n}'
-
-    def blob(self, cx, cy, rx, ry, fill, rot=0, shade=None, k=.1, hi=True):
-        """Flat ellipse with a soft bottom-right shade crescent and a small top-left sheen."""
-        cid, shade = self.nid(), shade or mix(fill, INK, k)
-        tf = f' transform="rotate({rot} {cx} {cy})"' if rot else ''
-        self.defs.append(f'<clipPath id="{cid}"><ellipse cx="{cx}" cy="{cy}" rx="{rx}" ry="{ry}"{tf}/></clipPath>')
-        m = min(rx, ry)
-        g = (f'<ellipse cx="{cx}" cy="{cy}" rx="{rx}" ry="{ry}" fill="{shade}"/>'
-             f'<ellipse cx="{cx - m * .07:.1f}" cy="{cy - m * .09:.1f}" rx="{rx * .97:.1f}" ry="{ry * .965:.1f}" fill="{fill}"/>')
-        if hi and m > 22:
-            hx, hy = cx - rx * .42, cy - ry * .5
-            g += f'<ellipse cx="{hx:.1f}" cy="{hy:.1f}" rx="{rx * .2:.1f}" ry="{ry * .09:.1f}" fill="#fff" opacity=".42" transform="rotate(-32 {hx:.1f} {hy:.1f})"/>'
-        self.body.append(f'<g clip-path="url(#{cid})"><g{tf}>{g}</g></g>')
-
-    def ell(self, cx, cy, rx, ry, fill, rot=0, extra=''):
-        tf = f' transform="rotate({rot} {cx} {cy})"' if rot else ''
-        self.body.append(f'<ellipse cx="{cx}" cy="{cy}" rx="{rx}" ry="{ry}" fill="{fill}"{tf}{extra}/>')
-
-    def raw(self, s):
-        self.body.append(s)
-
-    def ground(self, cx=200, cy=384, rx=96):
-        self.body.insert(0, f'<ellipse cx="{cx}" cy="{cy}" rx="{rx}" ry="12" fill="{INK}" opacity=".14"/>')
-
-    def face(self, cx, cy, rx, ry, eyes='open', mouth='open', teeth=True, beak=False, panel=True, brows=True,
-             mouth_dy=0, eye_scale=1.0):
-        if panel:
-            self.blob(cx, cy, rx, ry, FACE, shade='#F1E5D2', k=0, hi=False)
-        ey, sp = cy - ry * .1, rx * .4
-        erx, ery = rx * .125 * eye_scale, rx * .175 * eye_scale
-        pos = []
-        for sx in (-1, 1):
-            x = cx + sx * sp
-            pos.append((x, ey, erx, ery))
-            wink = eyes == 'wink' and sx == 1
-            if eyes == 'open' or (eyes == 'wink' and not wink):
-                self.raw(f'<ellipse cx="{x:.1f}" cy="{ey:.1f}" rx="{erx:.1f}" ry="{ery:.1f}" fill="{EYE}"/>'
-                         f'<circle cx="{x - erx * .3:.1f}" cy="{ey - ery * .42:.1f}" r="{erx * .4:.1f}" fill="#fff"/>')
-            else:  # closed, happy curve (praying, sleepy, wink)
-                self.raw(f'<path d="M{x - erx * 1.15:.1f} {ey + ery * .15:.1f} Q{x:.1f} {ey - ery * .95:.1f} {x + erx * 1.15:.1f} {ey + ery * .15:.1f}" '
-                         f'fill="none" stroke="{EYE}" stroke-width="{max(3.5, erx * .5):.1f}" stroke-linecap="round"/>')
-            if brows and eyes != 'closed':
-                self.raw(f'<path d="M{x - erx * 1.15:.1f} {ey - ery * 1.7:.1f} Q{x:.1f} {ey - ery * 2.25:.1f} {x + erx * 1.15:.1f} {ey - ery * 1.7:.1f}" '
-                         f'fill="none" stroke="{EYE}" stroke-width="3.2" stroke-linecap="round" opacity=".85"/>')
-            self.raw(f'<ellipse cx="{cx + sx * rx * .66:.1f}" cy="{ey + ery * 1.45:.1f}" rx="{erx * 1.3:.1f}" ry="{erx * .78:.1f}" fill="{CHEEK}" opacity=".55"/>')
-        my = ey + ery * 1.55 + mouth_dy
-        if beak:
-            w, h = rx * .15, rx * .2
-            by = ey + ery * .95 + mouth_dy
-            self.raw(f'<path d="M{cx - w:.1f} {by:.1f} Q{cx:.1f} {by - h * .35:.1f} {cx + w:.1f} {by:.1f} Q{cx + w * .2:.1f} {by + h:.1f} {cx:.1f} {by + h * 1.05:.1f} '
-                     f'Q{cx - w * .2:.1f} {by + h:.1f} {cx - w:.1f} {by:.1f} Z" fill="{BEAK}"/>')
-            if mouth == 'open':
-                self.raw(f'<path d="M{cx - w * .55:.1f} {by + h * .45:.1f} Q{cx:.1f} {by + h * .62:.1f} {cx + w * .55:.1f} {by + h * .45:.1f}" fill="none" stroke="#C97A12" stroke-width="2" stroke-linecap="round" opacity=".7"/>')
-        elif mouth == 'open':
-            w, h = rx * .25, rx * .27
-            cid = self.nid()
-            d = (f'M{cx - w:.1f} {my:.1f} Q{cx:.1f} {my + w * .12:.1f} {cx + w:.1f} {my:.1f} '
-                 f'C{cx + w * .92:.1f} {my + h * 1.25:.1f} {cx - w * .92:.1f} {my + h * 1.25:.1f} {cx - w:.1f} {my:.1f} Z')
-            self.defs.append(f'<clipPath id="{cid}"><path d="{d}"/></clipPath>')
-            t = (f'<rect x="{cx - w * .3:.1f}" y="{my - 1:.1f}" width="{w * .28:.1f}" height="{h * .3:.1f}" rx="2" fill="#fff"/>'
-                 f'<rect x="{cx + w * .02:.1f}" y="{my - 1:.1f}" width="{w * .28:.1f}" height="{h * .3:.1f}" rx="2" fill="#fff"/>') if teeth else ''
-            self.raw(f'<path d="{d}" fill="{MOUTH}"/><g clip-path="url(#{cid})"><ellipse cx="{cx:.1f}" cy="{my + h * 1.05:.1f}" rx="{w * .62:.1f}" ry="{h * .52:.1f}" fill="{TONGUE}"/>{t}</g>')
-        elif mouth == 'smile':
-            w = rx * .2
-            self.raw(f'<path d="M{cx - w:.1f} {my:.1f} Q{cx:.1f} {my + w * .85:.1f} {cx + w:.1f} {my:.1f}" fill="none" stroke="{MOUTH}" stroke-width="4.5" stroke-linecap="round"/>')
-        elif mouth == 'o':
-            self.raw(f'<ellipse cx="{cx}" cy="{my + 4:.1f}" rx="{rx * .09:.1f}" ry="{rx * .12:.1f}" fill="{MOUTH}"/>')
-        return pos
-
-    def svg(self, w=400, h=400):
-        return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}"><defs>{"".join(self.defs)}</defs>{"".join(self.body)}</svg>'
-
-    def save(self, path, w=400, h=400):
-        path.write_text(self.svg(w, h), encoding='utf-8')
+def praying_paws(a, y, color, shade=None):
+    """Brand Kit p.9: hands, wings or hooves folded when praying."""
+    a.solid('M178 %d C176 %d 190 %d 200 %d C210 %d 224 %d 222 %d C220 %d 206 %d 200 %d C194 %d 180 %d 178 %d Z'
+            % (y + 40, y + 6, y - 22, y - 30, y - 22, y + 6, y + 40, y + 52, y + 56, y + 50, y + 56, y + 52, y + 40), color, shade=shade, off=(2, 3))
+    a.raw(f'<path d="M200 {y - 22} V{y + 50}" stroke="{mix(color, INK, .25)}" stroke-width="3" stroke-linecap="round" opacity=".6"/>')
 
 
-def eyes_for(expr):
-    return {'happy': ('open', 'open'), 'pray': ('closed', 'smile'), 'giggle': ('wink', 'open'), 'wonder': ('open', 'o'), 'sleepy': ('closed', 'smile')}[expr]
+def beak_mouth(a, cx, y, expr):
+    """Small mouth tucked under the beak (lineup: Prof. Hoot smiles with an open mouth)."""
+    m = {'happy': 'open', 'giggle': 'open', 'brave': 'open', 'wonder': 'o', 'scared': 'o', 'sad': 'frown'}.get(expr, 'smile')
+    if m == 'open':
+        d = f'M{cx - 13} {y} Q{cx} {y + 3} {cx + 13} {y} C{cx + 11} {y + 15} {cx - 11} {y + 15} {cx - 13} {y} Z'
+        cid = a.clip(f'<path d="{d}"/>')
+        a.raw(f'<path d="{d}" fill="{MOUTH}"/><g clip-path="url(#{cid})"><ellipse cx="{cx}" cy="{y + 13}" rx="8" ry="5" fill="{TONGUE}"/></g>')
+    elif m == 'o':
+        a.ell(cx, y + 5, 5, 6, MOUTH)
+    elif m == 'frown':
+        a.raw(f'<path d="M{cx - 9} {y + 8} Q{cx} {y + 1} {cx + 9} {y + 8}" fill="none" stroke="{MOUTH}" stroke-width="4" stroke-linecap="round"/>')
+    else:
+        a.raw(f'<path d="M{cx - 9} {y + 2} Q{cx} {y + 9} {cx + 9} {y + 2}" fill="none" stroke="{MOUTH}" stroke-width="4" stroke-linecap="round"/>')
+
+
+def sleepy_z(a, expr, x=286, y=96):
+    if expr == 'sleepy':
+        a.zzz(x, y)
 
 
 # ================================ the cast ================================
@@ -134,8 +74,10 @@ def pip(expr='happy'):
         a.raw(f'<circle cx="{x}" cy="{y}" r="{r}" fill="{WOOL}" stroke="{LINE}" stroke-width="6"/>')
     for x, y, r in top:
         a.blob(x, y, r, r, WOOL, shade=SH, hi=False)
-    e, m = eyes_for(expr)
-    a.face(200, 172, 72, 66, panel=False, eyes=e, mouth=m)
+    a.face(200, 172, 72, 66, panel=False, expr=expr)
+    if expr == 'pray':
+        praying_paws(a, 262, COCOA)
+    sleepy_z(a, expr, 270, 78)
     return a
 
 
@@ -144,10 +86,13 @@ def dovey(expr='happy'):
     LIL, LAVD = '#CDBDF7', LAV
     for x, y, rot in [(182, 292, 18), (200, 298, 0), (218, 292, -18)]:
         a.blob(x, y, 15, 28, LAVD, rot=rot, hi=False)
-    for x, y, rot in [(187, 118, -22), (200, 110, 0), (213, 118, 22)]:
-        a.blob(x, y, 9, 21, LAVD, rot=rot, hi=False)
-    a.blob(104, 178, 64, 36, LAVD, rot=-22); a.blob(296, 178, 64, 36, LAVD, rot=22)
-    for sx in (-1, 1):
+    for x, y, rot in [(191, 116, -18), (209, 116, 18)]:   # lineup: two-feather V crest
+        a.blob(x, y, 10, 22, LAVD, rot=rot, hi=False)
+    if expr == 'pray':   # wings folded in front
+        a.blob(168, 262, 40, 26, LAVD, rot=30); a.blob(232, 262, 40, 26, LAVD, rot=-30)
+    else:
+        a.blob(104, 178, 64, 36, LAVD, rot=-22); a.blob(296, 178, 64, 36, LAVD, rot=22)
+    for sx in (-1, 1) if expr != 'pray' else ():
         for i in range(3):
             x = 200 + sx * (66 + i * 18)
             a.raw(f'<path d="M{x} {170 - i * 6} l{sx * 16} -10" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".7"/>')
@@ -155,8 +100,10 @@ def dovey(expr='happy'):
     a.raw('<path d="M262 160 Q290 146 318 124" fill="none" stroke="#4E9A35" stroke-width="5" stroke-linecap="round"/>')
     for x, y, rot in [(286, 142, -40), (302, 128, 40), (310, 140, -10), (276, 150, 60)]:
         a.ell(x, y, 11, 6, MEADOW, rot=rot)
-    e, m = eyes_for(expr)
-    a.face(200, 210, 56, 50, eyes=e, mouth=m, beak=True)
+    a.face(200, 210, 56, 50, expr=expr, beak=True)
+    if expr == 'pray':
+        a.blob(168, 262, 40, 26, LAVD, rot=30); a.blob(232, 262, 40, 26, LAVD, rot=-30)
+    sleepy_z(a, expr)
     return a
 
 
@@ -175,8 +122,10 @@ def leo(expr='happy'):
         a.blob(200 + sx * 62, 104, 22, 22, SUN, hi=False); a.ell(200 + sx * 62, 106, 11, 11, BUTTER)
     a.blob(200, 174, 70, 68, FACE, shade='#F1E5D2', k=0, hi=False)
     a.raw('<path d="M189 187 Q200 182 211 187 Q207 197 200 199 Q193 197 189 187 Z" fill="#8A5A44"/>')
-    e, m = eyes_for(expr)
-    a.face(200, 172, 70, 66, panel=False, eyes=e, mouth=m, mouth_dy=12)
+    a.face(200, 172, 70, 66, panel=False, expr=expr, mouth_dy=12)
+    if expr == 'pray':
+        praying_paws(a, 270, SUN, shade='#E8A92A')
+    sleepy_z(a, expr)
     return a
 
 
@@ -187,77 +136,90 @@ def dusty(expr='happy'):
     a.blob(242, 96, 22, 56, D, rot=12, hi=False); a.ell(240, 102, 10, 36, PINK, rot=12)
     a.raw(f'<rect x="164" y="322" width="28" height="50" rx="11" fill="{D}"/><rect x="208" y="322" width="28" height="50" rx="11" fill="{D}"/>'
           f'<rect x="163" y="362" width="30" height="18" rx="7" fill="{HOOF}"/><rect x="207" y="362" width="30" height="18" rx="7" fill="{HOOF}"/>')
-    a.blob(200, 298, 64, 56, D)
-    a.raw(f'<rect x="140" y="270" width="120" height="58" rx="20" fill="{CORAL}"/><rect x="140" y="310" width="120" height="12" fill="{SUN}"/>')
-    a.blob(200, 170, 66, 76, D)
-    for x, y, r in [(180, 104, 16), (200, 94, 19), (220, 104, 16)]:
+    a.solid(rrect(130, 254, 140, 94, 40), D, off=(4, 5))     # lineup: rounded block body
+    a.raw(f'<rect x="142" y="266" width="116" height="62" rx="18" fill="{CORAL}"/><rect x="144" y="312" width="112" height="11" rx="5.5" fill="{SUN}"/>')
+    a.solid(rrect(132, 102, 136, 152, 62), D, off=(4, 5), sheen=(158, 124, 14, 8))   # hood-shaped head
+    for x, y, r in [(180, 106, 16), (200, 96, 19), (220, 106, 16)]:
         a.blob(x, y, r, r, INK, hi=False, k=.0)
-    e, m = eyes_for(expr)
-    a.face(200, 186, 50, 54, eyes=e, mouth=m)
+    a.face(200, 192, 56, 54, expr=expr)
+    if expr == 'pray':
+        praying_paws(a, 262, '#7A5A4C')
+    sleepy_z(a, expr)
     return a
 
 
 def ellie(expr='happy'):
     a = Art(); a.ground(rx=90)
     B, PETAL = BLOSSOM, '#FFC2D3'
-    a.blob(110, 170, 58, 58, B, hi=False); a.ell(116, 172, 38, 40, PETAL)
-    a.blob(290, 170, 58, 58, B, hi=False); a.ell(284, 172, 38, 40, PETAL)
+    a.blob(110, 170, 60, 62, B, hi=False); a.ell(106, 172, 40, 44, PETAL)
+    a.blob(290, 170, 60, 62, B, hi=False); a.ell(294, 172, 40, 44, PETAL)
     a.blob(166, 366, 30, 17, B, hi=False); a.blob(234, 366, 30, 17, B, hi=False)
     for x in (156, 166, 176, 224, 234, 244):
         a.raw(f'<circle cx="{x}" cy="{372}" r="3.6" fill="#fff"/>')
-    a.blob(200, 304, 66, 60, B)
-    a.raw('<path d="M232 300 q10 -4 18 2 M236 312 q8 -3 14 1" fill="none" stroke="#E46E95" stroke-width="3" stroke-linecap="round"/>')
+    a.blob(200, 300, 72, 68, B)
     a.blob(200, 170, 78, 76, B)
-    a.blob(200, 166, 54, 48, FACE, shade='#F1E5D2', k=0, hi=False)
+    a.blob(200, 164, 62, 52, FACE, shade='#F1E5D2', k=0, hi=False)
     for i in range(5):
         import math
         t = i / 5 * 2 * math.pi - math.pi / 2
         a.ell(round(264 + 12 * math.cos(t), 1), round(108 + 12 * math.sin(t), 1), 9, 9, SUN)
     a.ell(264, 108, 7, 7, CORAL)
-    e, m = eyes_for(expr)
-    a.face(200, 166, 54, 48, panel=False, eyes=e, mouth=m)
-    a.raw(f'<path d="M222 210 C230 238 250 244 260 230" fill="none" stroke="{B}" stroke-width="18" stroke-linecap="round"/>'
-          '<path d="M226 216 C232 234 246 240 254 232" fill="none" stroke="#E46E95" stroke-width="2.5" stroke-linecap="round" opacity=".6"/>')
+    a.face(200, 164, 62, 52, panel=False, expr=expr)
+    a.raw(f'<path d="M236 206 C252 222 258 244 250 262" fill="none" stroke="{B}" stroke-width="22" stroke-linecap="round"/>')   # lineup: short trunk on the chest
+    for y in (228, 238):
+        a.raw(f'<path d="M238 {y} q8 -2 14 2" fill="none" stroke="#E46E95" stroke-width="2.5" stroke-linecap="round" opacity=".7"/>')
+    if expr == 'pray':
+        praying_paws(a, 272, B)
+    sleepy_z(a, expr)
     return a
 
 
 def hoot(expr='happy'):
     a = Art(); a.ground(rx=92)
     LEAF, DARK, TAN, BOOK = '#4FA37A', '#3E8A63', '#F4DDB8', '#8B5A3C'
-    a.blob(150, 128, 16, 26, LEAF, rot=-34, hi=False); a.blob(250, 128, 16, 26, LEAF, rot=34, hi=False)
+    a.solid(rpoly([(106, 150), (114, 52), (170, 112)], 12), LEAF, off=(3, 4)); a.solid(rpoly([(294, 150), (286, 52), (230, 112)], 12), LEAF, off=(3, 4))
     a.blob(172, 366, 20, 11, SUN, hi=False); a.blob(228, 366, 20, 11, SUN, hi=False)
-    a.blob(200, 244, 96, 120, LEAF)
-    a.ell(200, 290, 58, 62, TAN)
+    a.solid(rrect(104, 86, 192, 284, 86), LEAF, off=(4, 5), sheen=(136, 112, 16, 8))   # lineup: tall rounded block
+    a.ell(200, 292, 60, 66, TAN)
     for row, y in enumerate((262, 282, 302)):
         for i in range(3 - (row == 2)):
             x = 176 + i * 24 + (12 if row == 2 else 0)
             a.raw(f'<path d="M{x - 9} {y} q9 9 18 0" fill="none" stroke="#E0BF8E" stroke-width="3" stroke-linecap="round"/>')
-    a.blob(110, 268, 30, 64, DARK, rot=12, hi=False); a.blob(290, 268, 30, 64, DARK, rot=-12, hi=False)
-    a.raw(f'<rect x="158" y="292" width="84" height="58" rx="10" fill="{BOOK}"/><rect x="198" y="292" width="4" height="58" fill="#6E4229"/>'
+    if expr == 'pray':
+        a.blob(166, 290, 34, 60, DARK, rot=-28, hi=False); a.blob(234, 290, 34, 60, DARK, rot=28, hi=False)
+    else:
+        a.blob(116, 276, 32, 66, DARK, rot=10, hi=False); a.blob(284, 276, 32, 66, DARK, rot=-10, hi=False)
+    if expr != 'pray': a.raw(f'<rect x="158" y="292" width="84" height="58" rx="10" fill="{BOOK}"/><rect x="198" y="292" width="4" height="58" fill="#6E4229"/>'
           f'<path d="M200 330 C186 321 186 309 193 307 C197 306 200 310 200 312 C200 310 203 306 207 307 C214 309 214 321 200 330 Z" fill="{SUN}"/>')
-    e, m = eyes_for(expr)
-    pos = a.face(200, 180, 70, 54, eyes=e, mouth=m, beak=True)
+    pos = a.face(200, 168, 82, 58, expr=expr, beak=True)
+    beak_mouth(a, 200, 212, expr)
     for x, y, erx, ery in pos:
         a.raw(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{ery * 1.6:.1f}" fill="none" stroke="{CORAL}" stroke-width="6"/>')
     (x1, y1, _, r1), (x2, _, _, _) = pos
     a.raw(f'<path d="M{x1 + r1 * 1.6:.1f} {y1:.1f} Q200 {y1 - 6:.1f} {x2 - r1 * 1.6:.1f} {y1:.1f}" fill="none" stroke="{CORAL}" stroke-width="5" stroke-linecap="round"/>')
+    sleepy_z(a, expr)
     return a
 
 
 def hettie(expr='happy'):
     a = Art(); a.ground(rx=96)
     C2, RED = '#EE6446', '#E5413A'
-    a.blob(298, 226, 22, 52, C2, rot=30, hi=False); a.blob(316, 258, 20, 46, C2, rot=52, hi=False)
-    for x, y, r in [(182, 142, 16), (200, 132, 19), (218, 142, 16)]:
+    for x, y, rot in [(284, 214, 26), (302, 234, 46), (310, 262, 68)]:   # lineup: fanned tail feathers
+        a.blob(x, y, 17, 42, C2, rot=rot, hi=False)
+    for x, y, r in [(184, 140, 15), (200, 130, 18), (216, 140, 15)]:
         a.blob(x, y, r, r, RED, hi=False)
     a.blob(170, 372, 22, 10, SUN, hi=False); a.blob(230, 372, 22, 10, SUN, hi=False)
-    a.blob(200, 262, 98, 112, CORAL)
-    a.blob(106, 282, 26, 54, C2, rot=18, hi=False); a.blob(294, 282, 26, 54, C2, rot=-18, hi=False)
-    a.raw(f'<rect x="156" y="262" width="88" height="70" rx="22" fill="{CREAM}"/>'
-          f'<path d="M200 312 C184 302 184 288 192 286 C196 285 200 289 200 292 C200 289 204 285 208 286 C216 288 216 302 200 312 Z" fill="{BLOSSOM}"/>')
-    e, m = eyes_for(expr)
-    a.face(200, 196, 58, 50, eyes=e, mouth=m, beak=True)
-    a.ell(200, 236, 6, 10, RED)
+    a.solid('M200 140 C242 140 262 172 262 206 C262 226 292 244 292 292 C292 346 252 376 200 376 C148 376 108 346 108 292 C108 244 138 226 138 206 C138 172 158 140 200 140 Z',
+            CORAL, off=(4, 5), sheen=(162, 166, 14, 8))
+    if expr != 'pray':
+        a.blob(120, 292, 26, 50, C2, rot=16, hi=False); a.blob(280, 292, 26, 50, C2, rot=-16, hi=False)
+    a.raw(f'<rect x="158" y="286" width="84" height="66" rx="22" fill="{CREAM}"/>'
+          f'<path d="M200 334 C184 324 184 310 192 308 C196 307 200 311 200 314 C200 311 204 307 208 308 C216 310 216 324 200 334 Z" fill="{BLOSSOM}"/>')
+    a.face(200, 200, 54, 46, expr=expr, beak=True)
+    a.ell(200, 234, 6, 10, RED)
+    if expr == 'pray':   # wings folded over the apron
+        a.blob(174, 300, 32, 50, C2, rot=-30, hi=False); a.blob(226, 300, 32, 50, C2, rot=30, hi=False)
+    sleepy_z(a, expr, 292, 120)
     return a
 
 
@@ -267,17 +229,18 @@ def chick(expr='happy'):
     for x, y, rot in [(192, 132, -20), (208, 128, 20)]:
         a.blob(x, y, 7, 16, '#F2B21C', rot=rot, hi=False)
     a.blob(200, 256, 112, 114, SUN)
-    e, m = eyes_for(expr)
-    a.face(200, 244, 70, 60, eyes=e, mouth=m, beak=True)
+    a.face(200, 244, 70, 60, expr=expr, beak=True)
+    sleepy_z(a, expr, 284, 150)
     return a
 
 
 CAST_FNS = dict(pip=pip, dovey=dovey, leo=leo, dusty=dusty, ellie=ellie, hoot=hoot, hettie=hettie, chick=chick)
 for name, fn in CAST_FNS.items():
     fn('happy').save(CAST / f'{name}.svg')
-for name, expr in [('pip', 'pray'), ('pip', 'giggle'), ('pip', 'wonder'), ('pip', 'sleepy'), ('dovey', 'pray'), ('hettie', 'pray'),
-                   ('hettie', 'sleepy'), ('chick', 'giggle'), ('chick', 'sleepy'), ('leo', 'giggle')]:
-    CAST_FNS[name](expr).save(CAST / f'{name}-{expr}.svg')
+EXPRS = ['giggle', 'wonder', 'pray', 'sleepy', 'sad', 'scared', 'calm', 'brave']
+for name, fn in CAST_FNS.items():
+    for expr in EXPRS:
+        fn(expr).save(CAST / f'{name}-{expr}.svg')
 
 
 # ================================ logo ================================

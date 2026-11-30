@@ -1,29 +1,21 @@
-// Little Lights: offline-first toddler app (Learn · Play · Pray). No tracking, no ads, no accounts.
-// Follows brand/Little_Lights_Brand_Kit.pdf. The only network call is the optional license check in the grown-ups area.
+// Little Lights: offline-first toddler app (Learn · Play · Pray). No tracking, no ads, no accounts, no purchases.
+// Follows brand/Little_Lights_Brand_Kit.pdf. Everything is open: there is no locked version.
 
-// ---------- Config (edit these when your store is ready) ----------
 const CONFIG = {
-  FREE_NUMBERS: 3,                 // numbers 1-3 free
-  FREE_LETTERS: 5,                 // letters A-E free
-  FREE_CATS: ['animals'],          // free vocabulary sets
-  FREE_PRAYERS: ['mealtime'],      // free prayers
-  FREE_STORIES: ['noah'],          // free Bible stories
-  SESSION_MINUTES: 15,             // Brand Kit p.19: default 15-minute session, then Hettie says goodbye
-  PRICE_TEXT: '$3.99, one time',
-  BUY_URL: '',                     // your Lemon Squeezy / Gumroad checkout link
-  LICENSE_API: 'https://api.lemonsqueezy.com/v1/licenses/activate',
-  TEST_CODE: 'LITTLELIGHT',        // private testing: typing this code in the unlock screen unlocks everything
+  SESSION_MINUTES: 15,    // Brand Kit p.19: default 15-minute session, then Mama Hettie says goodbye
 };
 
 const app = document.getElementById('app');
-const isLocal = ['localhost', '127.0.0.1'].includes(location.hostname);
-let unlocked = localStorage.getItem('unlocked') === '1';
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const rand = a => a[Math.floor(Math.random() * a.length)];
 const shuffle = a => [...a].sort(() => Math.random() - .5);
+const store = {
+  get: (k, d) => { try { return JSON.parse(localStorage.getItem('ll.' + k)) ?? d; } catch { return d; } },
+  set: (k, v) => localStorage.setItem('ll.' + k, JSON.stringify(v)),
+};
 
-// ---------- Tiny DOM helpers ----------
+// ---------- DOM helpers ----------
 function el(tag, cls, text, kids) {
   const e = document.createElement(tag);
   if (cls) e.className = cls;
@@ -34,6 +26,9 @@ function el(tag, cls, text, kids) {
 function button(cls, text, onclick) { const b = el('button', cls, text); b.onclick = onclick; return b; }
 function img(src, cls, alt = '') { const i = el('img', cls); i.src = src; i.alt = alt; i.draggable = false; return i; }
 const C = name => `brand/kit/cast/${name}.svg`;
+const I = name => `brand/kit/items/${name}.svg`;
+// A picture: brand art if we have it, otherwise an emoji placeholder.
+function pic(item, cls = 'art') { return item.i ? img(I(item.i), cls, item.w) : el('span', cls + ' emoji', item.e); }
 
 // ---------- Parent voice recordings (IndexedDB, stays on the device) ----------
 const recs = new Map();
@@ -58,7 +53,7 @@ async function loadRecs() {
 async function saveRec(phrase, blob) { await idbDo('readwrite', s => s.put(blob, phrase)); recs.set(phrase, URL.createObjectURL(blob)); }
 async function delRec(phrase) { await idbDo('readwrite', s => s.delete(phrase)); recs.delete(phrase); }
 
-// ---------- Voice: parent recording > generated voice files > device voice (last resort) ----------
+// ---------- Audio: one shared context, everything decoded into memory for instant playback ----------
 let manifest = {}, voice = null, stopCurrent = () => {};
 const buffers = new Map();
 let actx;
@@ -69,38 +64,54 @@ function pickVoice() {
 }
 if (window.speechSynthesis) { pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
 
-function load(key) {
-  if (!buffers.has(key)) {
-    const file = manifest[key];
-    buffers.set(key, file ? fetch(file).then(r => r.arrayBuffer()).then(b => ctx().decodeAudioData(b)).catch(() => null) : Promise.resolve(null));
-  }
-  return buffers.get(key);
+function loadFile(url) {
+  if (!buffers.has(url)) buffers.set(url, fetch(url).then(r => r.ok ? r.arrayBuffer() : Promise.reject()).then(b => ctx().decodeAudioData(b)).catch(() => null));
+  return buffers.get(url);
 }
+const load = key => manifest[key] ? loadFile(manifest[key]) : Promise.resolve(null);
 const preload = keys => keys.forEach(k => load(k));
-function stopSpeech() { if (window.speechSynthesis) speechSynthesis.cancel(); stopCurrent(); stopCurrent = () => {}; }
-function say(text) {
-  stopSpeech();
+function playBuffer(buf, vol = 1) {
   return new Promise(async resolve => {
-    let done = false; const fin = () => { if (!done) { done = true; resolve(); } };
-    const mine = stopCurrent = () => { done = true; resolve(); };
-    const rec = recs.get(text);
-    if (rec) { const a = new Audio(rec); a.onended = fin; a.onerror = fin; a.play().catch(fin); stopCurrent = () => { a.pause(); fin(); }; return; }
-    const buf = await load(text);
-    if (done || stopCurrent !== mine) return fin();
-    if (buf) {
-      const c = ctx(); if (c.state === 'suspended') await c.resume();
-      const src = c.createBufferSource(); src.buffer = buf; src.connect(c.destination);
-      src.onended = fin; stopCurrent = () => { try { src.stop(); } catch {} fin(); }; src.start(); return;
-    }
-    if (!window.speechSynthesis) return fin();
-    const u = new SpeechSynthesisUtterance(text);
-    if (voice) u.voice = voice;
-    u.lang = 'en-US'; u.rate = 0.8; u.pitch = 1.3; u.onend = fin; u.onerror = fin;
-    speechSynthesis.speak(u); setTimeout(fin, 2000 + text.length * 140);
+    const c = ctx(); if (c.state === 'suspended') await c.resume();
+    const src = c.createBufferSource(), g = c.createGain(); g.gain.value = vol;
+    src.buffer = buf; src.connect(g); g.connect(c.destination); src.onended = resolve; src.start();
+    stopCurrent = () => { try { src.stop(); } catch {} resolve(); };
   });
 }
+function stopSpeech() { if (window.speechSynthesis) speechSynthesis.cancel(); stopCurrent(); stopCurrent = () => {}; }
 
-// ---------- Sound effects (generated, no files) ----------
+// say(): parent recording > generated character voice > device voice. Highlights the spoken word if given.
+function say(text, hl) {
+  stopSpeech();
+  if (hl) { hl.classList.add('speaking'); }
+  const done = () => hl && hl.classList.remove('speaking');
+  return new Promise(async resolve => {
+    let fin = false; const end = () => { if (!fin) { fin = true; done(); resolve(); } };
+    const mine = stopCurrent = end;
+    const rec = recs.get(text);
+    if (rec) { const a = new Audio(rec); a.onended = end; a.onerror = end; a.play().catch(end); stopCurrent = () => { a.pause(); end(); }; return; }
+    const buf = await load(text);
+    if (fin || stopCurrent !== mine) return end();
+    if (buf) { await playBuffer(buf); return end(); }
+    if (!window.speechSynthesis) return end();
+    const u = new SpeechSynthesisUtterance(text);
+    if (voice) u.voice = voice;
+    u.lang = 'en-US'; u.rate = .8; u.pitch = 1.3; u.onend = end; u.onerror = end;
+    speechSynthesis.speak(u); setTimeout(end, 2000 + text.length * 140);
+  });
+}
+// Real recorded sounds (animals, instruments). CC0, see sounds/LICENSES.md.
+async function sound(id, vol = 1) {
+  const buf = await loadFile(`sounds/${id}.mp3`);
+  if (!buf) return;
+  const c = ctx(); if (c.state === 'suspended') await c.resume();
+  const src = c.createBufferSource(), g = c.createGain(); g.gain.value = vol;
+  src.buffer = buf; src.connect(g); g.connect(c.destination); src.start();
+  await new Promise(r => { src.onended = r; setTimeout(r, Math.min(buf.duration, 3.2) * 1000); });
+  try { src.stop(); } catch {}
+}
+
+// ---------- Sound effects (generated) ----------
 function tone(freq, dur = .14, type = 'sine', vol = .18, when = 0) {
   try {
     const c = ctx(); if (c.state === 'suspended') c.resume();
@@ -110,14 +121,14 @@ function tone(freq, dur = .14, type = 'sine', vol = .18, when = 0) {
     o.connect(g); g.connect(c.destination); o.start(t); o.stop(t + dur);
   } catch {}
 }
+const midi = n => 440 * Math.pow(2, (n - 69) / 12);
 const sfx = {
-  pop: () => { tone(520, .1, 'sine', .18); tone(780, .08, 'sine', .1, .04); },
+  pop: () => { tone(520, .1, 'sine', .16); tone(780, .08, 'sine', .09, .04); },
   win: () => [523, 659, 784, 1046].forEach((f, i) => tone(f, .2, 'triangle', .14, i * .1)),
   soft: () => { tone(392, .14, 'sine', .1); tone(330, .18, 'sine', .08, .1); },   // a gentle "oh", never a buzzer
-  bell: () => [880, 1320].forEach((f, i) => tone(f, .6, 'sine', .08, i * .12)),
+  chime: () => [1046, 1318, 1568].forEach((f, i) => tone(f, .5, 'sine', .08, i * .08)),
 };
 
-// Brand Kit: celebrate with a hop and soft stars, never fireworks or flashing.
 function stars(n = 8) {
   if (reduceMotion) return;
   for (let i = 0; i < n; i++) {
@@ -129,9 +140,8 @@ function stars(n = 8) {
 const wobble = n => { n.classList.remove('wobble'); void n.offsetWidth; n.classList.add('wobble'); };
 const hop = n => { n.classList.remove('hop'); void n.offsetWidth; n.classList.add('hop'); };
 
-// Every press: soft pop, a squish and a few sparkles right where the finger is.
 document.addEventListener('pointerdown', e => {
-  const t = e.target.closest('button, .tapme'); if (!t || t.closest('.gate, .grownup')) return;
+  const t = e.target.closest('button, .tapme'); if (!t || t.closest('.gate, .grownup, .nopop')) return;
   sfx.pop();
   if (reduceMotion) return;
   for (let i = 0; i < 4; i++) {
@@ -149,18 +159,19 @@ const onLeave = fn => cleanups.push(fn);
 function go(render, theme = 'day') {
   run++; stopSpeech();
   cleanups.forEach(f => f()); cleanups = [];
-  document.querySelectorAll('.floaty, .spark').forEach(n => n.remove());
+  document.querySelectorAll('.floaty, .spark, .overlay').forEach(n => n.remove());
   document.body.dataset.theme = theme;
   app.replaceChildren(); render();
 }
+// Sticker-style title (Brand Kit: Poppins, made playful with a white outline and soft shadow).
+function title(text) { const t = el('h1', 'title'); t.dataset.text = text; t.textContent = text; return t; }
 // Brand Kit p.17: round icon buttons in the same spot on every screen (home top-left, replay top-right).
-function screen(title, back, { replay, pillar } = {}, ...content) {
+function screen(name, back, { replay } = {}, ...content) {
   const bar = el('div', 'topbar');
   const h = button('ibtn', null, back); h.append(icon('home')); h.setAttribute('aria-label', 'Back');
   const r = replay ? button('ibtn sun', null, replay) : el('div', 'ibtn ghost');
   if (replay) { r.append(icon('sound')); r.setAttribute('aria-label', 'Hear it again'); }
-  const t = el('h1', 'title', title); if (pillar) t.dataset.pillar = pillar;
-  bar.append(h, t, r);
+  bar.append(h, title(name), r);
   app.append(bar, ...content);
 }
 function icon(name) {
@@ -171,16 +182,57 @@ function icon(name) {
     lock: '<path d="M7 10V8a5 5 0 0 1 10 0v2h1.5A1.5 1.5 0 0 1 20 11.5v8a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19.5v-8A1.5 1.5 0 0 1 5.5 10Zm2.5 0h5V8a2.5 2.5 0 0 0-5 0Z"/>',
     next: '<path d="M9 4.5 16.5 12 9 19.5" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>',
     prev: '<path d="M15 4.5 7.5 12 15 19.5" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>',
+    book: '<path d="M4 4.5A1.5 1.5 0 0 1 5.5 3H11v17H5.5A1.5 1.5 0 0 1 4 18.5Zm9-1.5h5.5A1.5 1.5 0 0 1 20 4.5v14a1.5 1.5 0 0 1-1.5 1.5H13Z"/>',
   };
   const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
   s.setAttribute('viewBox', '0 0 24 24'); s.classList.add('ico'); s.innerHTML = paths[name]; return s;
 }
-function lockTile(tile) { tile.classList.add('locked'); const l = el('span', 'lockbadge'); l.append(icon('lock')); tile.append(l); }
-function tryLocked(tile) { wobble(tile); sfx.soft(); say(LINES.locked); }
-function host(name, cls = '') {          // a cast member standing in the corner of a screen
-  const h = img(C(name), 'host tapme ' + cls, name);
-  h.onclick = () => { hop(h); say(LINES[name.split('-')[0]] || rand(PRAISE)); };
+function host(name, line) {          // a cast member standing in the corner; tap to hear them
+  const h = img(C(name), 'host tapme', name);
+  h.onclick = () => { hop(h); say(line || LINES[name.split('-')[0]] || rand(PRAISE)); };
   return h;
+}
+function tile(art, label, color, fn, cls = '') {
+  const t = button('tile ' + cls, null, fn); t.style.setProperty('--c', color);
+  if (typeof art === 'string') t.append(img(art, 'tart'));
+  else t.append(art);
+  t.append(el('span', 'tlab', label)); return t;
+}
+
+// ---------- Progress (on this device only) + adaptive difficulty ----------
+// Each topic remembers its level (choices shown) and which items were missed, so those come back more.
+function prog(topic) { return store.get('prog.' + topic, { level: 2, streak: 0, miss: {}, plays: 0 }); }
+function record(topic, itemKey, right) {
+  const p = prog(topic);
+  if (right) { p.streak++; if (p.streak >= 3 && p.level < 4) { p.level++; p.streak = 0; } if (p.miss[itemKey]) p.miss[itemKey]--; }
+  else { p.streak = 0; if (p.level > 2) p.level--; p.miss[itemKey] = (p.miss[itemKey] || 0) + 2; }
+  store.set('prog.' + topic, p);
+  const week = store.get('week', {}); const d = new Date().toISOString().slice(0, 10);
+  week[d] = week[d] || {}; week[d][topic] = (week[d][topic] || 0) + 1; store.set('week', week);
+}
+// Pick the answer, favouring items the child missed before.
+function pickTarget(topic, pool, keyOf) {
+  const miss = prog(topic).miss, weighted = pool.flatMap(x => Array(1 + (miss[keyOf(x)] || 0)).fill(x));
+  return rand(weighted);
+}
+function choicesFor(topic, pool, target, keyOf) {
+  const n = Math.min(prog(topic).level, pool.length);
+  return shuffle([target, ...shuffle(pool.filter(x => keyOf(x) !== keyOf(target))).slice(0, n - 1)]);
+}
+
+// ---------- Sticker book ----------
+async function giveSticker(fromTopic) {
+  const have = store.get('stickers', []), left = STICKERS.filter(s => !have.includes(s));
+  const s = left.length ? rand(left) : rand(STICKERS);
+  if (!have.includes(s)) { have.push(s); store.set('stickers', have); }
+  const p = prog(fromTopic); p.plays++; store.set('prog.' + fromTopic, p);
+  const ov = el('div', 'overlay reward');
+  const card = el('div', 'stickercard', null, [img(I(s), 'stickerart'), el('p', 'stickertext', LINES.sticker)]);
+  ov.append(card); document.body.append(ov);
+  sfx.chime(); stars(10);
+  await say(LINES.sticker);
+  await sleep(900);
+  ov.remove();
 }
 
 // ---------- Session timer (Brand Kit p.19) ----------
@@ -189,14 +241,14 @@ setInterval(() => {
   if (!goodbyeShown && Date.now() - sessionStart > CONFIG.SESSION_MINUTES * 60000) { goodbyeShown = true; goodbye(); }
 }, 20000);
 
-// ---------- Home: the meadow map ----------
+// ================= HOME: the meadow map =================
 function home() {
   go(() => {
     const scene = el('div', 'meadow');
     const logo = img('brand/kit/logo/wordmark.svg', 'homelogo', 'Little Lights');
     const pillars = el('div', 'pillars');
-    [['learn', 'Learn', 'ABC', learnMenu, LINES.learn], ['play', 'Play', null, playMenu, LINES.play], ['pray', 'Pray', null, prayMenu, LINES.pray]]
-      .forEach(([id, label, txt, fn, line]) => {
+    [['learn', 'Learn', learnMenu, LINES.learn], ['play', 'Play', playMenu, LINES.play], ['pray', 'Pray', prayMenu, LINES.pray]]
+      .forEach(([id, label, fn, line]) => {
         const b = button('pillar ' + id, null, async () => { await say(line); fn(); });
         const disc = el('span', 'disc');
         if (id === 'learn') disc.append(el('span', 'blocks', null, [el('i', 'b1', 'A'), el('i', 'b2', 'B'), el('i', 'b3', 'C')]));
@@ -206,9 +258,10 @@ function home() {
       });
     const pip = img(C('pip'), 'pip tapme', 'Pip the lamb');
     pip.onclick = () => { hop(pip); say(LINES.hello); };
+    const book = button('bookbtn', null, stickerBook); book.append(icon('book')); book.setAttribute('aria-label', 'Sticker book');
     const gate = button('gate', null, null); gate.append(icon('lock')); gate.setAttribute('aria-label', 'Grown-ups');
     holdGate(gate, grownUpGate);
-    scene.append(logo, pillars, pip, gate);
+    scene.append(logo, pillars, pip, book, gate);
     app.append(scene);
   });
 }
@@ -222,15 +275,13 @@ function holdGate(node, onPass) {
   ['pointerup', 'pointerleave', 'pointercancel'].forEach(ev => node.addEventListener(ev, stop));
   node.addEventListener('contextmenu', e => e.preventDefault());
 }
-function grownUpGate() {
+function grownUpGate(after = parentMenu) {
   const a = 3 + Math.floor(Math.random() * 6), b = 3 + Math.floor(Math.random() * 6);
   const ov = el('div', 'overlay grownup');
-  const box = el('div', 'gatebox');
   const lock = el('div', 'gatelock'); lock.append(icon('lock'));
-  box.append(lock, el('h2', null, 'Grown-ups only'), el('p', null, `What is ${a} + ${b}?`));
-  const opts = shuffle([a + b, a + b + 1, a + b - 2]);
+  const box = el('div', 'gatebox', null, [lock, el('h2', null, 'Grown-ups only'), el('p', null, `What is ${a} + ${b}?`)]);
   const row = el('div', 'gateopts');
-  opts.forEach(v => row.append(button('gopt', String(v), () => { ov.remove(); if (v === a + b) parentMenu(); })));
+  shuffle([a + b, a + b + 1, a + b - 2]).forEach(v => row.append(button('gopt', String(v), () => { ov.remove(); if (v === a + b) after(); })));
   box.append(row, button('gclose', 'Not now', () => ov.remove()));
   ov.append(box); document.body.append(ov);
 }
@@ -238,43 +289,155 @@ function grownUpGate() {
 // ================= LEARN =================
 function learnMenu() {
   go(() => {
-    const grid = el('div', 'grid');
+    const grid = el('div', 'grid big');
     grid.append(
-      tile('123', 'Numbers', '#5EC8F2', numbersMenu),
-      tile('ABC', 'Letters', '#FF8FB1', () => lettersMenu(LETTERS, 'Letters', learnMenu, 'ellie')),
-      tile('🐶', 'Words', '#FFC93C', wordsMenu),
+      tile(C('pip'), 'Animals', '#6CC04A', animalsMeet),
+      tile(C('hoot'), 'Sky & Space', '#2E3A59', skyMenu, 'dark'),
+      tile(C('pip-wonder'), 'Numbers', '#5EC8F2', numbersMenu),
+      tile(C('ellie'), 'Letters', '#FF8FB1', () => lettersMenu(LETTERS, 'Letters', learnMenu)),
+      tile(C('pip-giggle'), 'Colors', '#FFC93C', colorsMeet),
+      tile(C('dusty'), 'Shapes', '#9FA9C9', shapesMeet),
+      tile(I('apple'), 'Words', '#FF7A59', wordsMenu),
     );
-    screen('Learn', home, { pillar: 'learn' }, grid, host('pip'));
+    screen('Learn', home, {}, grid);
   });
 }
-function tile(icoTxt, label, color, fn) {
-  const t = button('tile', null, fn); t.style.setProperty('--c', color);
-  t.append(el('span', 'tico', icoTxt), el('span', 'tlab', label)); return t;
+
+// Generic "Meet" screen: tap each card to hear it, then a big Play button leads into the game.
+function meet(titleText, items, { onTap, back, play, hostName, art = it => pic(it), label = it => it.w, theme }) {
+  go(() => {
+    const grid = el('div', 'grid cards');
+    const seen = new Set();
+    const playBtn = button('playnow', null, play); playBtn.append(icon('play'), el('span', null, "Let's play!"));
+    items.forEach(it => {
+      const lab = el('span', 'cardlab', label(it));
+      const card = button('card', null, async () => { hop(card); seen.add(it); await onTap(it, lab); if (seen.size >= Math.min(3, items.length)) playBtn.classList.add('ready'); });
+      card.append(art(it), lab); grid.append(card);
+    });
+    screen(titleText, back, {}, grid, playBtn, host(hostName));
+  }, theme);
 }
 
+// ---------- Animals (Pip meets, Ellie plays) ----------
+function animalsMeet() {
+  meet('Animals', ANIMALS, {
+    back: learnMenu, hostName: 'pip', play: whoSays,
+    onTap: async (a, lab) => { await say(a.w, lab); await sound(a.s, .9); await say(`The ${a.w} says ${a.say}!`); },
+  });
+}
+function whoSays() {
+  quiz({
+    topic: 'animals', titleText: 'Who says that?', back: animalsMeet, hostName: 'ellie', pool: ANIMALS, keyOf: a => a.i,
+    ask: async a => { await sound(a.s, .9); await say(`Who says ${a.say}?`); },
+    right: a => `Yes! The ${a.w}!`, draw: a => pic(a),
+  });
+}
+
+// Generic quiz: listen, pick the right card. Choices grow from 2 to 4 as the child succeeds.
+function quiz({ topic, titleText, back, hostName, pool, keyOf, ask, right, draw, rounds = 5, theme }) {
+  go(() => {
+    let done = 0, current;
+    const starRow = el('div', 'starrow'), stage = el('div', 'stage choices');
+    const paint = () => starRow.replaceChildren(...Array.from({ length: rounds }, (_, i) => el('span', i < done ? 'st on' : 'st', '★')));
+    screen(titleText, back, { replay: () => current && ask(current) }, starRow, stage, host(hostName));
+    const round = async () => {
+      const mine = run; paint();
+      current = pickTarget(topic, pool, keyOf);
+      const opts = choicesFor(topic, pool, current, keyOf);
+      stage.replaceChildren(...opts.map(o => {
+        const b = button('choice', null, async () => {
+          if (b.dataset.busy) return;
+          if (keyOf(o) === keyOf(current)) {
+            b.dataset.busy = 1; b.classList.add('right'); hop(b); sfx.win(); stars(5); record(topic, keyOf(o), true);
+            done++; paint(); await say(right(o));
+            if (mine !== run) return;
+            if (done >= rounds) { await giveSticker(topic); if (mine === run) back(); }
+            else round();
+          } else { wobble(b); sfx.soft(); record(topic, keyOf(current), false); say(LINES.tryAnother); }
+        });
+        b.append(draw(o)); return b;
+      }));
+      await ask(current);
+    };
+    round();
+  }, theme);
+}
+
+// ---------- Sky & Space (Professor Hoot) ----------
+function skyMenu() {
+  go(() => {
+    const grid = el('div', 'grid big');
+    grid.append(
+      tile(I('sun'), 'Sun, Moon, Stars', '#5EC8F2', skyMeet),
+      tile(I('saturn'), 'The Planets', '#2E3A59', planetsMeet, 'dark'),
+      tile(I('rocket'), 'Planet Parade', '#A98BEA', planetParade),
+    );
+    screen('Sky & Space', learnMenu, {}, grid, host('hoot'));
+  }, 'space');
+}
+function skyMeet() {
+  meet('Sun, Moon, Stars', SKY_ITEMS, {
+    back: skyMenu, hostName: 'hoot', theme: 'space', play: () => quiz({
+      topic: 'sky', titleText: 'Find it!', back: skyMenu, hostName: 'hoot', pool: SKY_ITEMS, keyOf: s => s.i, theme: 'space',
+      ask: s => say(`Where is the ${s.w}?`), right: s => `Yes! That's ${s.w}!`, draw: s => pic(s),
+    }),
+    onTap: async (s, lab) => { await say(s.w, lab); await say(s.f); },
+  });
+}
+function planetsMeet() {
+  meet('The Planets', PLANETS, {
+    back: skyMenu, hostName: 'hoot', theme: 'space', play: () => quiz({
+      topic: 'planets', titleText: 'Find the planet!', back: skyMenu, hostName: 'hoot', pool: PLANETS, keyOf: p => p.i, theme: 'space',
+      ask: p => say(Math.random() < .5 ? `Find the ${p.c} planet!` : `Find ${p.w}!`), right: p => `Yes! That's ${p.w}!`, draw: p => pic(p),
+    }),
+    onTap: async (p, lab) => { await say(p.w, lab); await say(p.f); },
+  });
+}
+// Tap the planets in order from the sun; each one rises up into its orbit with a note.
+function planetParade() {
+  go(() => {
+    let next = 0;
+    const track = el('div', 'track', null, [img(I('sun'), 'tsun')]);
+    const slots = PLANETS.map(() => el('div', 'tslot'));
+    track.append(...slots);
+    const tray = el('div', 'tray planets');
+    shuffle(PLANETS).forEach(p => {
+      const b = button('pbig', null, async () => {
+        if (b.disabled) return;
+        if (p === PLANETS[next]) {
+          b.disabled = true; b.classList.add('gone'); slots[next].append(img(I(p.i), 'tplanet')); hop(slots[next]);
+          tone(midi(60 + [0, 2, 4, 5, 7, 9, 11, 12][next]), .35, 'triangle', .14); record('parade', p.i, true);
+          next++; await say(p.w);
+          if (next === PLANETS.length) { sfx.win(); stars(12); await say(LINES.skyFact); await giveSticker('parade'); skyMenu(); }
+        } else { wobble(b); sfx.soft(); await say(`Find ${PLANETS[next].w}!`); }
+      });
+      b.append(img(I(p.i), 'art')); tray.append(b);
+    });
+    screen('Planet Parade', skyMenu, { replay: () => say(LINES.planetsOrder) }, track, tray, host('hoot'));
+    say(LINES.planetsOrder);
+  }, 'space');
+}
+
+// ---------- Numbers (Pip) ----------
 function numbersMenu() {
   go(() => {
-    const grid = el('div', 'grid');
+    const grid = el('div', 'grid nums');
     for (let n = 1; n <= 10; n++) {
-      const lock = !unlocked && n > CONFIG.FREE_NUMBERS;
-      const t = button('tile num', String(n), () => lock ? tryLocked(t) : countScreen(n));
-      t.style.setProperty('--c', COLORS[n - 1]);
-      if (lock) lockTile(t);
-      grid.append(t);
+      const t = button('tile num', String(n), () => countScreen(n));
+      t.style.setProperty('--c', COLORS[n - 1]); grid.append(t);
     }
-    screen('Numbers', learnMenu, { pillar: 'learn' }, grid);
+    const play = button('playnow ready', null, howMany); play.append(icon('play'), el('span', null, "Let's play!"));
+    screen('Numbers', learnMenu, {}, grid, play, host('pip'));
   });
 }
-
 function countScreen(n) {
   go(() => {
+    const thing = COUNT_THINGS[(n - 1) % COUNT_THINGS.length];
     const big = button('bignum', String(n), () => count());
     const stage = el('div', 'stage'), objs = [];
-    const emoji = THINGS[(n - 1) % THINGS.length];
-    for (let i = 0; i < n; i++) { const o = button('obj', emoji, () => { hop(o); say(String(i + 1)); }); objs.push(o); stage.append(o); }
-    const canNext = n < 10 && (unlocked || n < CONFIG.FREE_NUMBERS);
-    const next = button('rbtn', null, () => canNext ? countScreen(n + 1) : (n < 10 ? tryLocked(next) : numbersMenu())); next.append(icon('next'));
-    screen('Count with Pip!', numbersMenu, { replay: () => count(), pillar: 'learn' }, big, stage, el('div', 'nav', null, [next]), host('pip'));
+    for (let i = 0; i < n; i++) { const o = button('obj', null, () => { hop(o); say(String(i + 1)); }); o.append(img(I(thing.i), 'art')); objs.push(o); stage.append(o); }
+    const next = button('rbtn', null, () => n < 10 ? countScreen(n + 1) : numbersMenu()); next.append(icon('next'));
+    screen('Count with Pip!', numbersMenu, { replay: () => count() }, big, stage, el('div', 'nav', null, [next]), host('pip'));
     count();
     async function count() {
       const mine = ++run;
@@ -290,99 +453,30 @@ function countScreen(n) {
     }
   });
 }
-
-function lettersMenu(set, title, back, hostName) {
-  go(() => {
-    const grid = el('div', 'grid letters');
-    set.forEach((item, i) => {
-      const L = String.fromCharCode(65 + i), lock = !unlocked && i >= CONFIG.FREE_LETTERS;
-      const t = button('tile letter', L, () => lock ? tryLocked(t) : letterScreen(set, i, title, back, hostName));
-      t.style.setProperty('--c', COLORS[i % COLORS.length]);
-      if (lock) lockTile(t);
-      grid.append(t);
-    });
-    screen(title, back, { pillar: set === LETTERS ? 'learn' : 'pray' }, grid);
-  }, set === LETTERS ? 'day' : 'pray');
-}
-function letterScreen(set, i, title, back, hostName) {
-  go(() => {
-    const L = String.fromCharCode(65 + i), item = set[i];
-    const letter = button('bigletter', L + L.toLowerCase(), () => speak());       // Andika: school-style a and g
-    const pic = button('obj hero', item.e, () => { hop(pic); speak(); });
-    const open = j => (j >= 0 && j < 26) ? ((unlocked || j < CONFIG.FREE_LETTERS) ? letterScreen(set, j, title, back, hostName) : tryLocked(letter)) : null;
-    const prev = button('rbtn', null, () => open(i - 1)); prev.append(icon('prev'));
-    const next = button('rbtn', null, () => open(i + 1)); next.append(icon('next'));
-    screen(title, () => lettersMenu(set, title, back, hostName), { replay: () => speak(), pillar: set === LETTERS ? 'learn' : 'pray' },
-      letter, el('div', 'stage', null, [pic]), el('p', 'word', item.w), el('div', 'nav', null, [prev, next]), host(hostName));
-    async function speak() { const mine = run; await say(L); if (mine === run) await say(item.w); }
-    speak();
-  }, set === LETTERS ? 'day' : 'pray');
-}
-
-function wordsMenu() {
-  go(() => {
-    const grid = el('div', 'grid');
-    CATS.forEach(c => {
-      const lock = !unlocked && !CONFIG.FREE_CATS.includes(c.id);
-      const t = tile(c.icon, c.name, c.color, () => lock ? tryLocked(t) : wordsScreen(c));
-      if (lock) lockTile(t);
-      grid.append(t);
-    });
-    screen('Words', learnMenu, { pillar: 'learn' }, grid);
-  });
-}
-function wordsScreen(cat) {
-  go(() => {
-    const grid = el('div', 'grid cards');
-    cat.items.forEach(it => {
-      const card = button('card', null, () => { hop(card); say(it.w); });
-      if (it.c) { const sw = el('span', 'swatch'); sw.style.background = it.c; card.append(sw); }
-      else card.append(el('span', 'cardico', it.e));
-      card.append(el('span', 'cardlab', it.w));
-      grid.append(card);
-    });
-    screen(cat.name, wordsMenu, { pillar: 'learn' }, grid);
-  });
-}
-
-// ================= PLAY =================
-function playMenu() {
-  go(() => {
-    const grid = el('div', 'grid');
-    grid.append(
-      tile('🍎', 'How many?', '#6CC04A', howMany),
-      tile('🔍', 'Find it', '#FFC93C', findIt),
-      tile('🫧', 'Bubbles', '#5EC8F2', bubbles),
-    );
-    screen('Play', home, { pillar: 'play' }, grid, host('leo'));
-  });
-}
-
-// Brand Kit p.17 "Activity: count with Pip": spoken question, replay, three big answers, stars given never taken.
+// Brand Kit p.17 "Activity: count with Pip": spoken question, replay, big answers, stars given never taken.
 function howMany() {
   go(() => {
-    let got = 0;
-    const q = el('div', 'qpill'), tray = el('div', 'tray'), answers = el('div', 'answers'), starRow = el('div', 'starrow');
-    const paintStars = () => { starRow.replaceChildren(...[0, 1, 2].map(i => el('span', i < got ? 'st on' : 'st', '★'))); };
-    let ask = () => {};
-    screen('How many?', playMenu, { replay: () => ask(), pillar: 'play' }, q, starRow, tray, answers, host('pip'));
+    let done = 0, ask = () => {};
+    const ROUNDS = 5;
+    const q = el('div', 'qpill'), tray = el('div', 'tray count'), answers = el('div', 'answers'), starRow = el('div', 'starrow');
+    const paint = () => starRow.replaceChildren(...Array.from({ length: ROUNDS }, (_, i) => el('span', i < done ? 'st on' : 'st', '★')));
+    screen('How many?', numbersMenu, { replay: () => ask() }, q, starRow, tray, answers, host('pip'));
     const round = async () => {
-      const mine = run, thing = rand(COUNT_THINGS), n = 1 + Math.floor(Math.random() * (unlocked ? 5 : 3));
+      const mine = run, thing = rand(COUNT_THINGS), lvl = prog('count').level;
+      const n = 1 + Math.floor(Math.random() * (lvl + 1));
       const question = `How many ${thing.w}?`;
-      q.textContent = question; paintStars();
-      tray.replaceChildren(...Array.from({ length: n }, () => el('span', 'tobj', thing.e)));
-      const opts = shuffle([n, n + 1, Math.max(1, n === 1 ? 3 : n - 1)].filter((v, i, a) => a.indexOf(v) === i));
-      while (opts.length < 3) opts.push(Math.max(...opts) + 1);
+      q.textContent = question; paint();
+      tray.replaceChildren(...Array.from({ length: n }, () => img(I(thing.i), 'tobj')));
+      const opts = [n]; while (opts.length < Math.min(lvl, 4)) { const v = 1 + Math.floor(Math.random() * 6); if (!opts.includes(v)) opts.push(v); }
       answers.replaceChildren(...shuffle(opts).map(v => {
         const b = button('ans', String(v), async () => {
+          if (b.dataset.busy) return;
           if (v === n) {
-            b.classList.add('right'); hop(b); sfx.win(); stars(5);
-            got = Math.min(3, got + 1); paintStars();
-            await say(`You found ${NUM_WORDS[n]} ${thing.w}! Yay!`);
+            b.dataset.busy = 1; b.classList.add('right'); hop(b); sfx.win(); stars(5); record('count', String(n), true);
+            done++; paint(); await say(`You found ${NUM_WORDS[n]} ${thing.w}! Yay!`);
             if (mine !== run) return;
-            if (got === 3) { await say(LINES.stars); if (mine === run) { got = 0; round(); } }
-            else round();
-          } else { wobble(b); sfx.soft(); say(LINES.tryAnother); }
+            if (done >= ROUNDS) { await giveSticker('count'); if (mine === run) numbersMenu(); } else round();
+          } else { wobble(b); sfx.soft(); record('count', String(n), false); say(LINES.tryAnother); }
         });
         return b;
       }));
@@ -393,26 +487,216 @@ function howMany() {
   });
 }
 
-function findIt() {
+// ---------- Letters (Ellie) ----------
+function lettersMenu(set, titleText, back) {
+  const faith = set !== LETTERS;
   go(() => {
-    const pool = CATS.filter(c => c.items[0].e && (unlocked || CONFIG.FREE_CATS.includes(c.id))).flatMap(c => c.items.filter(i => i.e));
-    const q = el('div', 'qpill'), stage = el('div', 'stage choices');
-    let ask = () => {};
-    screen('Find it', playMenu, { replay: () => ask(), pillar: 'play' }, q, stage, host('ellie'));
+    const grid = el('div', 'grid letters');
+    set.forEach((item, i) => {
+      const t = button('tile letter', String.fromCharCode(65 + i), () => letterScreen(set, i, titleText, back));
+      t.style.setProperty('--c', COLORS[i % COLORS.length]); grid.append(t);
+    });
+    screen(titleText, back, {}, grid, host('ellie'));
+  }, faith ? 'pray' : 'day');
+}
+function letterScreen(set, i, titleText, back) {
+  const faith = set !== LETTERS;
+  go(() => {
+    const L = String.fromCharCode(65 + i), item = set[i];
+    const letter = button('bigletter', L + L.toLowerCase(), () => speak());
+    const art = button('obj hero', null, () => { hop(art); speak(); }); art.append(pic(item));
+    const word = el('p', 'word', item.w);
+    const open = j => (j >= 0 && j < 26) ? letterScreen(set, j, titleText, back) : null;
+    const prev = button('rbtn', null, () => open(i - 1)); prev.append(icon('prev'));
+    const next = button('rbtn', null, () => open(i + 1)); next.append(icon('next'));
+    screen(titleText, () => lettersMenu(set, titleText, back), { replay: () => speak() },
+      letter, el('div', 'stage', null, [art]), word, el('div', 'nav', null, [prev, next]), host('ellie'));
+    async function speak() { const mine = run; await say(L, letter); if (mine === run) await say(item.w, word); }
+    speak();
+  }, faith ? 'pray' : 'day');
+}
+
+// ---------- Colors (Pip): meet, then "Find red!" ----------
+function swatchArt(c) {
+  const w = el('span', 'colorart'); w.style.setProperty('--sw', c.c);
+  w.append(el('span', 'blot'), img(I(c.i), 'colorobj')); return w;
+}
+function colorsMeet() {
+  meet('Colors', COLOR_ITEMS, {
+    back: learnMenu, hostName: 'pip-giggle', art: swatchArt,
+    play: () => quiz({ topic: 'colors', titleText: 'Find the color!', back: colorsMeet, hostName: 'pip', pool: COLOR_ITEMS, keyOf: c => c.w,
+      ask: c => say(`Find ${c.w}!`), right: c => `Yes! ${c.w}!`, draw: swatchArt }),
+    onTap: async (c, lab) => { await say(c.w, lab); },
+  });
+}
+
+// ---------- Shapes (Dusty): meet, then drag each shape into its home ----------
+function shapesMeet() {
+  meet('Shapes', SHAPE_ITEMS, {
+    back: learnMenu, hostName: 'dusty', play: shapeSort,
+    onTap: async (s, lab) => { await say(s.w, lab); },
+  });
+}
+// Brand Kit p.16: tap and drag only. A tap on a shape also works (it flies to its home).
+function shapeSort() {
+  go(() => {
+    const lvl = prog('shapes').level, set = shuffle(SHAPE_ITEMS).slice(0, Math.min(lvl + 1, 4));
+    let left = set.length;
+    const homes = el('div', 'homes'), pieces = el('div', 'pieces');
+    const slotOf = new Map();
+    shuffle(set).forEach(s => { const h = el('div', 'slot', null, [img(I(s.i + '-slot'), 'art')]); h.dataset.k = s.i; slotOf.set(s.i, h); homes.append(h); });
+    screen('Shape homes', shapesMeet, { replay: () => say(LINES.shapes) }, homes, pieces, host('dusty'));
+    const place = async (s, piece) => {
+      const h = slotOf.get(s.i); h.classList.add('filled'); h.replaceChildren(img(I(s.i), 'art')); hop(h);
+      piece.remove(); sfx.win(); record('shapes', s.i, true); left--;
+      await say(`Yes! The ${s.w}!`);
+      if (!left) { stars(10); await giveSticker('shapes'); shapesMeet(); }
+    };
+    set.forEach(s => {
+      const p = el('div', 'piece tapme nopop', null, [img(I(s.i), 'art')]);
+      let sx = 0, sy = 0, dragging = false, moved = false;
+      p.addEventListener('pointerdown', e => { dragging = true; moved = false; sx = e.clientX; sy = e.clientY; p.setPointerCapture(e.pointerId); p.classList.add('lift'); sfx.pop(); say(s.w); });
+      p.addEventListener('pointermove', e => {
+        if (!dragging) return; const dx = e.clientX - sx, dy = e.clientY - sy;
+        if (Math.abs(dx) + Math.abs(dy) > 8) moved = true;
+        p.style.transform = `translate(${dx}px, ${dy}px) scale(1.08)`;
+      });
+      const drop = async e => {
+        if (!dragging) return; dragging = false; p.classList.remove('lift');
+        const target = document.elementsFromPoint(e.clientX, e.clientY).find(n => n.classList && n.classList.contains('slot'));
+        if (!moved || (target && target.dataset.k === s.i)) return place(s, p);   // a tap counts as "put it home"
+        p.style.transform = ''; wobble(p); sfx.soft(); record('shapes', s.i, false);
+        await say(`Where does the ${s.w} go?`);
+      };
+      p.addEventListener('pointerup', drop); p.addEventListener('pointercancel', () => { dragging = false; p.style.transform = ''; p.classList.remove('lift'); });
+      pieces.append(p);
+    });
+    say(LINES.shapes);
+  });
+}
+
+// ---------- Words (Food, Things that go, My Body) ----------
+function wordsMenu() {
+  go(() => {
+    const grid = el('div', 'grid big');
+    WORD_SETS.forEach(set => grid.append(tile(I(set.icon), set.name, set.color, () => wordsMeet(set))));
+    screen('Words', learnMenu, {}, grid, host('pip'));
+  });
+}
+function wordsMeet(set) {
+  meet(set.name, set.items, {
+    back: wordsMenu, hostName: 'pip',
+    play: () => quiz({ topic: 'words-' + set.id, titleText: 'Find it!', back: () => wordsMeet(set), hostName: 'ellie', pool: set.items, keyOf: x => x.i,
+      ask: x => say(`Where is the ${x.w}?`), right: x => `Yes! ${x.w}!`, draw: x => pic(x) }),
+    onTap: async (x, lab) => { await say(x.w, lab); if (x.f) await say(x.f); },
+  });
+}
+
+// ================= PLAY =================
+function playMenu() {
+  go(() => {
+    const grid = el('div', 'grid big');
+    grid.append(
+      tile(C('leo'), 'Music', '#FFC93C', musicScreen),
+      tile(C('leo-brave'), 'Big & Small', '#FF7A59', bigSmall),
+      tile(C('ellie-giggle'), 'Match Two', '#FF8FB1', matchPairs),
+      tile(I('apple'), 'How many?', '#6CC04A', howMany),
+      tile(I('balloon'), 'Bubbles', '#5EC8F2', bubbles),
+      tile(I('cow'), 'Who says that?', '#A98BEA', whoSays),
+    );
+    screen('Play', home, {}, grid, host('leo'));
+  });
+}
+
+// ---------- Music & Move (Leo): real instruments + "This Little Light of Mine" ----------
+function musicScreen() {
+  go(() => {
+    const row = el('div', 'instruments');
+    INSTRUMENTS.forEach(ins => {
+      const b = button('instr', null, () => { hop(b); sound(ins.s); });
+      b.append(img(I(ins.i), 'art'), el('span', 'cardlab', ins.w)); row.append(b);
+    });
+    const keys = el('div', 'keys');
+    const KEYC = ['#FF7A59', '#FF9A2A', '#FFC93C', '#6CC04A', '#5EC8F2', '#A98BEA', '#FF8FB1', '#FF7A59'];
+    [60, 62, 64, 65, 67, 69, 71, 72].forEach((n, i) => {
+      const k = button('key', null, () => { hop(k); tone(midi(n), .5, 'triangle', .16); });
+      k.style.setProperty('--c', KEYC[i]); k.style.height = (190 - i * 12) + 'px'; keys.append(k);
+    });
+    const sing = button('playnow ready', null, () => singAlong()); sing.append(icon('play'), el('span', null, "Let's sing!"));
+    const lyric = el('div', 'qpill lyric', 'This Little Light of Mine');
+    screen('Music', playMenu, {}, row, keys, lyric, sing, host('leo'));
+    say(LINES.music);
+    async function singAlong() {
+      const mine = ++run; await say(LINES.songTime);
+      for (let i = 0; i < SONG.lines.length; i++) {
+        if (mine !== run) return;
+        lyric.textContent = SONG.lines[i];
+        SONG.notes[i].forEach((n, j) => tone(midi(n), .3, 'triangle', .11, j * .34));
+        await say(SONG.lines[i], lyric);
+        await sleep(Math.max(0, SONG.notes[i].length * 340 - 600));
+      }
+      if (mine === run) { stars(10); await giveSticker('music'); }
+    }
+  });
+}
+
+// ---------- Big & Small (Leo) ----------
+function bigSmall() {
+  go(() => {
+    let done = 0, ask = () => {};
+    const ROUNDS = 5;
+    const q = el('div', 'qpill'), stage = el('div', 'stage choices bs'), starRow = el('div', 'starrow');
+    const paint = () => starRow.replaceChildren(...Array.from({ length: ROUNDS }, (_, i) => el('span', i < done ? 'st on' : 'st', '★')));
+    screen('Big & Small', playMenu, { replay: () => ask() }, q, starRow, stage, host('leo'));
     const round = async () => {
-      const mine = run, picks = shuffle(pool).slice(0, 3), answer = rand(picks);
-      q.textContent = `Where is the ${answer.w}?`;
-      stage.replaceChildren(...picks.map(p => {
-        const b = button('obj choice', p.e, async () => {
-          if (p === answer) { hop(b); stars(5); sfx.win(); await say(`Yes! ${p.w}!`); if (mine === run) { await sleep(400); if (mine === run) round(); } }
-          else { wobble(b); sfx.soft(); say(LINES.tryAnother); }
+      const mine = run, thing = rand(BIG_SMALL), wantBig = Math.random() < .5, line = wantBig ? LINES.bigger : LINES.smaller;
+      q.textContent = line; paint();
+      stage.replaceChildren(...shuffle([true, false]).map(isBig => {
+        const b = button('choice ' + (isBig ? 'isbig' : 'issmall'), null, async () => {
+          if (b.dataset.busy) return;
+          if (isBig === wantBig) {
+            b.dataset.busy = 1; b.classList.add('right'); hop(b); sfx.win(); stars(5); record('bigsmall', wantBig ? 'big' : 'small', true);
+            done++; paint(); await say(`Yes! The ${isBig ? 'big' : 'small'} ${thing.replace('-', ' ')}!`);
+            if (mine !== run) return;
+            if (done >= ROUNDS) { await giveSticker('bigsmall'); if (mine === run) playMenu(); } else round();
+          } else { wobble(b); sfx.soft(); record('bigsmall', wantBig ? 'big' : 'small', false); say(LINES.tryAnother); }
         });
-        return b;
+        b.append(img(I(thing), 'art')); return b;
       }));
-      ask = () => say(q.textContent);
-      await say(q.textContent);
+      ask = () => say(line);
+      await say(line);
     };
     round();
+  });
+}
+
+// ---------- Match Two (Ellie): memory pairs, two by two like Noah's ark ----------
+function matchPairs() {
+  go(() => {
+    const pairs = Math.min(prog('match').level + 1, 4) + 1;           // 3 to 5 pairs as the child grows
+    const pool = shuffle(ANIMALS).slice(0, pairs);
+    const deck = shuffle([...pool, ...pool]);
+    let open = [], found = 0, busy = false;
+    const grid = el('div', 'memory');
+    grid.style.setProperty('--cols', deck.length <= 6 ? 3 : 4);
+    deck.forEach(a => {
+      const card = button('mcard', null, async () => {
+        if (busy || card.classList.contains('up')) return;
+        card.classList.add('up'); open.push([card, a]); say(a.w);
+        if (open.length < 2) return;
+        busy = true;
+        const [[c1, a1], [c2, a2]] = open; open = [];
+        if (a1 === a2) {
+          await sleep(350); c1.classList.add('done'); c2.classList.add('done'); sfx.win(); sound(a1.s, .8); found++; record('match', a1.i, true);
+          if (found === pairs) { stars(12); await say(LINES.ellie); await giveSticker('match'); playMenu(); return; }
+        } else { await sleep(900); c1.classList.remove('up'); c2.classList.remove('up'); sfx.soft(); }
+        busy = false;
+      });
+      card.append(el('span', 'mback', null, [img('brand/kit/logo/mark.svg', 'mflame')]), el('span', 'mfront', null, [img(I(a.i), 'art')]));
+      grid.append(card);
+    });
+    screen('Match Two', playMenu, {}, grid, host('ellie'));
+    say(LINES.matchTwo);
   });
 }
 
@@ -420,7 +704,7 @@ function bubbles() {
   go(() => {
     let popped = 0;
     const field = el('div', 'field'), score = el('p', 'score', '0');
-    screen('Bubbles', playMenu, { pillar: 'play' }, score, field);
+    screen('Bubbles', playMenu, {}, score, field);
     const hues = ['#5EC8F2', '#FF8FB1', '#FFC93C', '#A98BEA', '#6CC04A'];
     const spawn = () => {
       const b = button('bubble', null, () => {
@@ -439,35 +723,62 @@ function bubbles() {
 // ================= PRAY =================
 function prayMenu() {
   go(() => {
-    const grid = el('div', 'grid castgrid');
-    const ct = (src, label, color, fn) => { const t = button('tile cast', null, fn); t.style.setProperty('--c', color); t.append(img(src, 'tcast'), el('span', 'tlab', label)); return t; };
+    const grid = el('div', 'grid big');
     grid.append(
-      ct(C('dovey'), 'Prayers', '#A98BEA', prayersMenu),
-      ct(C('hoot'), 'Stories', '#4FA37A', storiesMenu),
-      ct(C('ellie'), 'Faith ABC', '#FF8FB1', () => lettersMenu(FAITH_ABC, 'Faith ABC', prayMenu, 'ellie')),
-      ct(C('leo'), 'Noah', '#FFC93C', noahMenu),
-      ct(C('hettie-pray'), 'Bedtime', '#2E3A59', () => bedtime(PRAYERS.find(p => p.id === 'bedtime'))),
+      tile(C('dovey-pray'), 'Prayers', '#A98BEA', prayersMenu),
+      tile(C('dovey-calm'), 'Feelings', '#CDBDF7', feelingsMenu),
+      tile(C('hoot'), 'Stories', '#4FA37A', storiesMenu),
+      tile(C('ellie'), 'Faith ABC', '#FF8FB1', () => lettersMenu(FAITH_ABC, 'Faith ABC', prayMenu)),
+      tile(C('ellie-giggle'), 'Noah', '#FFC93C', noahMenu),
+      tile(C('hettie-pray'), 'Bedtime', '#2E3A59', () => bedtime(PRAYERS.find(p => p.id === 'bedtime')), 'dark'),
     );
-    screen('Pray', home, { pillar: 'pray' }, grid);
+    screen('Pray', home, {}, grid);
   }, 'pray');
 }
 function prayersMenu() {
   go(() => {
-    const grid = el('div', 'grid');
-    PRAYERS.forEach(p => {
-      const lock = !unlocked && !CONFIG.FREE_PRAYERS.includes(p.id);
-      const t = tile(p.e, p.name, '#A98BEA', () => lock ? tryLocked(t) : prayerScreen(p));
-      if (lock) lockTile(t); grid.append(t);
-    });
-    screen('Prayers', prayMenu, { pillar: 'pray' }, grid, host('dovey'));
+    const grid = el('div', 'grid big');
+    PRAYERS.forEach(p => grid.append(tile(I(p.i), p.name, '#A98BEA', () => prayerScreen(p))));
+    screen('Prayers', prayMenu, {}, grid, host('dovey'));
   }, 'pray');
 }
 function prayerScreen(p) {
   if (p.id === 'bedtime') return bedtime(p);
   go(() => {
-    const d = img(C('dovey-pray'), 'bighost tapme', 'Dovey'); d.onclick = () => { hop(d); say(p.text); };
-    screen(p.name, prayersMenu, { replay: () => say(p.text), pillar: 'pray' }, el('div', 'stage', null, [d]), el('p', 'verse', p.text));
-    say(p.text);
+    const d = img(C('dovey-pray'), 'bighost tapme', 'Dovey'); d.onclick = () => { hop(d); say(p.text, verse); };
+    const verse = el('p', 'verse', p.text);
+    screen(p.name, prayersMenu, { replay: () => say(p.text, verse) }, el('div', 'stage', null, [d]), verse);
+    say(p.text, verse);
+  }, 'pray');
+}
+// Feelings with Dovey: name the feeling, then a calm breathing game.
+function feelingsMenu() {
+  go(() => {
+    const grid = el('div', 'grid cards');
+    FEELINGS.forEach(f => {
+      const lab = el('span', 'cardlab', f.w);
+      const card = button('card', null, async () => { hop(card); await say(f.w, lab); await say(f.f); if (f.id === 'calm') breathe(); });
+      card.append(img(C(f.id === 'happy' ? 'dovey' : 'dovey-' + f.id), 'art'), lab); grid.append(card);
+    });
+    const play = button('playnow ready', null, breathe); play.append(icon('play'), el('span', null, 'Breathe with Dovey'));
+    screen('Feelings', prayMenu, {}, grid, play);
+  }, 'pray');
+}
+function breathe() {
+  go(() => {
+    const ring = el('div', 'breath', null, [img(C('dovey-calm'), 'art')]);
+    const word = el('div', 'qpill', LINES.breathe);
+    screen('Breathe', feelingsMenu, {}, word, el('div', 'stage', null, [ring]));
+    (async () => {
+      const mine = run; await say(LINES.breathe);
+      for (let i = 0; i < 3; i++) {
+        if (mine !== run) return;
+        word.textContent = LINES.in; ring.classList.add('in'); say(LINES.in); await sleep(3500);
+        if (mine !== run) return;
+        word.textContent = LINES.out; ring.classList.remove('in'); say(LINES.out); await sleep(3500);
+      }
+      if (mine === run) { await giveSticker('breathe'); feelingsMenu(); }
+    })();
   }, 'pray');
 }
 // Brand Kit p.17 "Bedtime: prayer with Hettie": night palette, slow narration, one big play button.
@@ -475,55 +786,72 @@ function bedtime(p) {
   go(() => {
     const pill = el('div', 'qpill night', 'Thank you, God, for today.');
     const scene = el('div', 'nightscene', null, [img(C('chick-sleepy'), 'chick l'), img(C('hettie-pray'), 'hettie'), img(C('chick-sleepy'), 'chick r')]);
-    const play = button('playbig', null, async () => { await say(LINES.snuggle); await say(p.text); }); play.append(icon('play'));
-    screen('Bedtime', prayMenu, { pillar: 'pray' }, pill, scene, play);
+    const play = button('playbig', null, async () => { await say(LINES.snuggle); await say(p.text, pill); }); play.append(icon('play'));
+    screen('Bedtime', prayMenu, {}, pill, scene, play);
   }, 'night');
 }
 function storiesMenu() {
   go(() => {
-    const grid = el('div', 'grid');
-    STORIES.forEach(s => {
-      const lock = !unlocked && !CONFIG.FREE_STORIES.includes(s.id);
-      const t = tile(s.e, s.name, '#4FA37A', () => lock ? tryLocked(t) : storyScreen(s, 0));
-      if (lock) lockTile(t); grid.append(t);
-    });
-    screen('Bible Stories', prayMenu, { pillar: 'pray' }, grid, host('hoot'));
+    const grid = el('div', 'grid big');
+    STORIES.forEach(s => grid.append(tile(I(s.i), s.name, '#4FA37A', () => storyScreen(s, 0))));
+    screen('Stories', prayMenu, {}, grid, host('hoot'));
   }, 'pray');
 }
 function storyScreen(s, i) {
   go(() => {
     const pg = s.pages[i];
-    const pic = button('scene', pg.s, () => { hop(pic); say(pg.t); });
+    const scene = button('storyscene', null, () => { hop(scene); say(pg.t, verse); });
+    scene.append(...pg.s.map(x => img(I(x), 'art')));
+    const verse = el('p', 'verse', pg.t);
     const prev = button('rbtn', null, () => i > 0 && storyScreen(s, i - 1)); prev.append(icon('prev'));
     const last = i === s.pages.length - 1;
-    const next = button('rbtn', null, () => last ? storiesMenu() : storyScreen(s, i + 1)); next.append(icon(last ? 'home' : 'next'));
-    screen(s.name, storiesMenu, { replay: () => say(pg.t), pillar: 'pray' }, pic, el('p', 'verse', pg.t), el('p', 'ref', s.ref), el('div', 'nav', null, [prev, next]), host('hoot'));
-    say(pg.t);
+    const next = button('rbtn', null, async () => { if (last) { await giveSticker('story-' + s.id); storiesMenu(); } else storyScreen(s, i + 1); });
+    next.append(icon(last ? 'home' : 'next'));
+    screen(s.name, storiesMenu, { replay: () => say(pg.t, verse) }, scene, verse, el('p', 'ref', s.ref), el('div', 'nav', null, [prev, next]), host('hoot'));
+    say(pg.t, verse);
   }, 'pray');
 }
 function noahMenu() {
   go(() => {
-    const grid = el('div', 'grid');
+    const grid = el('div', 'grid nums');
     for (let n = 1; n <= 10; n++) {
-      const lock = !unlocked && n > CONFIG.FREE_NUMBERS;
-      const t = button('tile num', String(n), () => lock ? tryLocked(t) : noahCount(n));
-      t.style.setProperty('--c', COLORS[n - 1]); if (lock) lockTile(t); grid.append(t);
+      const t = button('tile num', String(n), () => noahCount(n));
+      t.style.setProperty('--c', COLORS[n - 1]); grid.append(t);
     }
-    screen("Noah's Animals", prayMenu, { pillar: 'pray' }, grid);
+    screen("Noah's Animals", prayMenu, {}, grid, host('ellie'));
   }, 'pray');
 }
 function noahCount(n) {
   go(() => {
     const stage = el('div', 'stage'), objs = [];
-    for (let i = 0; i < n; i++) { const o = button('obj', NOAH[i], () => { hop(o); say(String(i + 1)); }); objs.push(o); stage.append(o); }
+    for (let i = 0; i < n; i++) {
+      const a = ANIMALS.find(x => x.i === NOAH[i]);
+      const o = button('obj', null, () => { hop(o); sound(a.s, .8); say(String(i + 1)); });
+      o.append(img(I(NOAH[i]), 'art')); objs.push(o); stage.append(o);
+    }
     const tell = async () => {
       const mine = ++run; await say(LINES.noah);
       for (let i = 0; i < n; i++) { if (mine !== run) return; hop(objs[i]); await say(String(i + 1)); await sleep(40); }
       if (mine === run) { stars(6); sfx.win(); await say(`${n} ${n === 1 ? 'animal' : 'animals'}!`); }
     };
-    screen("Noah's Animals", noahMenu, { replay: tell, pillar: 'pray' }, button('bignum', String(n), tell), stage, host('dovey'));
+    screen("Noah's Animals", noahMenu, { replay: tell }, button('bignum', String(n), tell), stage, host('ellie'));
     tell();
   }, 'pray');
+}
+
+// ---------- Sticker book ----------
+function stickerBook() {
+  go(() => {
+    const have = store.get('stickers', []);
+    const grid = el('div', 'grid stickers');
+    STICKERS.forEach(s => {
+      const got = have.includes(s);
+      const c = button('stk' + (got ? ' got' : ''), null, () => got && hop(c));
+      c.append(got ? img(I(s), 'art') : el('span', 'qmark', '?')); grid.append(c);
+    });
+    screen(`Stickers ${have.length}/${STICKERS.length}`, home, {}, grid, host('pip-giggle', LINES.stickerBook));
+    say(LINES.stickerBook);
+  });
 }
 
 // ---------- Goodbye (session timer) ----------
@@ -536,40 +864,38 @@ function goodbye() {
   }, 'night');
 }
 
-// ================= Grown-ups area =================
+// ================= Grown-ups area (behind the gate) =================
+const TOPIC_NAMES = { animals: 'Animal sounds', sky: 'Sun, moon & stars', planets: 'Planets', parade: 'Planet order', count: 'Counting',
+  colors: 'Colors', shapes: 'Shapes', 'words-food': 'Food words', 'words-go': 'Things that go', 'words-body': 'My body',
+  bigsmall: 'Big & small', match: 'Memory pairs', music: 'Music', breathe: 'Calm breathing' };
 function parentMenu() {
   go(() => {
     const list = el('div', 'plist');
     list.append(
-      unlocked ? el('div', 'pnote ok', 'Full version unlocked. Thank you!') : button('pbtn gold', 'Unlock everything (' + CONFIG.PRICE_TEXT + ')', unlockScreen),
+      button('pbtn', 'This week', progressScreen),
       button('pbtn', 'Record my voice', recordScreen),
       button('pbtn', 'Privacy', privacyScreen),
-      el('p', 'pnote small', `Session timer: ${CONFIG.SESSION_MINUTES} minutes, then Mama Hettie says goodbye.`),
+      el('p', 'pnote small', `Session timer: ${CONFIG.SESSION_MINUTES} minutes, then Mama Hettie says goodbye. Sounds: CC0 recordings from Freesound via Openverse.`),
     );
-    if (isLocal) list.append(button('pbtn', unlocked ? 'Dev: lock again' : 'Dev: unlock for testing', () => { unlocked = !unlocked; localStorage.setItem('unlocked', unlocked ? '1' : '0'); parentMenu(); }));
     screen('Grown-ups', home, {}, el('div', 'scroll', null, [list]));
   }, 'grown');
 }
-function unlockScreen() {
+function progressScreen() {
   go(() => {
-    const key = el('input', 'pinput'); key.placeholder = 'License key or test code'; key.autocomplete = 'off';
-    const msg = el('p', 'pnote');
-    const buy = CONFIG.BUY_URL ? el('a', 'pbtn gold', 'Buy the full version (' + CONFIG.PRICE_TEXT + ')') : el('p', 'pnote', 'Purchase link coming soon.');
-    if (CONFIG.BUY_URL) { buy.href = CONFIG.BUY_URL; buy.target = '_blank'; buy.rel = 'noopener'; }
-    const done = () => { unlocked = true; localStorage.setItem('unlocked', '1'); msg.textContent = 'Unlocked! Thank you.'; stars(); setTimeout(parentMenu, 1200); };
-    const act = button('pbtn', 'Activate', async () => {
-      const k = key.value.trim(); if (!k) return;
-      if (k.toUpperCase() === CONFIG.TEST_CODE) return done();
-      msg.textContent = 'Checking...';
-      try {
-        const r = await fetch(CONFIG.LICENSE_API, { method: 'POST', headers: { Accept: 'application/json' }, body: new URLSearchParams({ license_key: k, instance_name: 'little-lights-' + Math.random().toString(36).slice(2, 8) }) });
-        const d = await r.json();
-        if (d.activated || d.valid) { localStorage.setItem('licenseKey', k); done(); }
-        else msg.textContent = d.error || 'That key did not work. Please check it and try again.';
-      } catch { msg.textContent = 'Could not reach the license server. Please connect to the internet once to activate.'; }
+    const week = store.get('week', {}), since = Date.now() - 7 * 864e5, tot = {};
+    Object.entries(week).forEach(([d, topics]) => { if (new Date(d).getTime() >= since) Object.entries(topics).forEach(([t, n]) => tot[t] = (tot[t] || 0) + n); });
+    const list = el('div', 'plist');
+    const rows = Object.entries(tot).sort((a, b) => b[1] - a[1]);
+    list.append(el('p', 'pnote', rows.length ? 'Correct answers in the last 7 days. Stored only on this device.' : 'Nothing yet this week. Play together and it will show here.'));
+    const max = Math.max(1, ...rows.map(r => r[1]));
+    rows.forEach(([t, n]) => {
+      const bar = el('div', 'pbar'); bar.style.width = (n / max * 100) + '%';
+      const p = prog(t), lvl = el('span', 'plvl', `level ${p.level - 1}`);
+      list.append(el('div', 'prow', null, [el('span', 'pname', TOPIC_NAMES[t] || t), el('div', 'ptrack', null, [bar]), el('span', 'pnum', String(n)), lvl]));
     });
-    screen('Unlock', parentMenu, {}, el('div', 'scroll', null, [el('div', 'plist', null, [
-      el('p', 'pnote', 'One purchase unlocks every Learn, Play and Pray activity. No subscription. No ads.'), buy, key, act, msg])]));
+    const have = store.get('stickers', []).length;
+    list.append(el('p', 'pnote small', `Stickers collected: ${have} of ${STICKERS.length}.`));
+    screen('This week', parentMenu, {}, el('div', 'scroll', null, [list]));
   }, 'grown');
 }
 function recordScreen() {
@@ -578,8 +904,8 @@ function recordScreen() {
       ['Numbers', Array.from({ length: 10 }, (_, i) => String(i + 1))],
       ['Praise', PRAISE],
       ['Letters', Array.from({ length: 26 }, (_, i) => String.fromCharCode(65 + i))],
+      ['Animals', ANIMALS.map(a => a.w)],
       ['Prayers', PRAYERS.map(p => p.text)],
-      ...CATS.map(c => [c.name, c.items.map(i => i.w)]),
     ];
     const list = el('div', 'plist');
     list.append(el('p', 'pnote', 'Tap record and speak, then tap stop. Your child will hear your voice instead of the computer voice. Recordings never leave this device.'));
@@ -611,9 +937,9 @@ function recRow(phrase) {
 function privacyScreen() {
   go(() => {
     screen('Privacy', parentMenu, {}, el('div', 'scroll', null, [el('div', 'plist', null, [
-      el('p', 'pnote', 'Little Lights collects nothing from your child. No accounts, no ads, no analytics, no trackers, no chat and no links out.'),
-      el('p', 'pnote', 'Progress, unlock status and any voice recordings stay on this device. The only time the app uses the internet is to check a license key when you activate the full version.'),
-      el('p', 'pnote', 'The grown-ups area is behind a hold-and-sum gate so little fingers cannot reach purchases or settings.'),
+      el('p', 'pnote', 'Little Lights collects nothing from your child. No accounts, no ads, no analytics, no trackers, no chat, no purchases and no links out.'),
+      el('p', 'pnote', 'Progress, stickers and any voice recordings stay on this device. The app does not use the internet after it has loaded.'),
+      el('p', 'pnote', 'The grown-ups area is behind a hold-and-sum gate so little fingers cannot reach settings.'),
     ])]));
   }, 'grown');
 }
@@ -626,4 +952,5 @@ fetch('audio/manifest.json').then(r => r.json()).then(m => {
   preload(Object.keys(m).filter(k => /^(\d+|[A-Z])$/.test(k) || PRAISE.includes(k) || Object.values(LINES).includes(k)));
   setTimeout(() => preload(Object.keys(m)), 1500);
 }).catch(() => {});
+ANIMALS.forEach(a => setTimeout(() => loadFile(`sounds/${a.s}.mp3`), 2500));
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');

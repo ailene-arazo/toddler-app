@@ -1,0 +1,1122 @@
+{
+ "brand": "Little Lights",
+ "generated_from": "brand kit vector source (art.py)",
+ "assets": [
+  {
+   "id": "cast/pip/pip-happy",
+   "name": "Pip the Lamb, happy",
+   "svg": "cast/pip/pip-happy.svg",
+   "pdf": "cast/pip/pip-happy.pdf",
+   "png": {
+    "256": "cast/pip/pip-happy@256.png",
+    "512": "cast/pip/pip-happy@512.png",
+    "1024": "cast/pip/pip-happy@1024.png"
+   },
+   "aspect": 0.7925
+  },
+  {
+   "id": "cast/pip/pip-giggle",
+   "name": "Pip the Lamb, giggle",
+   "svg": "cast/pip/pip-giggle.svg",
+   "pdf": "cast/pip/pip-giggle.pdf",
+   "png": {
+    "256": "cast/pip/pip-giggle@256.png",
+    "512": "cast/pip/pip-giggle@512.png",
+    "1024": "cast/pip/pip-giggle@1024.png"
+   },
+   "aspect": 0.7925
+  },
+  {
+   "id": "cast/pip/pip-wonder",
+   "name": "Pip the Lamb, wonder",
+   "svg": "cast/pip/pip-wonder.svg",
+   "pdf": "cast/pip/pip-wonder.pdf",
+   "png": {
+    "256": "cast/pip/pip-wonder@256.png",
+    "512": "cast/pip/pip-wonder@512.png",
+    "1024": "cast/pip/pip-wonder@1024.png"
+   },
+   "aspect": 0.7925
+  },
+  {
+   "id": "cast/pip/pip-calm",
+   "name": "Pip the Lamb, calm",
+   "svg": "cast/pip/pip-calm.svg",
+   "pdf": "cast/pip/pip-calm.pdf",
+   "png": {
+    "256": "cast/pip/pip-calm@256.png",
+    "512": "cast/pip/pip-calm@512.png",
+    "1024": "cast/pip/pip-calm@1024.png"
+   },
+   "aspect": 0.7925
+  },
+  {
+   "id": "cast/pip/pip-pray",
+   "name": "Pip the Lamb, pray",
+   "svg": "cast/pip/pip-pray.svg",
+   "pdf": "cast/pip/pip-pray.pdf",
+   "png": {
+    "256": "cast/pip/pip-pray@256.png",
+    "512": "cast/pip/pip-pray@512.png",
+    "1024": "cast/pip/pip-pray@1024.png"
+   },
+   "aspect": 0.7925
+  },
+  {
+   "id": "cast/pip/pip-sleepy",
+   "name": "Pip the Lamb, sleepy",
+   "svg": "cast/pip/pip-sleepy.svg",
+   "pdf": "cast/pip/pip-sleepy.pdf",
+   "png": {
+    "256": "cast/pip/pip-sleepy@256.png",
+    "512": "cast/pip/pip-sleepy@512.png",
+    "1024": "cast/pip/pip-sleepy@1024.png"
+   },
+   "aspect": 0.7925
+  },
+  {
+   "id": "cast/pip/pip-sad",
+   "name": "Pip the Lamb, sad",
+   "svg": "cast/pip/pip-sad.svg",
+   "pdf": "cast/pip/pip-sad.pdf",
+   "png": {
+    "256": "cast/pip/pip-sad@256.png",
+    "512": "cast/pip/pip-sad@512.png",
+    "1024": "cast/pip/pip-sad@1024.png"
+   },
+   "aspect": 0.7925
+  },
+  {
+   "id": "cast/pip/pip-scared",
+   "name": "Pip the Lamb, scared",
+   "svg": "cast/pip/pip-scared.svg",
+   "pdf": "cast/pip/pip-scared.pdf",
+   "png": {
+    "256": "cast/pip/pip-scared@256.png",
+    "512": "cast/pip/pip-scared@512.png",
+    "1024": "cast/pip/pip-scared@1024.png"
+   },
+   "aspect": 0.7925
+  },
+  {
+   "id": "cast/pip/pip-brave",
+   "name": "Pip the Lamb, brave",
+   "svg": "cast/pip/pip-brave.svg",
+   "pdf": "cast/pip/pip-brave.pdf",
+   "png": {
+    "256": "cast/pip/pip-brave@256.png",
+    "512": "cast/pip/pip-brave@512.png",
+    "1024": "cast/pip/pip-brave@1024.png"
+   },
+   "aspect": 0.7925
+  },
+  {
+   "id": "cast/dovey/dovey-happy",
+   "name": "Dovey the Dove, happy",
+   "svg": "cast/dovey/dovey-happy.svg",
+   "pdf": "cast/dovey/dovey-happy.pdf",
+   "png": {
+    "256": "cast/dovey/dovey-happy@256.png",
+    "512": "cast/dovey/dovey-happy@512.png",
+    "1024": "cast/dovey/dovey-happy@1024.png"
+   },
+   "aspect": 1.5747
+  },
+  {
+   "id": "cast/dovey/dovey-giggle",
+   "name": "Dovey the Dove, giggle",
+   "svg": "cast/dovey/dovey-giggle.svg",
+   "pdf": "cast/dovey/dovey-giggle.pdf",
+   "png": {
+    "256": "cast/dovey/dovey-giggle@256.png",
+    "512": "cast/dovey/dovey-giggle@512.png",
+    "1024": "cast/dovey/dovey-giggle@1024.png"
+   },
+   "aspect": 1.5747
+  },
+  {
+   "id": "cast/dovey/dovey-wonder",
+   "name": "Dovey the Dove, wonder",
+   "svg": "cast/dovey/dovey-wonder.svg",
+   "pdf": "cast/dovey/dovey-wonder.pdf",
+   "png": {
+    "256": "cast/dovey/dovey-wonder@256.png",
+    "512": "cast/dovey/dovey-wonder@512.png",
+    "1024": "cast/dovey/dovey-wonder@1024.png"
+   },
+   "aspect": 1.5747
+  },
+  {
+   "id": "cast/dovey/dovey-calm",
+   "name": "Dovey the Dove, calm",
+   "svg": "cast/dovey/dovey-calm.svg",
+   "pdf": "cast/dovey/dovey-calm.pdf",
+   "png": {
+    "256": "cast/dovey/dovey-calm@256.png",
+    "512": "cast/dovey/dovey-calm@512.png",
+    "1024": "cast/dovey/dovey-calm@1024.png"
+   },
+   "aspect": 1.5747
+  },
+  {
+   "id": "cast/dovey/dovey-pray",
+   "name": "Dovey the Dove, pray",
+   "svg": "cast/dovey/dovey-pray.svg",
+   "pdf": "cast/dovey/dovey-pray.pdf",
+   "png": {
+    "256": "cast/dovey/dovey-pray@256.png",
+    "512": "cast/dovey/dovey-pray@512.png",
+    "1024": "cast/dovey/dovey-pray@1024.png"
+   },
+   "aspect": 1.5747
+  },
+  {
+   "id": "cast/dovey/dovey-sleepy",
+   "name": "Dovey the Dove, sleepy",
+   "svg": "cast/dovey/dovey-sleepy.svg",
+   "pdf": "cast/dovey/dovey-sleepy.pdf",
+   "png": {
+    "256": "cast/dovey/dovey-sleepy@256.png",
+    "512": "cast/dovey/dovey-sleepy@512.png",
+    "1024": "cast/dovey/dovey-sleepy@1024.png"
+   },
+   "aspect": 1.5747
+  },
+  {
+   "id": "cast/dovey/dovey-sad",
+   "name": "Dovey the Dove, sad",
+   "svg": "cast/dovey/dovey-sad.svg",
+   "pdf": "cast/dovey/dovey-sad.pdf",
+   "png": {
+    "256": "cast/dovey/dovey-sad@256.png",
+    "512": "cast/dovey/dovey-sad@512.png",
+    "1024": "cast/dovey/dovey-sad@1024.png"
+   },
+   "aspect": 1.5747
+  },
+  {
+   "id": "cast/dovey/dovey-scared",
+   "name": "Dovey the Dove, scared",
+   "svg": "cast/dovey/dovey-scared.svg",
+   "pdf": "cast/dovey/dovey-scared.pdf",
+   "png": {
+    "256": "cast/dovey/dovey-scared@256.png",
+    "512": "cast/dovey/dovey-scared@512.png",
+    "1024": "cast/dovey/dovey-scared@1024.png"
+   },
+   "aspect": 1.5747
+  },
+  {
+   "id": "cast/dovey/dovey-brave",
+   "name": "Dovey the Dove, brave",
+   "svg": "cast/dovey/dovey-brave.svg",
+   "pdf": "cast/dovey/dovey-brave.pdf",
+   "png": {
+    "256": "cast/dovey/dovey-brave@256.png",
+    "512": "cast/dovey/dovey-brave@512.png",
+    "1024": "cast/dovey/dovey-brave@1024.png"
+   },
+   "aspect": 1.5747
+  },
+  {
+   "id": "cast/leo/leo-happy",
+   "name": "Leo the Lion, happy",
+   "svg": "cast/leo/leo-happy.svg",
+   "pdf": "cast/leo/leo-happy.pdf",
+   "png": {
+    "256": "cast/leo/leo-happy@256.png",
+    "512": "cast/leo/leo-happy@512.png",
+    "1024": "cast/leo/leo-happy@1024.png"
+   },
+   "aspect": 0.787
+  },
+  {
+   "id": "cast/leo/leo-giggle",
+   "name": "Leo the Lion, giggle",
+   "svg": "cast/leo/leo-giggle.svg",
+   "pdf": "cast/leo/leo-giggle.pdf",
+   "png": {
+    "256": "cast/leo/leo-giggle@256.png",
+    "512": "cast/leo/leo-giggle@512.png",
+    "1024": "cast/leo/leo-giggle@1024.png"
+   },
+   "aspect": 0.787
+  },
+  {
+   "id": "cast/leo/leo-wonder",
+   "name": "Leo the Lion, wonder",
+   "svg": "cast/leo/leo-wonder.svg",
+   "pdf": "cast/leo/leo-wonder.pdf",
+   "png": {
+    "256": "cast/leo/leo-wonder@256.png",
+    "512": "cast/leo/leo-wonder@512.png",
+    "1024": "cast/leo/leo-wonder@1024.png"
+   },
+   "aspect": 0.787
+  },
+  {
+   "id": "cast/leo/leo-calm",
+   "name": "Leo the Lion, calm",
+   "svg": "cast/leo/leo-calm.svg",
+   "pdf": "cast/leo/leo-calm.pdf",
+   "png": {
+    "256": "cast/leo/leo-calm@256.png",
+    "512": "cast/leo/leo-calm@512.png",
+    "1024": "cast/leo/leo-calm@1024.png"
+   },
+   "aspect": 0.787
+  },
+  {
+   "id": "cast/leo/leo-pray",
+   "name": "Leo the Lion, pray",
+   "svg": "cast/leo/leo-pray.svg",
+   "pdf": "cast/leo/leo-pray.pdf",
+   "png": {
+    "256": "cast/leo/leo-pray@256.png",
+    "512": "cast/leo/leo-pray@512.png",
+    "1024": "cast/leo/leo-pray@1024.png"
+   },
+   "aspect": 0.787
+  },
+  {
+   "id": "cast/leo/leo-sleepy",
+   "name": "Leo the Lion, sleepy",
+   "svg": "cast/leo/leo-sleepy.svg",
+   "pdf": "cast/leo/leo-sleepy.pdf",
+   "png": {
+    "256": "cast/leo/leo-sleepy@256.png",
+    "512": "cast/leo/leo-sleepy@512.png",
+    "1024": "cast/leo/leo-sleepy@1024.png"
+   },
+   "aspect": 0.787
+  },
+  {
+   "id": "cast/leo/leo-sad",
+   "name": "Leo the Lion, sad",
+   "svg": "cast/leo/leo-sad.svg",
+   "pdf": "cast/leo/leo-sad.pdf",
+   "png": {
+    "256": "cast/leo/leo-sad@256.png",
+    "512": "cast/leo/leo-sad@512.png",
+    "1024": "cast/leo/leo-sad@1024.png"
+   },
+   "aspect": 0.787
+  },
+  {
+   "id": "cast/leo/leo-scared",
+   "name": "Leo the Lion, scared",
+   "svg": "cast/leo/leo-scared.svg",
+   "pdf": "cast/leo/leo-scared.pdf",
+   "png": {
+    "256": "cast/leo/leo-scared@256.png",
+    "512": "cast/leo/leo-scared@512.png",
+    "1024": "cast/leo/leo-scared@1024.png"
+   },
+   "aspect": 0.787
+  },
+  {
+   "id": "cast/leo/leo-brave",
+   "name": "Leo the Lion, brave",
+   "svg": "cast/leo/leo-brave.svg",
+   "pdf": "cast/leo/leo-brave.pdf",
+   "png": {
+    "256": "cast/leo/leo-brave@256.png",
+    "512": "cast/leo/leo-brave@512.png",
+    "1024": "cast/leo/leo-brave@1024.png"
+   },
+   "aspect": 0.787
+  },
+  {
+   "id": "cast/dusty/dusty-happy",
+   "name": "Dusty the Donkey, happy",
+   "svg": "cast/dusty/dusty-happy.svg",
+   "pdf": "cast/dusty/dusty-happy.pdf",
+   "png": {
+    "256": "cast/dusty/dusty-happy@256.png",
+    "512": "cast/dusty/dusty-happy@512.png",
+    "1024": "cast/dusty/dusty-happy@1024.png"
+   },
+   "aspect": 0.4628
+  },
+  {
+   "id": "cast/dusty/dusty-giggle",
+   "name": "Dusty the Donkey, giggle",
+   "svg": "cast/dusty/dusty-giggle.svg",
+   "pdf": "cast/dusty/dusty-giggle.pdf",
+   "png": {
+    "256": "cast/dusty/dusty-giggle@256.png",
+    "512": "cast/dusty/dusty-giggle@512.png",
+    "1024": "cast/dusty/dusty-giggle@1024.png"
+   },
+   "aspect": 0.4628
+  },
+  {
+   "id": "cast/dusty/dusty-wonder",
+   "name": "Dusty the Donkey, wonder",
+   "svg": "cast/dusty/dusty-wonder.svg",
+   "pdf": "cast/dusty/dusty-wonder.pdf",
+   "png": {
+    "256": "cast/dusty/dusty-wonder@256.png",
+    "512": "cast/dusty/dusty-wonder@512.png",
+    "1024": "cast/dusty/dusty-wonder@1024.png"
+   },
+   "aspect": 0.4628
+  },
+  {
+   "id": "cast/dusty/dusty-calm",
+   "name": "Dusty the Donkey, calm",
+   "svg": "cast/dusty/dusty-calm.svg",
+   "pdf": "cast/dusty/dusty-calm.pdf",
+   "png": {
+    "256": "cast/dusty/dusty-calm@256.png",
+    "512": "cast/dusty/dusty-calm@512.png",
+    "1024": "cast/dusty/dusty-calm@1024.png"
+   },
+   "aspect": 0.4628
+  },
+  {
+   "id": "cast/dusty/dusty-pray",
+   "name": "Dusty the Donkey, pray",
+   "svg": "cast/dusty/dusty-pray.svg",
+   "pdf": "cast/dusty/dusty-pray.pdf",
+   "png": {
+    "256": "cast/dusty/dusty-pray@256.png",
+    "512": "cast/dusty/dusty-pray@512.png",
+    "1024": "cast/dusty/dusty-pray@1024.png"
+   },
+   "aspect": 0.4628
+  },
+  {
+   "id": "cast/dusty/dusty-sleepy",
+   "name": "Dusty the Donkey, sleepy",
+   "svg": "cast/dusty/dusty-sleepy.svg",
+   "pdf": "cast/dusty/dusty-sleepy.pdf",
+   "png": {
+    "256": "cast/dusty/dusty-sleepy@256.png",
+    "512": "cast/dusty/dusty-sleepy@512.png",
+    "1024": "cast/dusty/dusty-sleepy@1024.png"
+   },
+   "aspect": 0.4628
+  },
+  {
+   "id": "cast/dusty/dusty-sad",
+   "name": "Dusty the Donkey, sad",
+   "svg": "cast/dusty/dusty-sad.svg",
+   "pdf": "cast/dusty/dusty-sad.pdf",
+   "png": {
+    "256": "cast/dusty/dusty-sad@256.png",
+    "512": "cast/dusty/dusty-sad@512.png",
+    "1024": "cast/dusty/dusty-sad@1024.png"
+   },
+   "aspect": 0.4628
+  },
+  {
+   "id": "cast/dusty/dusty-scared",
+   "name": "Dusty the Donkey, scared",
+   "svg": "cast/dusty/dusty-scared.svg",
+   "pdf": "cast/dusty/dusty-scared.pdf",
+   "png": {
+    "256": "cast/dusty/dusty-scared@256.png",
+    "512": "cast/dusty/dusty-scared@512.png",
+    "1024": "cast/dusty/dusty-scared@1024.png"
+   },
+   "aspect": 0.4628
+  },
+  {
+   "id": "cast/dusty/dusty-brave",
+   "name": "Dusty the Donkey, brave",
+   "svg": "cast/dusty/dusty-brave.svg",
+   "pdf": "cast/dusty/dusty-brave.pdf",
+   "png": {
+    "256": "cast/dusty/dusty-brave@256.png",
+    "512": "cast/dusty/dusty-brave@512.png",
+    "1024": "cast/dusty/dusty-brave@1024.png"
+   },
+   "aspect": 0.4628
+  },
+  {
+   "id": "cast/ellie/ellie-happy",
+   "name": "Ellie the Elephant, happy",
+   "svg": "cast/ellie/ellie-happy.svg",
+   "pdf": "cast/ellie/ellie-happy.pdf",
+   "png": {
+    "256": "cast/ellie/ellie-happy@256.png",
+    "512": "cast/ellie/ellie-happy@512.png",
+    "1024": "cast/ellie/ellie-happy@1024.png"
+   },
+   "aspect": 1.0309
+  },
+  {
+   "id": "cast/ellie/ellie-giggle",
+   "name": "Ellie the Elephant, giggle",
+   "svg": "cast/ellie/ellie-giggle.svg",
+   "pdf": "cast/ellie/ellie-giggle.pdf",
+   "png": {
+    "256": "cast/ellie/ellie-giggle@256.png",
+    "512": "cast/ellie/ellie-giggle@512.png",
+    "1024": "cast/ellie/ellie-giggle@1024.png"
+   },
+   "aspect": 1.0309
+  },
+  {
+   "id": "cast/ellie/ellie-wonder",
+   "name": "Ellie the Elephant, wonder",
+   "svg": "cast/ellie/ellie-wonder.svg",
+   "pdf": "cast/ellie/ellie-wonder.pdf",
+   "png": {
+    "256": "cast/ellie/ellie-wonder@256.png",
+    "512": "cast/ellie/ellie-wonder@512.png",
+    "1024": "cast/ellie/ellie-wonder@1024.png"
+   },
+   "aspect": 1.0309
+  },
+  {
+   "id": "cast/ellie/ellie-calm",
+   "name": "Ellie the Elephant, calm",
+   "svg": "cast/ellie/ellie-calm.svg",
+   "pdf": "cast/ellie/ellie-calm.pdf",
+   "png": {
+    "256": "cast/ellie/ellie-calm@256.png",
+    "512": "cast/ellie/ellie-calm@512.png",
+    "1024": "cast/ellie/ellie-calm@1024.png"
+   },
+   "aspect": 1.0309
+  },
+  {
+   "id": "cast/ellie/ellie-pray",
+   "name": "Ellie the Elephant, pray",
+   "svg": "cast/ellie/ellie-pray.svg",
+   "pdf": "cast/ellie/ellie-pray.pdf",
+   "png": {
+    "256": "cast/ellie/ellie-pray@256.png",
+    "512": "cast/ellie/ellie-pray@512.png",
+    "1024": "cast/ellie/ellie-pray@1024.png"
+   },
+   "aspect": 1.0309
+  },
+  {
+   "id": "cast/ellie/ellie-sleepy",
+   "name": "Ellie the Elephant, sleepy",
+   "svg": "cast/ellie/ellie-sleepy.svg",
+   "pdf": "cast/ellie/ellie-sleepy.pdf",
+   "png": {
+    "256": "cast/ellie/ellie-sleepy@256.png",
+    "512": "cast/ellie/ellie-sleepy@512.png",
+    "1024": "cast/ellie/ellie-sleepy@1024.png"
+   },
+   "aspect": 1.0309
+  },
+  {
+   "id": "cast/ellie/ellie-sad",
+   "name": "Ellie the Elephant, sad",
+   "svg": "cast/ellie/ellie-sad.svg",
+   "pdf": "cast/ellie/ellie-sad.pdf",
+   "png": {
+    "256": "cast/ellie/ellie-sad@256.png",
+    "512": "cast/ellie/ellie-sad@512.png",
+    "1024": "cast/ellie/ellie-sad@1024.png"
+   },
+   "aspect": 1.0309
+  },
+  {
+   "id": "cast/ellie/ellie-scared",
+   "name": "Ellie the Elephant, scared",
+   "svg": "cast/ellie/ellie-scared.svg",
+   "pdf": "cast/ellie/ellie-scared.pdf",
+   "png": {
+    "256": "cast/ellie/ellie-scared@256.png",
+    "512": "cast/ellie/ellie-scared@512.png",
+    "1024": "cast/ellie/ellie-scared@1024.png"
+   },
+   "aspect": 1.0309
+  },
+  {
+   "id": "cast/ellie/ellie-brave",
+   "name": "Ellie the Elephant, brave",
+   "svg": "cast/ellie/ellie-brave.svg",
+   "pdf": "cast/ellie/ellie-brave.pdf",
+   "png": {
+    "256": "cast/ellie/ellie-brave@256.png",
+    "512": "cast/ellie/ellie-brave@512.png",
+    "1024": "cast/ellie/ellie-brave@1024.png"
+   },
+   "aspect": 1.0309
+  },
+  {
+   "id": "cast/hoot/hoot-happy",
+   "name": "Professor Hoot the Owl, happy",
+   "svg": "cast/hoot/hoot-happy.svg",
+   "pdf": "cast/hoot/hoot-happy.pdf",
+   "png": {
+    "256": "cast/hoot/hoot-happy@256.png",
+    "512": "cast/hoot/hoot-happy@512.png",
+    "1024": "cast/hoot/hoot-happy@1024.png"
+   },
+   "aspect": 0.6606
+  },
+  {
+   "id": "cast/hoot/hoot-giggle",
+   "name": "Professor Hoot the Owl, giggle",
+   "svg": "cast/hoot/hoot-giggle.svg",
+   "pdf": "cast/hoot/hoot-giggle.pdf",
+   "png": {
+    "256": "cast/hoot/hoot-giggle@256.png",
+    "512": "cast/hoot/hoot-giggle@512.png",
+    "1024": "cast/hoot/hoot-giggle@1024.png"
+   },
+   "aspect": 0.6606
+  },
+  {
+   "id": "cast/hoot/hoot-wonder",
+   "name": "Professor Hoot the Owl, wonder",
+   "svg": "cast/hoot/hoot-wonder.svg",
+   "pdf": "cast/hoot/hoot-wonder.pdf",
+   "png": {
+    "256": "cast/hoot/hoot-wonder@256.png",
+    "512": "cast/hoot/hoot-wonder@512.png",
+    "1024": "cast/hoot/hoot-wonder@1024.png"
+   },
+   "aspect": 0.6606
+  },
+  {
+   "id": "cast/hoot/hoot-calm",
+   "name": "Professor Hoot the Owl, calm",
+   "svg": "cast/hoot/hoot-calm.svg",
+   "pdf": "cast/hoot/hoot-calm.pdf",
+   "png": {
+    "256": "cast/hoot/hoot-calm@256.png",
+    "512": "cast/hoot/hoot-calm@512.png",
+    "1024": "cast/hoot/hoot-calm@1024.png"
+   },
+   "aspect": 0.6606
+  },
+  {
+   "id": "cast/hoot/hoot-pray",
+   "name": "Professor Hoot the Owl, pray",
+   "svg": "cast/hoot/hoot-pray.svg",
+   "pdf": "cast/hoot/hoot-pray.pdf",
+   "png": {
+    "256": "cast/hoot/hoot-pray@256.png",
+    "512": "cast/hoot/hoot-pray@512.png",
+    "1024": "cast/hoot/hoot-pray@1024.png"
+   },
+   "aspect": 0.6606
+  },
+  {
+   "id": "cast/hoot/hoot-sleepy",
+   "name": "Professor Hoot the Owl, sleepy",
+   "svg": "cast/hoot/hoot-sleepy.svg",
+   "pdf": "cast/hoot/hoot-sleepy.pdf",
+   "png": {
+    "256": "cast/hoot/hoot-sleepy@256.png",
+    "512": "cast/hoot/hoot-sleepy@512.png",
+    "1024": "cast/hoot/hoot-sleepy@1024.png"
+   },
+   "aspect": 0.6606
+  },
+  {
+   "id": "cast/hoot/hoot-sad",
+   "name": "Professor Hoot the Owl, sad",
+   "svg": "cast/hoot/hoot-sad.svg",
+   "pdf": "cast/hoot/hoot-sad.pdf",
+   "png": {
+    "256": "cast/hoot/hoot-sad@256.png",
+    "512": "cast/hoot/hoot-sad@512.png",
+    "1024": "cast/hoot/hoot-sad@1024.png"
+   },
+   "aspect": 0.6606
+  },
+  {
+   "id": "cast/hoot/hoot-scared",
+   "name": "Professor Hoot the Owl, scared",
+   "svg": "cast/hoot/hoot-scared.svg",
+   "pdf": "cast/hoot/hoot-scared.pdf",
+   "png": {
+    "256": "cast/hoot/hoot-scared@256.png",
+    "512": "cast/hoot/hoot-scared@512.png",
+    "1024": "cast/hoot/hoot-scared@1024.png"
+   },
+   "aspect": 0.6606
+  },
+  {
+   "id": "cast/hoot/hoot-brave",
+   "name": "Professor Hoot the Owl, brave",
+   "svg": "cast/hoot/hoot-brave.svg",
+   "pdf": "cast/hoot/hoot-brave.pdf",
+   "png": {
+    "256": "cast/hoot/hoot-brave@256.png",
+    "512": "cast/hoot/hoot-brave@512.png",
+    "1024": "cast/hoot/hoot-brave@1024.png"
+   },
+   "aspect": 0.6606
+  },
+  {
+   "id": "cast/hettie/hettie-happy",
+   "name": "Mama Hettie the Hen, happy",
+   "svg": "cast/hettie/hettie-happy.svg",
+   "pdf": "cast/hettie/hettie-happy.pdf",
+   "png": {
+    "256": "cast/hettie/hettie-happy@256.png",
+    "512": "cast/hettie/hettie-happy@512.png",
+    "1024": "cast/hettie/hettie-happy@1024.png"
+   },
+   "aspect": 0.8
+  },
+  {
+   "id": "cast/hettie/hettie-giggle",
+   "name": "Mama Hettie the Hen, giggle",
+   "svg": "cast/hettie/hettie-giggle.svg",
+   "pdf": "cast/hettie/hettie-giggle.pdf",
+   "png": {
+    "256": "cast/hettie/hettie-giggle@256.png",
+    "512": "cast/hettie/hettie-giggle@512.png",
+    "1024": "cast/hettie/hettie-giggle@1024.png"
+   },
+   "aspect": 0.8
+  },
+  {
+   "id": "cast/hettie/hettie-wonder",
+   "name": "Mama Hettie the Hen, wonder",
+   "svg": "cast/hettie/hettie-wonder.svg",
+   "pdf": "cast/hettie/hettie-wonder.pdf",
+   "png": {
+    "256": "cast/hettie/hettie-wonder@256.png",
+    "512": "cast/hettie/hettie-wonder@512.png",
+    "1024": "cast/hettie/hettie-wonder@1024.png"
+   },
+   "aspect": 0.8
+  },
+  {
+   "id": "cast/hettie/hettie-calm",
+   "name": "Mama Hettie the Hen, calm",
+   "svg": "cast/hettie/hettie-calm.svg",
+   "pdf": "cast/hettie/hettie-calm.pdf",
+   "png": {
+    "256": "cast/hettie/hettie-calm@256.png",
+    "512": "cast/hettie/hettie-calm@512.png",
+    "1024": "cast/hettie/hettie-calm@1024.png"
+   },
+   "aspect": 0.8
+  },
+  {
+   "id": "cast/hettie/hettie-pray",
+   "name": "Mama Hettie the Hen, pray",
+   "svg": "cast/hettie/hettie-pray.svg",
+   "pdf": "cast/hettie/hettie-pray.pdf",
+   "png": {
+    "256": "cast/hettie/hettie-pray@256.png",
+    "512": "cast/hettie/hettie-pray@512.png",
+    "1024": "cast/hettie/hettie-pray@1024.png"
+   },
+   "aspect": 0.8
+  },
+  {
+   "id": "cast/hettie/hettie-sleepy",
+   "name": "Mama Hettie the Hen, sleepy",
+   "svg": "cast/hettie/hettie-sleepy.svg",
+   "pdf": "cast/hettie/hettie-sleepy.pdf",
+   "png": {
+    "256": "cast/hettie/hettie-sleepy@256.png",
+    "512": "cast/hettie/hettie-sleepy@512.png",
+    "1024": "cast/hettie/hettie-sleepy@1024.png"
+   },
+   "aspect": 0.8
+  },
+  {
+   "id": "cast/hettie/hettie-sad",
+   "name": "Mama Hettie the Hen, sad",
+   "svg": "cast/hettie/hettie-sad.svg",
+   "pdf": "cast/hettie/hettie-sad.pdf",
+   "png": {
+    "256": "cast/hettie/hettie-sad@256.png",
+    "512": "cast/hettie/hettie-sad@512.png",
+    "1024": "cast/hettie/hettie-sad@1024.png"
+   },
+   "aspect": 0.8
+  },
+  {
+   "id": "cast/hettie/hettie-scared",
+   "name": "Mama Hettie the Hen, scared",
+   "svg": "cast/hettie/hettie-scared.svg",
+   "pdf": "cast/hettie/hettie-scared.pdf",
+   "png": {
+    "256": "cast/hettie/hettie-scared@256.png",
+    "512": "cast/hettie/hettie-scared@512.png",
+    "1024": "cast/hettie/hettie-scared@1024.png"
+   },
+   "aspect": 0.8
+  },
+  {
+   "id": "cast/hettie/hettie-brave",
+   "name": "Mama Hettie the Hen, brave",
+   "svg": "cast/hettie/hettie-brave.svg",
+   "pdf": "cast/hettie/hettie-brave.pdf",
+   "png": {
+    "256": "cast/hettie/hettie-brave@256.png",
+    "512": "cast/hettie/hettie-brave@512.png",
+    "1024": "cast/hettie/hettie-brave@1024.png"
+   },
+   "aspect": 0.8
+  },
+  {
+   "id": "cast/sunny/sunny-happy",
+   "name": "Sunny the Chick, happy",
+   "svg": "cast/sunny/sunny-happy.svg",
+   "pdf": "cast/sunny/sunny-happy.pdf",
+   "png": {
+    "256": "cast/sunny/sunny-happy@256.png",
+    "512": "cast/sunny/sunny-happy@512.png",
+    "1024": "cast/sunny/sunny-happy@1024.png"
+   },
+   "aspect": 0.84
+  },
+  {
+   "id": "cast/sunny/sunny-giggle",
+   "name": "Sunny the Chick, giggle",
+   "svg": "cast/sunny/sunny-giggle.svg",
+   "pdf": "cast/sunny/sunny-giggle.pdf",
+   "png": {
+    "256": "cast/sunny/sunny-giggle@256.png",
+    "512": "cast/sunny/sunny-giggle@512.png",
+    "1024": "cast/sunny/sunny-giggle@1024.png"
+   },
+   "aspect": 0.84
+  },
+  {
+   "id": "cast/sunny/sunny-wonder",
+   "name": "Sunny the Chick, wonder",
+   "svg": "cast/sunny/sunny-wonder.svg",
+   "pdf": "cast/sunny/sunny-wonder.pdf",
+   "png": {
+    "256": "cast/sunny/sunny-wonder@256.png",
+    "512": "cast/sunny/sunny-wonder@512.png",
+    "1024": "cast/sunny/sunny-wonder@1024.png"
+   },
+   "aspect": 0.84
+  },
+  {
+   "id": "cast/sunny/sunny-calm",
+   "name": "Sunny the Chick, calm",
+   "svg": "cast/sunny/sunny-calm.svg",
+   "pdf": "cast/sunny/sunny-calm.pdf",
+   "png": {
+    "256": "cast/sunny/sunny-calm@256.png",
+    "512": "cast/sunny/sunny-calm@512.png",
+    "1024": "cast/sunny/sunny-calm@1024.png"
+   },
+   "aspect": 0.84
+  },
+  {
+   "id": "cast/sunny/sunny-pray",
+   "name": "Sunny the Chick, pray",
+   "svg": "cast/sunny/sunny-pray.svg",
+   "pdf": "cast/sunny/sunny-pray.pdf",
+   "png": {
+    "256": "cast/sunny/sunny-pray@256.png",
+    "512": "cast/sunny/sunny-pray@512.png",
+    "1024": "cast/sunny/sunny-pray@1024.png"
+   },
+   "aspect": 0.84
+  },
+  {
+   "id": "cast/sunny/sunny-sleepy",
+   "name": "Sunny the Chick, sleepy",
+   "svg": "cast/sunny/sunny-sleepy.svg",
+   "pdf": "cast/sunny/sunny-sleepy.pdf",
+   "png": {
+    "256": "cast/sunny/sunny-sleepy@256.png",
+    "512": "cast/sunny/sunny-sleepy@512.png",
+    "1024": "cast/sunny/sunny-sleepy@1024.png"
+   },
+   "aspect": 0.84
+  },
+  {
+   "id": "cast/sunny/sunny-sad",
+   "name": "Sunny the Chick, sad",
+   "svg": "cast/sunny/sunny-sad.svg",
+   "pdf": "cast/sunny/sunny-sad.pdf",
+   "png": {
+    "256": "cast/sunny/sunny-sad@256.png",
+    "512": "cast/sunny/sunny-sad@512.png",
+    "1024": "cast/sunny/sunny-sad@1024.png"
+   },
+   "aspect": 0.84
+  },
+  {
+   "id": "cast/sunny/sunny-scared",
+   "name": "Sunny the Chick, scared",
+   "svg": "cast/sunny/sunny-scared.svg",
+   "pdf": "cast/sunny/sunny-scared.pdf",
+   "png": {
+    "256": "cast/sunny/sunny-scared@256.png",
+    "512": "cast/sunny/sunny-scared@512.png",
+    "1024": "cast/sunny/sunny-scared@1024.png"
+   },
+   "aspect": 0.84
+  },
+  {
+   "id": "cast/sunny/sunny-brave",
+   "name": "Sunny the Chick, brave",
+   "svg": "cast/sunny/sunny-brave.svg",
+   "pdf": "cast/sunny/sunny-brave.pdf",
+   "png": {
+    "256": "cast/sunny/sunny-brave@256.png",
+    "512": "cast/sunny/sunny-brave@512.png",
+    "1024": "cast/sunny/sunny-brave@1024.png"
+   },
+   "aspect": 0.84
+  },
+  {
+   "id": "cast/sunny/dot-giggle",
+   "name": "Dot the Chick, giggle",
+   "svg": "cast/sunny/dot-giggle.svg",
+   "pdf": "cast/sunny/dot-giggle.pdf",
+   "png": {
+    "256": "cast/sunny/dot-giggle@256.png",
+    "512": "cast/sunny/dot-giggle@512.png",
+    "1024": "cast/sunny/dot-giggle@1024.png"
+   },
+   "aspect": 0.84
+  },
+  {
+   "id": "cast/group/hettie-and-peeps",
+   "name": "Mama Hettie with Sunny and Dot",
+   "svg": "cast/group/hettie-and-peeps.svg",
+   "pdf": "cast/group/hettie-and-peeps.pdf",
+   "png": {
+    "256": "cast/group/hettie-and-peeps@256.png",
+    "512": "cast/group/hettie-and-peeps@512.png",
+    "1024": "cast/group/hettie-and-peeps@1024.png"
+   },
+   "aspect": 1.1727
+  },
+  {
+   "id": "cast/group/lineup",
+   "name": "Full cast lineup",
+   "svg": "cast/group/lineup.svg",
+   "pdf": "cast/group/lineup.pdf",
+   "png": {
+    "256": "cast/group/lineup@256.png",
+    "512": "cast/group/lineup@512.png",
+    "1024": "cast/group/lineup@1024.png"
+   },
+   "aspect": 5.728
+  },
+  {
+   "id": "faith/jesus-good-shepherd",
+   "name": "Jesus the Good Shepherd holding Pip",
+   "svg": "faith/jesus-good-shepherd.svg",
+   "pdf": "faith/jesus-good-shepherd.pdf",
+   "png": {
+    "256": "faith/jesus-good-shepherd@256.png",
+    "512": "faith/jesus-good-shepherd@512.png",
+    "1024": "faith/jesus-good-shepherd@1024.png"
+   },
+   "aspect": 0.6857
+  },
+  {
+   "id": "faith/jesus-welcome",
+   "name": "Jesus with open, welcoming arms",
+   "svg": "faith/jesus-welcome.svg",
+   "pdf": "faith/jesus-welcome.pdf",
+   "png": {
+    "256": "faith/jesus-welcome@256.png",
+    "512": "faith/jesus-welcome@512.png",
+    "1024": "faith/jesus-welcome@1024.png"
+   },
+   "aspect": 0.9333
+  },
+  {
+   "id": "faith/jesus-good-shepherd-glow",
+   "name": "Jesus holding Pip, with soft light",
+   "svg": "faith/jesus-good-shepherd-glow.svg",
+   "pdf": "faith/jesus-good-shepherd-glow.pdf",
+   "png": {
+    "256": "faith/jesus-good-shepherd-glow@256.png",
+    "512": "faith/jesus-good-shepherd-glow@512.png",
+    "1024": "faith/jesus-good-shepherd-glow@1024.png"
+   },
+   "aspect": 0.9051
+  },
+  {
+   "id": "faith/holy-spirit-dove",
+   "name": "Holy Spirit dove of light (no face, symbol)",
+   "svg": "faith/holy-spirit-dove.svg",
+   "pdf": "faith/holy-spirit-dove.pdf",
+   "png": {
+    "256": "faith/holy-spirit-dove@256.png",
+    "512": "faith/holy-spirit-dove@512.png",
+    "1024": "faith/holy-spirit-dove@1024.png"
+   },
+   "aspect": 2.0
+  },
+  {
+   "id": "logo/mark",
+   "name": "Flame-with-heart mark",
+   "svg": "logo/mark.svg",
+   "pdf": "logo/mark.pdf",
+   "png": {
+    "256": "logo/mark@256.png",
+    "512": "logo/mark@512.png",
+    "1024": "logo/mark@1024.png"
+   },
+   "aspect": 0.7447
+  },
+  {
+   "id": "logo/mark-glow",
+   "name": "Mark with glow",
+   "svg": "logo/mark-glow.svg",
+   "pdf": "logo/mark-glow.pdf",
+   "png": {
+    "256": "logo/mark-glow@256.png",
+    "512": "logo/mark-glow@512.png",
+    "1024": "logo/mark-glow@1024.png"
+   },
+   "aspect": 1.0
+  },
+  {
+   "id": "logo/lockup",
+   "name": "Logo lockup with tagline",
+   "svg": "logo/lockup.svg",
+   "pdf": "logo/lockup.pdf",
+   "png": {
+    "256": "logo/lockup@256.png",
+    "512": "logo/lockup@512.png",
+    "1024": "logo/lockup@1024.png"
+   },
+   "aspect": 1.8482
+  },
+  {
+   "id": "logo/wordmark",
+   "name": "Wordmark",
+   "svg": "logo/wordmark.svg",
+   "pdf": "logo/wordmark.pdf",
+   "png": {
+    "256": "logo/wordmark@256.png",
+    "512": "logo/wordmark@512.png",
+    "1024": "logo/wordmark@1024.png"
+   },
+   "aspect": 4.1529
+  },
+  {
+   "id": "logo/wordmark-white",
+   "name": "Wordmark, white",
+   "svg": "logo/wordmark-white.svg",
+   "pdf": "logo/wordmark-white.pdf",
+   "png": {
+    "256": "logo/wordmark-white@256.png",
+    "512": "logo/wordmark-white@512.png",
+    "1024": "logo/wordmark-white@1024.png"
+   },
+   "aspect": 4.1529
+  },
+  {
+   "id": "logo/app-icon",
+   "name": "App icon (square, rounded)",
+   "svg": "logo/app-icon.svg",
+   "pdf": "logo/app-icon.pdf",
+   "png": {
+    "256": "logo/app-icon@256.png",
+    "512": "logo/app-icon@512.png",
+    "1024": "logo/app-icon@1024.png"
+   },
+   "aspect": 1.0
+  },
+  {
+   "id": "cast/pip/pip-happy-shadow",
+   "name": "Pip the Lamb, happy, with ground shadow",
+   "svg": "cast/pip/pip-happy-shadow.svg",
+   "pdf": "cast/pip/pip-happy-shadow.pdf",
+   "png": {
+    "256": "cast/pip/pip-happy-shadow@256.png",
+    "512": "cast/pip/pip-happy-shadow@512.png",
+    "1024": "cast/pip/pip-happy-shadow@1024.png"
+   },
+   "aspect": 0.75
+  },
+  {
+   "id": "cast/dovey/dovey-happy-shadow",
+   "name": "Dovey the Dove, happy, with ground shadow",
+   "svg": "cast/dovey/dovey-happy-shadow.svg",
+   "pdf": "cast/dovey/dovey-happy-shadow.pdf",
+   "png": {
+    "256": "cast/dovey/dovey-happy-shadow@256.png",
+    "512": "cast/dovey/dovey-happy-shadow@512.png",
+    "1024": "cast/dovey/dovey-happy-shadow@1024.png"
+   },
+   "aspect": 1.5568
+  },
+  {
+   "id": "cast/leo/leo-happy-shadow",
+   "name": "Leo the Lion, happy, with ground shadow",
+   "svg": "cast/leo/leo-happy-shadow.svg",
+   "pdf": "cast/leo/leo-happy-shadow.pdf",
+   "png": {
+    "256": "cast/leo/leo-happy-shadow@256.png",
+    "512": "cast/leo/leo-happy-shadow@512.png",
+    "1024": "cast/leo/leo-happy-shadow@1024.png"
+   },
+   "aspect": 0.7456
+  },
+  {
+   "id": "cast/dusty/dusty-happy-shadow",
+   "name": "Dusty the Donkey, happy, with ground shadow",
+   "svg": "cast/dusty/dusty-happy-shadow.svg",
+   "pdf": "cast/dusty/dusty-happy-shadow.pdf",
+   "png": {
+    "256": "cast/dusty/dusty-happy-shadow@256.png",
+    "512": "cast/dusty/dusty-happy-shadow@512.png",
+    "1024": "cast/dusty/dusty-happy-shadow@1024.png"
+   },
+   "aspect": 0.5512
+  },
+  {
+   "id": "cast/ellie/ellie-happy-shadow",
+   "name": "Ellie the Elephant, happy, with ground shadow",
+   "svg": "cast/ellie/ellie-happy-shadow.svg",
+   "pdf": "cast/ellie/ellie-happy-shadow.pdf",
+   "png": {
+    "256": "cast/ellie/ellie-happy-shadow@256.png",
+    "512": "cast/ellie/ellie-happy-shadow@512.png",
+    "1024": "cast/ellie/ellie-happy-shadow@1024.png"
+   },
+   "aspect": 0.9804
+  },
+  {
+   "id": "cast/hoot/hoot-happy-shadow",
+   "name": "Professor Hoot the Owl, happy, with ground shadow",
+   "svg": "cast/hoot/hoot-happy-shadow.svg",
+   "pdf": "cast/hoot/hoot-happy-shadow.pdf",
+   "png": {
+    "256": "cast/hoot/hoot-happy-shadow@256.png",
+    "512": "cast/hoot/hoot-happy-shadow@512.png",
+    "1024": "cast/hoot/hoot-happy-shadow@1024.png"
+   },
+   "aspect": 0.6491
+  },
+  {
+   "id": "cast/hettie/hettie-happy-shadow",
+   "name": "Mama Hettie the Hen, happy, with ground shadow",
+   "svg": "cast/hettie/hettie-happy-shadow.svg",
+   "pdf": "cast/hettie/hettie-happy-shadow.pdf",
+   "png": {
+    "256": "cast/hettie/hettie-happy-shadow@256.png",
+    "512": "cast/hettie/hettie-happy-shadow@512.png",
+    "1024": "cast/hettie/hettie-happy-shadow@1024.png"
+   },
+   "aspect": 0.7652
+  },
+  {
+   "id": "cast/sunny/sunny-happy-shadow",
+   "name": "Sunny the Chick, happy, with ground shadow",
+   "svg": "cast/sunny/sunny-happy-shadow.svg",
+   "pdf": "cast/sunny/sunny-happy-shadow.pdf",
+   "png": {
+    "256": "cast/sunny/sunny-happy-shadow@256.png",
+    "512": "cast/sunny/sunny-happy-shadow@512.png",
+    "1024": "cast/sunny/sunny-happy-shadow@1024.png"
+   },
+   "aspect": 0.8
+  }
+ ]
+}
