@@ -129,3 +129,11 @@ body > .confetti { position: fixed; top: -3rem; z-index: 50; pointer-events: non
 .rlab { flex: 1; font-size: 1.25rem; }
 .rbtn { font-size: 1.6rem; width: 52px; height: 52px; border: 0; border-radius: 50%; background: #f1e7ff; }
 .rbtn.live { background: #ff6b6b; animation: bounce 1s infinite; }
+
+/* ---- instant tap feel ---- */
+button, .mascot { touch-action: manipulation; }
+button:active { transform: scale(.9) !important; transition: transform .05s; }
+.spark { position: fixed; z-index: 60; pointer-events: none; font-size: 1.8rem; transform: translate(-50%, -50%); animation: spark .65s ease-out forwards; }
+@keyframes spark { to { transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(.3) rotate(120deg); opacity: 0; } }
+.bounce { animation: bounce .45s cubic-bezier(.3, 1.8, .5, 1); }
+@keyframes bounce { 30% { transform: scale(1.4) rotate(-8deg); } 60% { transform: scale(.92) rotate(5deg); } }

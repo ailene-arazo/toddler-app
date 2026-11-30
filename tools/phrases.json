@@ -1,0 +1,998 @@
+[
+ {
+  "key": "1",
+  "text": "one"
+ },
+ {
+  "key": "2",
+  "text": "two"
+ },
+ {
+  "key": "3",
+  "text": "three"
+ },
+ {
+  "key": "4",
+  "text": "four"
+ },
+ {
+  "key": "5",
+  "text": "five"
+ },
+ {
+  "key": "6",
+  "text": "six"
+ },
+ {
+  "key": "7",
+  "text": "seven"
+ },
+ {
+  "key": "8",
+  "text": "eight"
+ },
+ {
+  "key": "9",
+  "text": "nine"
+ },
+ {
+  "key": "10",
+  "text": "ten"
+ },
+ {
+  "key": "A",
+  "text": "ay"
+ },
+ {
+  "key": "B",
+  "text": "bee"
+ },
+ {
+  "key": "C",
+  "text": "see"
+ },
+ {
+  "key": "D",
+  "text": "dee"
+ },
+ {
+  "key": "E",
+  "text": "ee"
+ },
+ {
+  "key": "F",
+  "text": "eff"
+ },
+ {
+  "key": "G",
+  "text": "gee"
+ },
+ {
+  "key": "H",
+  "text": "aitch"
+ },
+ {
+  "key": "I",
+  "text": "eye"
+ },
+ {
+  "key": "J",
+  "text": "jay"
+ },
+ {
+  "key": "K",
+  "text": "kay"
+ },
+ {
+  "key": "L",
+  "text": "ell"
+ },
+ {
+  "key": "M",
+  "text": "em"
+ },
+ {
+  "key": "N",
+  "text": "en"
+ },
+ {
+  "key": "O",
+  "text": "oh"
+ },
+ {
+  "key": "P",
+  "text": "pee"
+ },
+ {
+  "key": "Q",
+  "text": "cue"
+ },
+ {
+  "key": "R",
+  "text": "are"
+ },
+ {
+  "key": "S",
+  "text": "ess"
+ },
+ {
+  "key": "T",
+  "text": "tee"
+ },
+ {
+  "key": "U",
+  "text": "you"
+ },
+ {
+  "key": "V",
+  "text": "vee"
+ },
+ {
+  "key": "W",
+  "text": "double you"
+ },
+ {
+  "key": "X",
+  "text": "ex"
+ },
+ {
+  "key": "Y",
+  "text": "why"
+ },
+ {
+  "key": "Z",
+  "text": "zee"
+ },
+ {
+  "key": "Great job!",
+  "text": "Great job!"
+ },
+ {
+  "key": "Yay!",
+  "text": "Yay!"
+ },
+ {
+  "key": "Wonderful!",
+  "text": "Wonderful!"
+ },
+ {
+  "key": "You did it!",
+  "text": "You did it!"
+ },
+ {
+  "key": "Try again",
+  "text": "Try again"
+ },
+ {
+  "key": "Ask a grown-up",
+  "text": "Ask a grown-up"
+ },
+ {
+  "key": "Hi! I am Lumi. Let us learn together!",
+  "text": "Hi! I am Lumi. Let us learn together!"
+ },
+ {
+  "key": "Noah took the animals on the ark.",
+  "text": "Noah took the animals on the ark."
+ },
+ {
+  "key": "Apple",
+  "text": "Apple"
+ },
+ {
+  "key": "Ball",
+  "text": "Ball"
+ },
+ {
+  "key": "Cat",
+  "text": "Cat"
+ },
+ {
+  "key": "Dog",
+  "text": "Dog"
+ },
+ {
+  "key": "Elephant",
+  "text": "Elephant"
+ },
+ {
+  "key": "Fish",
+  "text": "Fish"
+ },
+ {
+  "key": "Grapes",
+  "text": "Grapes"
+ },
+ {
+  "key": "Hat",
+  "text": "Hat"
+ },
+ {
+  "key": "Ice cream",
+  "text": "Ice cream"
+ },
+ {
+  "key": "Juice",
+  "text": "Juice"
+ },
+ {
+  "key": "Kite",
+  "text": "Kite"
+ },
+ {
+  "key": "Lion",
+  "text": "Lion"
+ },
+ {
+  "key": "Moon",
+  "text": "Moon"
+ },
+ {
+  "key": "Nose",
+  "text": "Nose"
+ },
+ {
+  "key": "Orange",
+  "text": "Orange"
+ },
+ {
+  "key": "Pig",
+  "text": "Pig"
+ },
+ {
+  "key": "Queen",
+  "text": "Queen"
+ },
+ {
+  "key": "Rabbit",
+  "text": "Rabbit"
+ },
+ {
+  "key": "Sun",
+  "text": "Sun"
+ },
+ {
+  "key": "Tree",
+  "text": "Tree"
+ },
+ {
+  "key": "Umbrella",
+  "text": "Umbrella"
+ },
+ {
+  "key": "Van",
+  "text": "Van"
+ },
+ {
+  "key": "Water",
+  "text": "Water"
+ },
+ {
+  "key": "X-ray",
+  "text": "X-ray"
+ },
+ {
+  "key": "Yellow",
+  "text": "Yellow"
+ },
+ {
+  "key": "Zebra",
+  "text": "Zebra"
+ },
+ {
+  "key": "Angel",
+  "text": "Angel"
+ },
+ {
+  "key": "Bible",
+  "text": "Bible"
+ },
+ {
+  "key": "Cross",
+  "text": "Cross"
+ },
+ {
+  "key": "Dove",
+  "text": "Dove"
+ },
+ {
+  "key": "Easter",
+  "text": "Easter"
+ },
+ {
+  "key": "Family",
+  "text": "Family"
+ },
+ {
+  "key": "Gift",
+  "text": "Gift"
+ },
+ {
+  "key": "Heaven",
+  "text": "Heaven"
+ },
+ {
+  "key": "Inn",
+  "text": "Inn"
+ },
+ {
+  "key": "Jesus",
+  "text": "Jesus"
+ },
+ {
+  "key": "King",
+  "text": "King"
+ },
+ {
+  "key": "Lamb",
+  "text": "Lamb"
+ },
+ {
+  "key": "Mary",
+  "text": "Mary"
+ },
+ {
+  "key": "Noah's ark",
+  "text": "Noah's ark"
+ },
+ {
+  "key": "Olive branch",
+  "text": "Olive branch"
+ },
+ {
+  "key": "Prayer",
+  "text": "Prayer"
+ },
+ {
+  "key": "Quiet time",
+  "text": "Quiet time"
+ },
+ {
+  "key": "Rainbow",
+  "text": "Rainbow"
+ },
+ {
+  "key": "Star",
+  "text": "Star"
+ },
+ {
+  "key": "Thankful",
+  "text": "Thankful"
+ },
+ {
+  "key": "Us. God loves us",
+  "text": "Us. God loves us"
+ },
+ {
+  "key": "Vine",
+  "text": "Vine"
+ },
+ {
+  "key": "Wise men",
+  "text": "Wise men"
+ },
+ {
+  "key": "Christmas",
+  "text": "Christmas"
+ },
+ {
+  "key": "Yes. Jesus loves me",
+  "text": "Yes. Jesus loves me"
+ },
+ {
+  "key": "Zacchaeus",
+  "text": "Zacchaeus"
+ },
+ {
+  "key": "dog",
+  "text": "dog"
+ },
+ {
+  "key": "Where is the dog?",
+  "text": "Where is the dog?"
+ },
+ {
+  "key": "Yes! dog!",
+  "text": "Yes! dog!"
+ },
+ {
+  "key": "cat",
+  "text": "cat"
+ },
+ {
+  "key": "Where is the cat?",
+  "text": "Where is the cat?"
+ },
+ {
+  "key": "Yes! cat!",
+  "text": "Yes! cat!"
+ },
+ {
+  "key": "cow",
+  "text": "cow"
+ },
+ {
+  "key": "Where is the cow?",
+  "text": "Where is the cow?"
+ },
+ {
+  "key": "Yes! cow!",
+  "text": "Yes! cow!"
+ },
+ {
+  "key": "pig",
+  "text": "pig"
+ },
+ {
+  "key": "Where is the pig?",
+  "text": "Where is the pig?"
+ },
+ {
+  "key": "Yes! pig!",
+  "text": "Yes! pig!"
+ },
+ {
+  "key": "duck",
+  "text": "duck"
+ },
+ {
+  "key": "Where is the duck?",
+  "text": "Where is the duck?"
+ },
+ {
+  "key": "Yes! duck!",
+  "text": "Yes! duck!"
+ },
+ {
+  "key": "horse",
+  "text": "horse"
+ },
+ {
+  "key": "Where is the horse?",
+  "text": "Where is the horse?"
+ },
+ {
+  "key": "Yes! horse!",
+  "text": "Yes! horse!"
+ },
+ {
+  "key": "sheep",
+  "text": "sheep"
+ },
+ {
+  "key": "Where is the sheep?",
+  "text": "Where is the sheep?"
+ },
+ {
+  "key": "Yes! sheep!",
+  "text": "Yes! sheep!"
+ },
+ {
+  "key": "chicken",
+  "text": "chicken"
+ },
+ {
+  "key": "Where is the chicken?",
+  "text": "Where is the chicken?"
+ },
+ {
+  "key": "Yes! chicken!",
+  "text": "Yes! chicken!"
+ },
+ {
+  "key": "lion",
+  "text": "lion"
+ },
+ {
+  "key": "Where is the lion?",
+  "text": "Where is the lion?"
+ },
+ {
+  "key": "Yes! lion!",
+  "text": "Yes! lion!"
+ },
+ {
+  "key": "monkey",
+  "text": "monkey"
+ },
+ {
+  "key": "Where is the monkey?",
+  "text": "Where is the monkey?"
+ },
+ {
+  "key": "Yes! monkey!",
+  "text": "Yes! monkey!"
+ },
+ {
+  "key": "red",
+  "text": "red"
+ },
+ {
+  "key": "blue",
+  "text": "blue"
+ },
+ {
+  "key": "yellow",
+  "text": "yellow"
+ },
+ {
+  "key": "green",
+  "text": "green"
+ },
+ {
+  "key": "orange",
+  "text": "orange"
+ },
+ {
+  "key": "purple",
+  "text": "purple"
+ },
+ {
+  "key": "pink",
+  "text": "pink"
+ },
+ {
+  "key": "brown",
+  "text": "brown"
+ },
+ {
+  "key": "black",
+  "text": "black"
+ },
+ {
+  "key": "white",
+  "text": "white"
+ },
+ {
+  "key": "apple",
+  "text": "apple"
+ },
+ {
+  "key": "Where is the apple?",
+  "text": "Where is the apple?"
+ },
+ {
+  "key": "Yes! apple!",
+  "text": "Yes! apple!"
+ },
+ {
+  "key": "banana",
+  "text": "banana"
+ },
+ {
+  "key": "Where is the banana?",
+  "text": "Where is the banana?"
+ },
+ {
+  "key": "Yes! banana!",
+  "text": "Yes! banana!"
+ },
+ {
+  "key": "Where is the orange?",
+  "text": "Where is the orange?"
+ },
+ {
+  "key": "Yes! orange!",
+  "text": "Yes! orange!"
+ },
+ {
+  "key": "grapes",
+  "text": "grapes"
+ },
+ {
+  "key": "Where is the grapes?",
+  "text": "Where is the grapes?"
+ },
+ {
+  "key": "Yes! grapes!",
+  "text": "Yes! grapes!"
+ },
+ {
+  "key": "strawberry",
+  "text": "strawberry"
+ },
+ {
+  "key": "Where is the strawberry?",
+  "text": "Where is the strawberry?"
+ },
+ {
+  "key": "Yes! strawberry!",
+  "text": "Yes! strawberry!"
+ },
+ {
+  "key": "watermelon",
+  "text": "watermelon"
+ },
+ {
+  "key": "Where is the watermelon?",
+  "text": "Where is the watermelon?"
+ },
+ {
+  "key": "Yes! watermelon!",
+  "text": "Yes! watermelon!"
+ },
+ {
+  "key": "pear",
+  "text": "pear"
+ },
+ {
+  "key": "Where is the pear?",
+  "text": "Where is the pear?"
+ },
+ {
+  "key": "Yes! pear!",
+  "text": "Yes! pear!"
+ },
+ {
+  "key": "cherries",
+  "text": "cherries"
+ },
+ {
+  "key": "Where is the cherries?",
+  "text": "Where is the cherries?"
+ },
+ {
+  "key": "Yes! cherries!",
+  "text": "Yes! cherries!"
+ },
+ {
+  "key": "lemon",
+  "text": "lemon"
+ },
+ {
+  "key": "Where is the lemon?",
+  "text": "Where is the lemon?"
+ },
+ {
+  "key": "Yes! lemon!",
+  "text": "Yes! lemon!"
+ },
+ {
+  "key": "pineapple",
+  "text": "pineapple"
+ },
+ {
+  "key": "Where is the pineapple?",
+  "text": "Where is the pineapple?"
+ },
+ {
+  "key": "Yes! pineapple!",
+  "text": "Yes! pineapple!"
+ },
+ {
+  "key": "eyes",
+  "text": "eyes"
+ },
+ {
+  "key": "Where is the eyes?",
+  "text": "Where is the eyes?"
+ },
+ {
+  "key": "Yes! eyes!",
+  "text": "Yes! eyes!"
+ },
+ {
+  "key": "ear",
+  "text": "ear"
+ },
+ {
+  "key": "Where is the ear?",
+  "text": "Where is the ear?"
+ },
+ {
+  "key": "Yes! ear!",
+  "text": "Yes! ear!"
+ },
+ {
+  "key": "nose",
+  "text": "nose"
+ },
+ {
+  "key": "Where is the nose?",
+  "text": "Where is the nose?"
+ },
+ {
+  "key": "Yes! nose!",
+  "text": "Yes! nose!"
+ },
+ {
+  "key": "mouth",
+  "text": "mouth"
+ },
+ {
+  "key": "Where is the mouth?",
+  "text": "Where is the mouth?"
+ },
+ {
+  "key": "Yes! mouth!",
+  "text": "Yes! mouth!"
+ },
+ {
+  "key": "hand",
+  "text": "hand"
+ },
+ {
+  "key": "Where is the hand?",
+  "text": "Where is the hand?"
+ },
+ {
+  "key": "Yes! hand!",
+  "text": "Yes! hand!"
+ },
+ {
+  "key": "foot",
+  "text": "foot"
+ },
+ {
+  "key": "Where is the foot?",
+  "text": "Where is the foot?"
+ },
+ {
+  "key": "Yes! foot!",
+  "text": "Yes! foot!"
+ },
+ {
+  "key": "tooth",
+  "text": "tooth"
+ },
+ {
+  "key": "Where is the tooth?",
+  "text": "Where is the tooth?"
+ },
+ {
+  "key": "Yes! tooth!",
+  "text": "Yes! tooth!"
+ },
+ {
+  "key": "arm",
+  "text": "arm"
+ },
+ {
+  "key": "Where is the arm?",
+  "text": "Where is the arm?"
+ },
+ {
+  "key": "Yes! arm!",
+  "text": "Yes! arm!"
+ },
+ {
+  "key": "car",
+  "text": "car"
+ },
+ {
+  "key": "Where is the car?",
+  "text": "Where is the car?"
+ },
+ {
+  "key": "Yes! car!",
+  "text": "Yes! car!"
+ },
+ {
+  "key": "bus",
+  "text": "bus"
+ },
+ {
+  "key": "Where is the bus?",
+  "text": "Where is the bus?"
+ },
+ {
+  "key": "Yes! bus!",
+  "text": "Yes! bus!"
+ },
+ {
+  "key": "train",
+  "text": "train"
+ },
+ {
+  "key": "Where is the train?",
+  "text": "Where is the train?"
+ },
+ {
+  "key": "Yes! train!",
+  "text": "Yes! train!"
+ },
+ {
+  "key": "plane",
+  "text": "plane"
+ },
+ {
+  "key": "Where is the plane?",
+  "text": "Where is the plane?"
+ },
+ {
+  "key": "Yes! plane!",
+  "text": "Yes! plane!"
+ },
+ {
+  "key": "boat",
+  "text": "boat"
+ },
+ {
+  "key": "Where is the boat?",
+  "text": "Where is the boat?"
+ },
+ {
+  "key": "Yes! boat!",
+  "text": "Yes! boat!"
+ },
+ {
+  "key": "bike",
+  "text": "bike"
+ },
+ {
+  "key": "Where is the bike?",
+  "text": "Where is the bike?"
+ },
+ {
+  "key": "Yes! bike!",
+  "text": "Yes! bike!"
+ },
+ {
+  "key": "truck",
+  "text": "truck"
+ },
+ {
+  "key": "Where is the truck?",
+  "text": "Where is the truck?"
+ },
+ {
+  "key": "Yes! truck!",
+  "text": "Yes! truck!"
+ },
+ {
+  "key": "helicopter",
+  "text": "helicopter"
+ },
+ {
+  "key": "Where is the helicopter?",
+  "text": "Where is the helicopter?"
+ },
+ {
+  "key": "Yes! helicopter!",
+  "text": "Yes! helicopter!"
+ },
+ {
+  "key": "fire truck",
+  "text": "fire truck"
+ },
+ {
+  "key": "Where is the fire truck?",
+  "text": "Where is the fire truck?"
+ },
+ {
+  "key": "Yes! fire truck!",
+  "text": "Yes! fire truck!"
+ },
+ {
+  "key": "rocket",
+  "text": "rocket"
+ },
+ {
+  "key": "Where is the rocket?",
+  "text": "Where is the rocket?"
+ },
+ {
+  "key": "Yes! rocket!",
+  "text": "Yes! rocket!"
+ },
+ {
+  "key": "Thank you God for our food. Thank you for mommy and daddy. Amen.",
+  "text": "Thank you God for our food. Thank you for mommy and daddy. Amen."
+ },
+ {
+  "key": "Dear God, thank you for today. Keep me safe tonight. I love you. Amen.",
+  "text": "Dear God, thank you for today. Keep me safe tonight. I love you. Amen."
+ },
+ {
+  "key": "Good morning God! Thank you for a brand new day. Amen.",
+  "text": "Good morning God! Thank you for a brand new day. Amen."
+ },
+ {
+  "key": "Thank you God for my family, my friends, and all the animals. You made everything. Amen.",
+  "text": "Thank you God for my family, my friends, and all the animals. You made everything. Amen."
+ },
+ {
+  "key": "God made the world.",
+  "text": "God made the world."
+ },
+ {
+  "key": "God made the sun and the moon and the stars.",
+  "text": "God made the sun and the moon and the stars."
+ },
+ {
+  "key": "God made the animals and the flowers.",
+  "text": "God made the animals and the flowers."
+ },
+ {
+  "key": "God made you and me. God loves us!",
+  "text": "God made you and me. God loves us!"
+ },
+ {
+  "key": "God told Noah to build a big boat.",
+  "text": "God told Noah to build a big boat."
+ },
+ {
+  "key": "Noah put two of every animal inside.",
+  "text": "Noah put two of every animal inside."
+ },
+ {
+  "key": "It rained and rained and rained.",
+  "text": "It rained and rained and rained."
+ },
+ {
+  "key": "Then God made a beautiful rainbow.",
+  "text": "Then God made a beautiful rainbow."
+ },
+ {
+  "key": "David was a little shepherd boy.",
+  "text": "David was a little shepherd boy."
+ },
+ {
+  "key": "God helped David to be brave.",
+  "text": "God helped David to be brave."
+ },
+ {
+  "key": "David was small, but God was with him.",
+  "text": "David was small, but God was with him."
+ },
+ {
+  "key": "God is with us too!",
+  "text": "God is with us too!"
+ },
+ {
+  "key": "Mary and Joseph went to Bethlehem.",
+  "text": "Mary and Joseph went to Bethlehem."
+ },
+ {
+  "key": "Baby Jesus was born in a manger.",
+  "text": "Baby Jesus was born in a manger."
+ },
+ {
+  "key": "A bright star shone in the sky.",
+  "text": "A bright star shone in the sky."
+ },
+ {
+  "key": "The angels sang! Jesus is God's gift of love.",
+  "text": "The angels sang! Jesus is God's gift of love."
+ },
+ {
+  "key": "1 animal!",
+  "text": "one animal!"
+ },
+ {
+  "key": "2 animals!",
+  "text": "two animals!"
+ },
+ {
+  "key": "3 animals!",
+  "text": "three animals!"
+ },
+ {
+  "key": "4 animals!",
+  "text": "four animals!"
+ },
+ {
+  "key": "5 animals!",
+  "text": "five animals!"
+ },
+ {
+  "key": "6 animals!",
+  "text": "six animals!"
+ },
+ {
+  "key": "7 animals!",
+  "text": "seven animals!"
+ },
+ {
+  "key": "8 animals!",
+  "text": "eight animals!"
+ },
+ {
+  "key": "9 animals!",
+  "text": "nine animals!"
+ },
+ {
+  "key": "10 animals!",
+  "text": "ten animals!"
+ }
+]

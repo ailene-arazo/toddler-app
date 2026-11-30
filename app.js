@@ -52,49 +52,67 @@ async function loadRecs() {
 async function saveRec(phrase, blob) { await idbDo('readwrite', s => s.put(blob, phrase)); recs.set(phrase, URL.createObjectURL(blob)); }
 async function delRec(phrase) { await idbDo('readwrite', s => s.delete(phrase)); recs.delete(phrase); }
 
-// ---------- Voice: parent recording first, otherwise the friendliest system voice ----------
-const PREFERRED = ['Microsoft Aria', 'Microsoft Jenny', 'Google US English', 'Samantha', 'Ava', 'Allison', 'Karen', 'Moira', 'Zira', 'Natural'];
-let voice = null, currentAudio = null;
+// ---------- Voice: parent recording > generated voice files > device voice (last resort) ----------
+// Generated files are decoded into memory so playback starts instantly (no network, no speech-engine warm-up).
+let manifest = {}, voice = null, stopCurrent = () => {};
+const buffers = new Map();            // key -> Promise<AudioBuffer|null>
+let actx;
+const ctx = () => (actx = actx || new (window.AudioContext || window.webkitAudioContext)());
 function pickVoice() {
   const all = (window.speechSynthesis ? speechSynthesis.getVoices() : []).filter(v => v.lang.startsWith('en'));
-  for (const n of PREFERRED) { const h = all.find(v => v.name.includes(n)); if (h) return (voice = h); }
-  voice = all.find(v => v.lang === 'en-US') || all[0] || null;
+  voice = all.find(v => /Aria|Jenny|Samantha|Google US/.test(v.name)) || all.find(v => v.lang === 'en-US') || all[0] || null;
 }
 if (window.speechSynthesis) { pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
 
+function load(key) {
+  if (!buffers.has(key)) {
+    const file = manifest[key];
+    buffers.set(key, file
+      ? fetch(file).then(r => r.arrayBuffer()).then(b => ctx().decodeAudioData(b)).catch(() => null)
+      : Promise.resolve(null));
+  }
+  return buffers.get(key);
+}
+function preload(keys) { keys.forEach(k => load(k)); }
+
 function stopSpeech() {
   if (window.speechSynthesis) speechSynthesis.cancel();
-  if (currentAudio) { currentAudio.pause(); currentAudio = null; }
+  stopCurrent(); stopCurrent = () => {};
 }
 function say(text) {
   stopSpeech();
-  return new Promise(resolve => {
+  return new Promise(async resolve => {
     let done = false; const fin = () => { if (!done) { done = true; resolve(); } };
-    const url = recs.get(text);
-    if (url) {
-      const a = currentAudio = new Audio(url);
-      a.onended = fin; a.onerror = fin; a.play().catch(fin); setTimeout(fin, 9000);
-      return;
+    const mine = stopCurrent = () => { done = true; resolve(); };
+    const rec = recs.get(text);
+    if (rec) {
+      const a = new Audio(rec); a.onended = fin; a.onerror = fin; a.play().catch(fin);
+      stopCurrent = () => { a.pause(); fin(); }; return;
     }
-    if (!window.speechSynthesis) return fin();
+    const buf = await load(text);
+    if (done || stopCurrent !== mine) return fin();      // a newer say() already took over
+    if (buf) {
+      const c = ctx(); if (c.state === 'suspended') await c.resume();
+      const src = c.createBufferSource(); src.buffer = buf; src.connect(c.destination);
+      src.onended = fin; stopCurrent = () => { try { src.stop(); } catch {} fin(); };
+      src.start(); return;
+    }
+    if (!window.speechSynthesis) return fin();           // last resort: device voice
     const u = new SpeechSynthesisUtterance(text);
     if (voice) u.voice = voice;
-    u.lang = 'en-US'; u.rate = 0.75; u.pitch = 1.25; u.volume = 1;
-    u.onend = fin; u.onerror = fin;
-    speechSynthesis.speak(u);
-    setTimeout(fin, 2000 + text.length * 140); // safety net: some browsers never fire onend
+    u.lang = 'en-US'; u.rate = 0.8; u.pitch = 1.3; u.onend = fin; u.onerror = fin;
+    speechSynthesis.speak(u); setTimeout(fin, 2000 + text.length * 140);
   });
 }
 
 // ---------- Sound effects (generated, no files needed) ----------
-let actx;
 function tone(freq, dur = 0.14, type = 'sine', vol = 0.18, when = 0) {
   try {
-    actx = actx || new (window.AudioContext || window.webkitAudioContext)();
-    const o = actx.createOscillator(), g = actx.createGain(), t = actx.currentTime + when;
+    const c = ctx(); if (c.state === 'suspended') c.resume();
+    const o = c.createOscillator(), g = c.createGain(), t = c.currentTime + when;
     o.type = type; o.frequency.setValueAtTime(freq, t);
     g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.001, t + dur);
-    o.connect(g); g.connect(actx.destination); o.start(t); o.stop(t + dur);
+    o.connect(g); g.connect(c.destination); o.start(t); o.stop(t + dur);
   } catch { /* audio not available */ }
 }
 const sfx = {
@@ -114,6 +132,20 @@ function burst(n = 14) {
 }
 function shake(node) { node.classList.add('shake'); setTimeout(() => node.classList.remove('shake'), 400); }
 function bounce(node) { node.classList.remove('bounce'); void node.offsetWidth; node.classList.add('bounce'); }
+
+// ---------- Instant reactions: every press sparkles, squishes and pops before the finger lifts ----------
+const SPARK = ['✨', '⭐', '💛', '🌟', '💫', '🎈'];
+document.addEventListener('pointerdown', e => {
+  const t = e.target.closest('button, .mascot'); if (!t || t.classList.contains('gear')) return;
+  sfx.pop();
+  for (let i = 0; i < 5; i++) {
+    const p = el('div', 'spark', rand(SPARK)), a = Math.random() * Math.PI * 2, d = 50 + Math.random() * 60;
+    p.style.left = e.clientX + 'px'; p.style.top = e.clientY + 'px';
+    p.style.setProperty('--dx', Math.cos(a) * d + 'px'); p.style.setProperty('--dy', Math.sin(a) * d - 30 + 'px');
+    document.body.append(p); setTimeout(() => p.remove(), 650);
+  }
+  if (navigator.vibrate) navigator.vibrate(12);
+}, { passive: true });
 
 // ---------- Screen plumbing ----------
 let run = 0, cleanups = [];
@@ -204,7 +236,7 @@ function countScreen(n) {
       for (let i = 0; i < n; i++) {
         if (mine !== run) return;
         objs[i].classList.add('lit'); bounce(objs[i]); sfx.pop();
-        await say(String(i + 1)); await sleep(120);
+        await say(String(i + 1)); await sleep(40);
       }
       if (mine !== run) return;
       burst(8); sfx.win(); await say(String(n)); if (mine === run) await say(rand(PRAISE));
@@ -404,7 +436,7 @@ function noahCount(n) {
     screen('Noah', noahMenu, button('big', String(n), () => {}), stage);
     (async () => {
       const mine = run; await say('Noah took the animals on the ark.');
-      for (let i = 0; i < n; i++) { if (mine !== run) return; bounce(objs[i]); sfx.pop(); await say(String(i + 1)); await sleep(120); }
+      for (let i = 0; i < n; i++) { if (mine !== run) return; bounce(objs[i]); sfx.pop(); await say(String(i + 1)); await sleep(40); }
       if (mine === run) { burst(8); sfx.win(); await say(`${n} animals! ${rand(PRAISE)}`); }
     })();
   });
@@ -501,5 +533,10 @@ function privacyScreen() {
 
 // ---------- Boot ----------
 home();
-loadRecs().catch(() => {}); // recordings load in the background; the app never waits on them
+loadRecs().catch(() => {});
+fetch('audio/manifest.json').then(r => r.json()).then(m => {
+  manifest = m;
+  preload([...Object.keys(m).filter(k => /^(\d+|[A-Z]|Great job!|Yay!|Wonderful!|You did it!|Try again|Ask a grown-up)$/.test(k))]);
+  setTimeout(() => preload(Object.keys(m)), 1500);   // then the rest, quietly in the background
+}).catch(() => {}); // recordings load in the background; the app never waits on them
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
