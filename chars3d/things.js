@@ -23,9 +23,9 @@ function cute(g, parts, y = 0, gap = 0.28, size = 0.75) {
   return face(g, parts, { eyeX: gap, eyeY: y, eyeSize: size, blushX: gap + 0.22, blushY: y - 0.16, mouth: y - 0.2, mouthSize: size * 0.8 });
 }
 // a small four-legged animal from the cast kit, with a custom head
-function critter({ coat, belly, paw, headScale = [1.15, 1, 1], headY = 1.75, build }) {
-  const g = G(), b = body(coat, { tummy: belly, w: 0.95, h: 0.9 }); b.add(feet(paw || coat));
-  for (const a of arms(coat, { paw: paw || coat, len: 0.24 })) b.add(a);
+function critter({ coat, belly, paw, headScale = [1.15, 1, 1], headY = 1.75, bw = 0.95, bh = 0.9, armLen = 0.24, footSpread = 0.3, build }) {
+  const g = G(), b = body(coat, { tummy: belly, w: bw, h: bh }); b.add(feet(paw || coat, { spread: footSpread }));
+  for (const a of arms(coat, { paw: paw || coat, len: armLen, x: 0.52 * bw / 0.95, y: 0.78 * bh / 0.9 })) b.add(a);
   const head = G(), skull = ball(fur(coat), [0, 0, 0], headScale), parts = [skull]; head.add(skull);
   const add = (m, onFace = true) => { head.add(m); if (onFace) parts.push(m); return m; };
   build({ head, parts, add, body: b });
@@ -60,7 +60,10 @@ export const THINGS = {
     return g;
   },
   cat() {
-    return critter({ coat: 0xffb35c, belly: 0xfff1dc, paw: 0xfff1dc, build: ({ head, parts, add }) => {
+    return critter({ coat: 0xffb35c, belly: 0xfff1dc, paw: 0xfff1dc, bw: 0.78, bh: 1.05, headY: 1.9, headScale: [1.1, 0.95, 0.95], footSpread: 0.22, build: ({ head, parts, add, body: b }) => {
+      // long tail curling up behind, striped tip
+      b.add(mesh(tube([[0.2, 0.25, -0.45], [0.55, 0.4, -0.6], [0.7, 0.95, -0.55], [0.5, 1.35, -0.45], [0.3, 1.3, -0.4]], t => 0.1 - 0.03 * t), fur(0xffb35c)));
+      b.add(ball(fur(0xe58a2e), [0.3, 1.3, -0.4], 0.09));
       add(ball(fur(0xfff1dc), [0, -0.3, 0.6], [0.5, 0.34, 0.4]));
       for (const s of [-1, 1]) head.add(pointEar(0xffb35c, 0xffc9b5, s));
       for (const [x, y] of [[-0.25, 0.75], [0, 0.82], [0.25, 0.75]]) add(ball(fur(0xe58a2e), [x, y, 0.45], [0.09, 0.2, 0.05], [0.5, 0, x * -1]), false);
@@ -69,7 +72,10 @@ export const THINGS = {
     } });
   },
   dog() {
-    return critter({ coat: 0xc98a52, belly: 0xfff1dc, paw: 0x8a5a33, build: ({ head, parts, add }) => {
+    return critter({ coat: 0xc98a52, belly: 0xfff1dc, paw: 0x8a5a33, bw: 1.05, bh: 0.85, headY: 1.62, footSpread: 0.34, build: ({ head, parts, add, body: b }) => {
+      b.add(mesh(new THREE.TorusGeometry(0.42, 0.06, 12, 40), gloss(0xf0393f), [0, 0.98, 0.02], 1, [Math.PI / 2 - 0.15, 0, 0]));
+      b.add(ball(gloss(0xffd123), [0, 0.86, 0.47], [0.11, 0.11, 0.05]));
+      const tail = mesh(new THREE.CapsuleGeometry(0.09, 0.3, 6, 16), fur(0xc98a52), [0, 0.5, -0.55], 1, [-0.9, 0, 0.3]); tail.name = 'wag'; b.add(tail);
       add(ball(fur(0xfff1dc), [0, -0.32, 0.6], [0.55, 0.38, 0.45]));
       add(ball(fur(0x8a5a33), [0.42, 0.25, 0.68], [0.28, 0.3, 0.12]), false);   // eye patch
       for (const s of [-1, 1]) { const e = ball(fur(0x8a5a33), [s * 1.08, -0.05, 0], [0.24, 0.5, 0.2], [0, 0, s * 0.25]); head.add(e); }
@@ -121,21 +127,7 @@ export const THINGS = {
     cute(g, [b], 1.25, 0.24, 0.6);
     return g;
   },
-  kite() {
-    const g = G(), s = new THREE.Shape();
-    s.moveTo(0, 0.95); s.lineTo(0.65, 0.15); s.lineTo(0, -0.85); s.lineTo(-0.65, 0.15); s.closePath();
-    const geo = new THREE.ExtrudeGeometry(s, { depth: 0.06, bevelEnabled: true, bevelSize: 0.05, bevelThickness: 0.04, bevelSegments: 3 });
-    const k = mesh(geo, gloss(0xff4f6d), [0, 1.5, 0]);
-    const k2 = mesh(new THREE.ShapeGeometry((() => { const t = new THREE.Shape(); t.moveTo(0, 0.95); t.lineTo(0.65, 0.15); t.lineTo(0, 0.15); t.closePath(); return t; })()), gloss(0xffd123), [0, 1.5, 0.12]);
-    const k3 = mesh(new THREE.ShapeGeometry((() => { const t = new THREE.Shape(); t.moveTo(0, -0.85); t.lineTo(-0.65, 0.15); t.lineTo(0, 0.15); t.closePath(); return t; })()), gloss(0x2ccfd3), [0, 1.5, 0.12]);
-    g.add(k, k2, k3);
-    const tailPts = [[0, 0.65, 0.05], [0.25, 0.4, 0.05], [-0.1, 0.15, 0.05], [0.2, -0.1, 0.05]];
-    g.add(mesh(tube(tailPts, () => 0.02), matte(0x5a4a7a)));
-    tailPts.slice(1).forEach(([x, y], i) => g.add(ball(gloss([0x8a3ffc, 0xffd123, 0xff4f6d][i]), [x, y, 0.05], [0.1, 0.07, 0.04], [0, 0, 0.8])));
-    cute(g, [k], 1.62, 0.2, 0.6);
-    g.rotation.z = -0.15;
-    return g;
-  },
+
   lion() {
     return critter({ coat: 0xfdd2a0, belly: 0xfff0d8, paw: 0xf6c98e, build: ({ head, parts, add }) => {
       add(ball(fur(0xfff0d8), [0, -0.3, 0.68], [0.46, 0.3, 0.32]));
@@ -162,7 +154,9 @@ export const THINGS = {
     return g;
   },
   pig() {
-    return critter({ coat: 0xffb3c6, belly: 0xffd1dd, paw: 0xf58aa8, build: ({ head, parts, add }) => {
+    return critter({ coat: 0xffb3c6, belly: 0xffd1dd, paw: 0xf58aa8, bw: 1.25, bh: 0.78, headY: 1.5, headScale: [1.2, 1.05, 1.05], armLen: 0.16, footSpread: 0.42, build: ({ head, parts, add, body: b }) => {
+      const curl = []; for (let i = 0; i <= 16; i++) { const a = i / 16 * Math.PI * 3.2; curl.push([Math.cos(a) * 0.12, 0.55 + Math.sin(a) * 0.12 + i * 0.006, -0.7 - i * 0.012]); }
+      b.add(mesh(tube(curl, () => 0.035), fur(0xf58aa8)));
       for (const s of [-1, 1]) { const e = pointEar(0xffb3c6, 0xf58aa8, s, 0.6, 0.62, 0.5); e.rotation.x = 0.4; head.add(e); }
       const snout = add(mesh(cyl(0.3, 0.32, 0.25, 32), fur(0xff98b4), [0, -0.22, 0.95], 1, [Math.PI / 2, 0, 0]), false);
       for (const s of [-1, 1]) head.add(ball(matte(0xc75a7c), [s * 0.11, -0.22, 1.08], [0.06, 0.08, 0.03]));
@@ -176,7 +170,7 @@ export const THINGS = {
     const head = G(), skull = ball(fur(0xfde0c8), [0, 0, 0], [1.05, 1, 0.95]); head.add(skull);
     head.add(ball(fur(0x6b3a1f), [0, 0.25, -0.15], [1.12, 0.95, 0.9]));
     for (const s of [-1, 1]) head.add(ball(fur(0x6b3a1f), [s * 0.95, -0.4, -0.1], [0.3, 0.5, 0.3]));
-    const crown = G(); crown.position.y = 0.92;
+    const crown = G(); crown.position.y = 0.92; crown.name = 'crown';
     crown.add(mesh(cyl(0.55, 0.6, 0.28, 40), gloss(0xffc93a)));
     for (let i = 0; i < 5; i++) { const a = (i / 5) * Math.PI * 2 + 0.3; crown.add(mesh(new THREE.ConeGeometry(0.12, 0.3, 16), gloss(0xffc93a), [Math.cos(a) * 0.5, 0.25, Math.sin(a) * 0.5])); crown.add(ball(gloss([0xff4f6d, 0x2ccfd3][i % 2]), [Math.cos(a) * 0.58, 0, Math.sin(a) * 0.58], 0.07)); }
     head.add(crown);
@@ -252,14 +246,7 @@ export const THINGS = {
     cute(g, [flesh], 1.15, 0.22, 0.6);
     return g;
   },
-  xylophone() {
-    const g = G(), cols = [0xff4f6d, 0xff9a1f, 0xffd123, 0x6cc24a, 0x2ccfd3, 0x8a3ffc];
-    g.add(mesh(box(2.1, 0.12, 0.12, 0.05), fur(0xc98a52), [0, 0.55, 0.42], 1, [0, 0, 0.08]), mesh(box(2.1, 0.12, 0.12, 0.05), fur(0xc98a52), [0, 0.55, -0.42], 1, [0, 0, 0.08]));
-    cols.forEach((c, i) => { const x = -0.85 + i * 0.34, h = 1.15 - i * 0.1; g.add(mesh(box(0.27, 0.12, h, 0.05), gloss(c), [x, 0.68 - i * 0.025 + 0.06, 0])); });
-    for (const s of [-1, 1]) { g.add(mesh(cyl(0.035, 0.035, 1.0, 10), fur(0xc98a52), [s * 0.4, 1.25, 0.3], 1, [0, 0, s * 0.7])); g.add(ball(gloss(0xff4f6d), [s * 0.75, 1.62, 0.3], 0.12)); }
-    g.rotation.x = 0.35;
-    return g;
-  },
+
   banana() {
     const g = G(), pts = [[-0.85, 1.7, 0], [-0.55, 1.05, 0], [0, 0.75, 0], [0.55, 1.05, 0], [0.85, 1.65, 0]];
     const b = mesh(tube(pts, plump(0.32, 0.12, 0.7)), fur(0xffd93a));
@@ -290,27 +277,208 @@ THINGS.fish = () => {
   g.rotation.y = -0.25;
   return g;
 };
+// Crescent moon: a fat sphere with a bite taken out (a second sphere carves it via the shape), sleepy smile, two stars.
 THINGS.moon = () => {
-  const g = G(), s = new THREE.Shape();
-  s.absarc(0, 0, 1, Math.PI * 0.3, Math.PI * 1.7, false);
-  s.absarc(0.5, 0, 0.82, Math.PI * 1.6, Math.PI * 0.4, true);
-  g.add(mesh(new THREE.ExtrudeGeometry(s, { depth: 0.4, bevelEnabled: true, bevelSize: 0.15, bevelThickness: 0.15, bevelSegments: 6, curveSegments: 48 }), gloss(0xffe27a), [0.15, 1.25, -0.2]));
-  // sleepy-happy face on the thick left side of the crescent
-  const e = G(); e.add(ball(gloss(0x231510), [0, 0, 0], [0.11, 0.14, 0.06]), ball(new THREE.MeshBasicMaterial({ color: 0xffffff }), [-0.03, 0.05, 0.05], 0.04));
-  e.position.set(-0.6, 1.45, 0.36); g.add(e);
-  g.add(ball(matte(0xff8fb0, { transparent: true, opacity: 0.8 }), [-0.5, 1.13, 0.36], [0.12, 0.07, 0.02]));
-  g.add(mesh(new THREE.TorusGeometry(0.1, 0.025, 8, 24, Math.PI), matte(0x6e1d2c), [-0.72, 1.18, 0.37], 1, [0, 0, Math.PI]));
-  g.add(ball(gloss(0xffffff), [0.8, 2.3, 0], 0.07), ball(gloss(0xffffff), [0.95, 0.4, 0], 0.05));
-  g.rotation.z = 0.15;
+  const g = G();
+  // crescent outline as a lathe-free extrusion with deep rounded bevels so it reads as a soft 3D moon, not a letter C
+  const s = new THREE.Shape(), R = 1.05, r = 0.86, off = 0.52;
+  s.absarc(0, 0, R, Math.PI * 0.28, Math.PI * 1.72, false);
+  s.absarc(off, 0, r, Math.PI * 1.62, Math.PI * 0.38, true);
+  const m = mesh(new THREE.ExtrudeGeometry(s, { depth: 0.55, bevelEnabled: true, bevelSize: 0.22, bevelThickness: 0.28, bevelSegments: 10, curveSegments: 64 }), gloss(0xffd75e), [0.1, 1.25, -0.28]);
+  g.add(m);
+  // closed happy eye + smile + blush on the fat part, facing the child
+  const fz = 0.56;
+  g.add(mesh(new THREE.TorusGeometry(0.11, 0.028, 10, 24, Math.PI), matte(0x3a2410), [-0.62, 1.45, fz], 1, [0, 0, 0]));
+  g.add(ball(matte(0xff8fb0, { transparent: true, opacity: 0.85 }), [-0.5, 1.16, fz - 0.02], [0.13, 0.08, 0.02]));
+  g.add(mesh(new THREE.TorusGeometry(0.11, 0.028, 10, 24, Math.PI), matte(0x6e1d2c), [-0.74, 1.14, fz], 1, [0, 0, Math.PI]));
+  // two clear little stars beside it
+  const star = (x, y, sz, c) => {
+    const sh = new THREE.Shape();
+    for (let i = 0; i < 10; i++) { const a = (i / 10) * Math.PI * 2 + Math.PI / 2, rr = i % 2 ? 0.45 : 1; i ? sh.lineTo(Math.cos(a) * rr, Math.sin(a) * rr) : sh.moveTo(Math.cos(a) * rr, Math.sin(a) * rr); }
+    const st = mesh(new THREE.ExtrudeGeometry(sh, { depth: 0.2, bevelEnabled: true, bevelSize: 0.12, bevelThickness: 0.12, bevelSegments: 3 }), gloss(c), [x, y, 0], sz);
+    g.add(st);
+  };
+  star(0.78, 2.05, 0.16, 0xffffff); star(0.95, 0.62, 0.11, 0xfff1a8);
+  g.rotation.z = 0.12;
+  return g;
+};
+
+// Kite: bright diamond with a cross frame, a bow-tie tail, flying at an angle.
+THINGS.kite = () => {
+  const g = G(), k = G(); k.position.set(0, 1.55, 0); k.rotation.z = -0.25; g.add(k);
+  const quad = (pts, c, z) => { const s = new THREE.Shape(); s.moveTo(...pts[0]); pts.slice(1).forEach(p => s.lineTo(...p)); s.closePath();
+    k.add(mesh(new THREE.ExtrudeGeometry(s, { depth: 0.04, bevelEnabled: true, bevelSize: 0.03, bevelThickness: 0.03, bevelSegments: 2 }), gloss(c), [0, 0, z])); };
+  const T = [0, 0.95], R = [0.68, 0.2], B = [0, -0.85], L = [-0.68, 0.2], C = [0, 0.2];
+  quad([T, R, C], 0xff4f6d, 0); quad([R, B, C], 0xffd123, 0); quad([B, L, C], 0x2ccfd3, 0); quad([L, T, C], 0x8a3ffc, 0);
+  k.add(mesh(cyl(0.025, 0.025, 1.8, 8), fur(0xf4e6cf), [0, 0.05, 0.1]), mesh(cyl(0.025, 0.025, 1.36, 8), fur(0xf4e6cf), [0, 0.2, 0.1], 1, [0, 0, Math.PI / 2]));
+  const tail = [[0, -0.85, 0.05], [0.25, -1.15, 0.05], [-0.05, -1.45, 0.05], [0.2, -1.7, 0.05]];
+  k.add(mesh(tube(tail, () => 0.018), matte(0x5a4a7a)));
+  tail.slice(1).forEach(([x, y], i) => { const c = [0xff4f6d, 0xffd123, 0x2ccfd3][i];
+    for (const s of [-1, 1]) k.add(ball(gloss(c), [x + s * 0.09, y, 0.05], [0.1, 0.06, 0.04], [0, 0, s * 0.5])); });
+  const fp = ball(gloss(0xffd123), [0, -0.25, 0.05], [0.22, 0.2, 0.04]); k.add(fp);
+  face(k, [fp], { eyeX: 0.08, eyeY: -0.2, eyeSize: 0.38, mouth: -0.31, mouthSize: 0.35 });
+  return g;
+};
+
+// Xylophone: chunky toy, rainbow bars getting shorter, on a frame seen from the front, two mallets crossed.
+THINGS.xylophone = () => {
+  const g = G(), cols = [0xff4f6d, 0xff9a1f, 0xffd123, 0x6cc24a, 0x2ccfd3, 0x8a3ffc];
+  const x0 = -1.0, step = 0.4;
+  g.add(mesh(box(2.5, 0.16, 0.16, 0.06), fur(0xc98a52), [0, 0.95, 0.55], 1, [0, 0, 0.12]), mesh(box(2.5, 0.16, 0.16, 0.06), fur(0xc98a52), [0, 0.85, -0.2], 1, [0, 0, 0.12]));
+  for (const x of [-1.15, 1.15]) for (const z of [0.55, -0.2]) g.add(mesh(cyl(0.07, 0.07, 0.6, 12), fur(0xb07443), [x, 0.55 + (x > 0 ? 0.14 : -0.14), z]));
+  cols.forEach((c, i) => { const x = x0 + i * step, len = 1.25 - i * 0.1; g.add(mesh(box(0.32, 0.16, len, 0.07), gloss(c), [x, 1.02 + i * 0.048, 0.18 - (1.25 - len) * 0.1], 1, [0, 0, 0.12]));
+    g.add(ball(gloss(0xe6e9f5), [x, 1.12 + i * 0.048, 0.18 + len * 0.38], 0.04)); });
+  for (const s of [-1, 1]) { g.add(mesh(cyl(0.035, 0.035, 1.1, 10), fur(0xc98a52), [s * 0.35, 1.75, 0.7], 1, [0.3, 0, s * 0.75])); g.add(ball(gloss(s < 0 ? 0xff4f6d : 0x2ccfd3), [s * 0.75, 2.12, 0.86], 0.15)); }
+  g.rotation.x = 0.45; g.position.y = -0.2;
+  return g;
+};
+
+// ---------- review fixes (toddler-recognisable silhouettes) ----------
+// Yo-yo: two fat glossy discs, a gap with the axle, a visible string loop; face on the front disc.
+THINGS.yoyo = () => {
+  const g = G(), y = G(); y.position.y = 1.0; y.rotation.z = 0.15; g.add(y);
+  const disc = (z, c) => { const d = mesh(cyl(0.8, 0.8, 0.32, 56), gloss(c), [0, 0, z], 1, [Math.PI / 2, 0, 0]); y.add(d);
+    y.add(mesh(new THREE.TorusGeometry(0.8, 0.09, 16, 56), gloss(c), [0, 0, z]));  return d; };
+  const front = disc(0.3, 0xff4f6d); disc(-0.3, 0xff4f6d);
+  y.add(mesh(cyl(0.22, 0.22, 0.3, 24), gloss(0xffd123), [0, 0, 0], 1, [Math.PI / 2, 0, 0]));
+  y.add(mesh(new THREE.TorusGeometry(0.55, 0.035, 10, 48), gloss(0xffd123), [0, 0, 0.47]));
+  const fp = ball(gloss(0xff4f6d), [0, 0, 0.44], [0.5, 0.5, 0.04]); y.add(fp);
+  face(y, [fp], { eyeX: 0.2, eyeY: 0.1, eyeSize: 0.75, blushX: 0.38, blushY: -0.06, mouth: -0.14, mouthSize: 0.7 });
+  // string from the axle up to a finger loop
+  g.add(mesh(tube([[0, 1.0, 0], [0.05, 1.6, 0], [0, 2.2, 0], [0.02, 2.45, 0]], () => 0.022), matte(0xffffff)));
+  g.add(mesh(new THREE.TorusGeometry(0.12, 0.03, 8, 24), matte(0xffffff), [0, 2.55, 0]));
+  return g;
+};
+// Nest: a woven bowl with three eggs (one cracked with a chick peeking) – reads instantly as "nest".
+THINGS.nest = () => {
+  const g = G(), brown = [0x9a6a3a, 0x7a5028, 0xb07c44];
+  g.add(mesh(lathe([[0, 0.25], [0.7, 0.2], [1.05, 0.45], [1.15, 0.75], [0.95, 0.8], [0.7, 0.6], [0, 0.55]], 48), fur(0x8a5a30), [0, 0, 0]));
+  for (let i = 0; i < 28; i++) { const a = (i / 28) * Math.PI * 2, rr = 1.05 + Math.sin(i * 1.7) * 0.06;
+    g.add(mesh(new THREE.CapsuleGeometry(0.06, 0.45, 4, 8), fur(brown[i % 3]), [Math.cos(a) * rr, 0.66 + Math.sin(i * 2.3) * 0.06, Math.sin(a) * rr], 1, [Math.PI / 2, 0, a + 0.4])); }
+  const egg = (x, z, c, r = 0) => g.add(mesh(lathe([[0, 0], [0.2, 0.04], [0.27, 0.22], [0.22, 0.45], [0.1, 0.56], [0, 0.58]], 32), gloss(c), [x, 0.5, z], 1, [0.2, 0, r]));
+  egg(-0.42, 0.05, 0x9fd8ff, 0.2); egg(0.42, 0.0, 0xfff4e0, -0.2);
+  // chick peeking out of the middle egg
+  g.add(mesh(lathe([[0, 0], [0.24, 0.04], [0.3, 0.25], [0.29, 0.38], [0, 0.38]], 32), gloss(0xfff4e0), [0, 0.5, 0.25]));
+  const chick = ball(fur(0xffd75e), [0, 1.05, 0.25], [0.3, 0.28, 0.28]); g.add(chick);
+  face(g, [chick], { eyeX: 0.11, eyeY: 1.08, eyeSize: 0.5, beak: 0.98, beakColor: 0xf5a04a, beakSize: 0.55 });
+  for (let i = 0; i < 5; i++) { const a = -0.3 + i * 0.15; g.add(mesh(new THREE.ConeGeometry(0.05, 0.1, 6), gloss(0xfff4e0), [Math.sin(a) * 0.29 * 3 - 0, 0.9, 0.25 + Math.cos(a) * 0.29 * 0.2], 1, [0, 0, 0])); }
+  g.add(ball(fur(0xffc94a), [0.02, 1.32, 0.25], [0.06, 0.1, 0.04], [0, 0, 0.4]));
+  return g;
+};
+// Moon: crescent tipped so the horns point up (not a "C"), round tips, nightcap, a cloud and bigger stars.
+THINGS.moon = () => {
+  const g = G(), m = G(); m.position.set(0.05, 1.35, 0); m.rotation.z = -0.62; g.add(m);
+  const s = new THREE.Shape(), R = 1.0, r = 0.78, off = 0.42;
+  s.absarc(0, 0, R, Math.PI * 0.22, Math.PI * 1.78, false);
+  s.absarc(off, 0, r, Math.PI * 1.66, Math.PI * 0.34, true);
+  m.add(mesh(new THREE.ExtrudeGeometry(s, { depth: 0.5, bevelEnabled: true, bevelSize: 0.1, bevelThickness: 0.2, bevelSegments: 8, curveSegments: 72 }), gloss(0xffd75e), [0, 0, -0.25]));
+  // face on the fat (left) side
+  const fz = 0.48;
+  m.add(mesh(new THREE.TorusGeometry(0.1, 0.03, 10, 24, Math.PI), matte(0x3a2410), [-0.66, 0.12, fz], 1, [0, 0, 0.62]));
+  m.add(ball(matte(0xff8fb0, { transparent: true, opacity: 0.85 }), [-0.58, -0.17, fz - 0.02], [0.12, 0.08, 0.02], [0, 0, 0.62]));
+  m.add(mesh(new THREE.TorusGeometry(0.1, 0.03, 10, 24, Math.PI), matte(0x6e1d2c), [-0.82, -0.12, fz], 1, [0, 0, Math.PI + 0.62]));
+  // nightcap on the top horn
+  const cap = G(); cap.position.set(0.3, 0.92, 0); cap.rotation.z = -0.3; m.add(cap);
+  cap.add(mesh(new THREE.ConeGeometry(0.28, 0.7, 24), fur(0x6a8cff), [0, 0.32, 0]), mesh(new THREE.TorusGeometry(0.26, 0.08, 10, 24), fur(0xffffff), [0, 0, 0], 1, [Math.PI / 2, 0, 0]), ball(fur(0xffffff), [0.12, 0.7, 0], 0.11));
+  // soft cloud below
+  for (const [x, y, r] of [[-0.55, 0.28, 0.32], [-0.1, 0.22, 0.4], [0.4, 0.28, 0.32], [0.75, 0.25, 0.22]]) g.add(ball(fur(0xf2f4ff), [x, y, 0.3], [r, r * 0.8, r * 0.7]));
+  const star = (x, y, sz) => { const sh = new THREE.Shape();
+    for (let i = 0; i < 10; i++) { const a = (i / 10) * Math.PI * 2 + Math.PI / 2, rr = i % 2 ? 0.48 : 1; i ? sh.lineTo(Math.cos(a) * rr, Math.sin(a) * rr) : sh.moveTo(Math.cos(a) * rr, Math.sin(a) * rr); }
+    g.add(mesh(new THREE.ExtrudeGeometry(sh, { depth: 0.2, bevelEnabled: true, bevelSize: 0.15, bevelThickness: 0.12, bevelSegments: 3 }), gloss(0xffe9a0), [x, y, 0], sz)); };
+  star(1.0, 2.2, 0.22); star(-1.05, 2.05, 0.15);
+  return g;
+};
+// Four-legged animal (horse, zebra): long body, four legs, neck, long muzzle head – distinct from the seated cast body.
+function quadruped({ coat, muzzle, hoof, mane, stripes = false }) {
+  const g = G(), c = fur(coat);
+  const torso = ball(c, [0, 1.05, 0], [0.95, 0.55, 0.5]); g.add(torso);
+  for (const [x, z] of [[-0.6, 0.25], [-0.6, -0.25], [0.6, 0.25], [0.6, -0.25]]) {
+    g.add(mesh(new THREE.CapsuleGeometry(0.13, 0.5, 6, 16), c, [x, 0.48, z]));
+    g.add(mesh(cyl(0.15, 0.16, 0.14, 20), gloss(hoof), [x, 0.08, z]));
+  }
+  const neck = mesh(new THREE.CapsuleGeometry(0.24, 0.55, 8, 20), c, [0.72, 1.55, 0], 1, [0, 0, -0.55]); g.add(neck);
+  const head = G(); head.position.set(1.05, 2.0, 0); head.rotation.y = -0.9; g.add(head);
+  const skull = ball(c, [0, 0, 0], [0.42, 0.4, 0.4]); head.add(skull);
+  const snout = ball(fur(muzzle), [0, -0.18, 0.38], [0.3, 0.26, 0.34]); head.add(snout);
+  for (const s of [-1, 1]) { head.add(ball(matte(0x2a1b14), [s * 0.1, -0.16, 0.7], [0.04, 0.03, 0.02]));
+    const ear = mesh(lathe([[0, 0], [0.09, 0.02], [0.08, 0.15], [0.03, 0.3], [0, 0.33]], 24), c, [s * 0.2, 0.34, -0.05], [1, 1, 0.6], [-0.1, 0, -s * 0.25]); head.add(ear); }
+  face(head, [skull, snout], { eyeX: 0.2, eyeY: 0.1, eyeSize: 0.6, blushX: 0.3, blushY: -0.08, mouth: -0.32, mouthSize: 0.6 });
+  // mane: forelock + crest along the neck
+  const mn = fur(mane);
+  head.add(ball(mn, [0, 0.36, 0.18], [0.14, 0.12, 0.1]));
+  for (let i = 0; i < 6; i++) g.add(ball(mn, [0.9 - i * 0.12, 2.15 - i * 0.16, 0], [0.11, 0.17, 0.09]));
+  // tail
+  g.add(mesh(tube([[-0.9, 1.15, 0], [-1.15, 1.0, 0], [-1.25, 0.7, 0]], t => 0.07 + t * 0.06), mn));
+  if (stripes) {
+    const k = fur(0x232330);
+    for (let i = 0; i < 7; i++) g.add(mesh(new THREE.TorusGeometry(0.5, 0.045, 8, 32, Math.PI * 1.2), k, [-0.7 + i * 0.22, 1.05, 0], [1, 1.08, 1], [0, Math.PI / 2, Math.PI * 0.4]));
+    for (let i = 0; i < 3; i++) g.add(mesh(new THREE.TorusGeometry(0.26, 0.035, 8, 24), k, [0.62 + i * 0.12, 1.45 + i * 0.17, 0], 1, [0, Math.PI / 2, -0.55]));
+    for (const x of [-0.6, 0.6]) for (const z of [0.25, -0.25]) for (const y of [0.35, 0.6]) g.add(mesh(new THREE.TorusGeometry(0.135, 0.03, 6, 20), k, [x, y, z], 1, [Math.PI / 2, 0, 0]));
+    for (const dx of [-0.12, 0, 0.12]) head.add(ball(k, [dx, 0.18, 0.33], [0.025, 0.12, 0.03], [0.4, 0, 0]));
+  }
+  g.position.x = -0.1;
+  g.rotation.y = 0.25;
+  return g;
+}
+THINGS.horse = () => quadruped({ coat: 0xb0703f, muzzle: 0xe9c9a5, hoof: 0x3a2410, mane: 0x4a2c18 });
+THINGS.zebra = () => quadruped({ coat: 0xfafafa, muzzle: 0x9a9aa8, hoof: 0x232330, mane: 0x232330, stripes: true });
+// Van: rounded two-tone camper van, turned so its smiling front faces the child.
+THINGS.van = () => {
+  const g = G(), v = G(); g.add(v);
+  const top = mesh(box(1.9, 0.62, 1.0, 0.25), gloss(0xffffff), [-0.05, 1.4, 0]);
+  const bot = mesh(box(2.0, 0.62, 1.05, 0.22), gloss(0x2ccfd3), [0, 0.85, 0]);
+  const nose = ball(gloss(0x2ccfd3), [0.92, 0.95, 0], [0.32, 0.45, 0.52]);
+  v.add(top, bot, nose, mesh(box(0.06, 0.38, 0.85, 0.05), gloss(0x8fd8ff), [0.92, 1.42, 0]));
+  for (const x of [-0.55, 0.05]) v.add(mesh(box(0.45, 0.3, 0.04, 0.06), gloss(0x8fd8ff), [x, 1.42, 0.51]));
+  for (const x of [-0.6, 0.6]) for (const z of [-0.52, 0.52]) { v.add(mesh(cyl(0.27, 0.27, 0.18, 28), gloss(0x2a1b5e), [x, 0.4, z], 1, [Math.PI / 2, 0, 0])); v.add(mesh(cyl(0.11, 0.11, 0.2, 16), gloss(0xe6e9f5), [x, 0.4, z], 1, [Math.PI / 2, 0, 0])); }
+  const front = G(); front.position.set(1.18, 0.98, 0); front.rotation.y = Math.PI / 2; v.add(front);
+  const fp = ball(gloss(0x2ccfd3), [0, 0, 0], [0.4, 0.36, 0.04]); front.add(fp);
+  face(front, [fp], { eyeX: 0.2, eyeY: 0.08, eyeSize: 0.6, blushX: 0.3, blushY: -0.1, mouth: -0.14, mouthSize: 0.6 });
+  for (const s of [-1, 1]) front.add(ball(gloss(0xffe27a), [s * 0.32, -0.12, 0.05], [0.08, 0.07, 0.04]));
+  v.rotation.y = -0.85;
+  return g;
+};
+// Apple: taller, top dimple, brown stem, bigger leaf (not a tomato).
+THINGS.apple = () => {
+  const g = G(), body = mesh(lathe([[0, 0.12], [0.42, 0.04], [0.78, 0.4], [0.86, 0.95], [0.72, 1.45], [0.4, 1.62], [0.12, 1.5], [0, 1.42]]), gloss(0xf0393f), [0, 0.1, 0]);
+  g.add(body, mesh(cyl(0.05, 0.06, 0.4, 12), fur(0x6b3f1f), [0.03, 1.72, 0], 1, [0, 0, 0.15]));
+  g.add(ball(fur(0x5cb83a), [0.34, 1.78, 0], [0.32, 0.12, 0.17], [0, 0, 0.45]));
+  cute(g, [body], 0.85, 0.27);
+  return g;
+};
+// Watermelon: drop the face so the seeds don't read as extra eyes.
+THINGS.watermelon = (orig => () => { const g = orig(); g.children.slice().forEach(c => { if (!c.isMesh) g.remove(c); }); return g; })(THINGS.watermelon);
+// Queen: bigger crown and a gown.
+THINGS.queen = (orig => () => { const g = orig(); const cr = g.getObjectByName('crown'); if (cr) { cr.scale.setScalar(1.5); cr.position.y = 1.02; }
+  g.add(mesh(lathe([[0, 0], [0.85, 0.02], [0.7, 0.5], [0.5, 0.95], [0, 1.0]], 48), fur(0x8a3ffc), [0, 0, 0], 1));
+  return g; })(THINGS.queen);
+// Juice: thick bendy straw.
+THINGS.juice = (orig => () => { const g = orig(); g.children.filter(c => c.isMesh && c.geometry.type === 'CylinderGeometry' && c.position.y > 1.8).forEach(c => g.remove(c));
+  g.add(mesh(tube([[0.25, 1.6, 0], [0.25, 2.1, 0], [0.32, 2.3, 0], [0.55, 2.4, 0]], () => 0.07), gloss(0xff4f6d)));
+  return g; })(THINGS.juice);
+// Rocket: bigger flame.
+THINGS.rocket = (orig => () => { const g = orig();
+  for (const [r, h, c] of [[0.32, 0.6, 0xffb21e], [0.2, 0.42, 0xfff1a8]]) g.add(mesh(lathe([[0, 0], [r, 0.12], [r * 0.9, h * 0.6], [0, h]]), new THREE.MeshBasicMaterial({ color: c }), [0, 0.32, 0], [1, -1, 1]));
+  return g; })(THINGS.rocket);
+// Kite: bigger in frame, thicker tail.
+THINGS.kite = (orig => () => { const g = orig(); g.scale.setScalar(1.3); return g; })(THINGS.kite);
+// Xylophone: drop the legs, lay the mallets in front.
+THINGS.xylophone = () => {
+  const g = G(), cols = [0xff4f6d, 0xff9a1f, 0xffd123, 0x6cc24a, 0x2ccfd3, 0x8a3ffc];
+  g.add(mesh(box(2.5, 0.18, 0.18, 0.07), fur(0xc98a52), [0, 0.35, 0.5], 1, [0, 0, 0.1]), mesh(box(2.5, 0.18, 0.18, 0.07), fur(0xc98a52), [0, 0.3, -0.25], 1, [0, 0, 0.1]));
+  cols.forEach((c, i) => { const x = -1.0 + i * 0.4, len = 1.3 - i * 0.1; g.add(mesh(box(0.34, 0.17, len, 0.07), gloss(c), [x, 0.5 + i * 0.04, 0.12], 1, [0, 0, 0.1]));
+    g.add(ball(gloss(0xe6e9f5), [x, 0.6 + i * 0.04, 0.12 + len * 0.38], 0.045)); });
+  for (const [x, c, a] of [[-0.5, 0xff4f6d, 0.25], [0.45, 0x2ccfd3, -0.35]]) { g.add(mesh(cyl(0.04, 0.04, 1.1, 10), fur(0xc98a52), [x, 0.3, 1.05], 1, [0, a, Math.PI / 2])); g.add(ball(gloss(c), [x + Math.cos(a) * 0.55, 0.3, 1.05 - Math.sin(a) * 0.55], 0.16)); }
+  g.rotation.x = 0.55; g.position.y = 0.5;
   return g;
 };
 
 // LETTERS item → builder key
 export const THING_FOR = {
   Apple: 'apple', Ball: 'ball', Cat: 'cat', Dog: 'dog', Elephant: 'elephant', Fish: 'fish', Grapes: 'grapes', Horse: 'horse',
-  'Ice cream': 'icecream', Juice: 'juice', Kite: 'kite', Lion: 'lion', Moon: 'moon', Nose: 'nose', Orange: 'orange', Pig: 'pig',
+  'Ice cream': 'icecream', Juice: 'juice', Kite: 'kite', Lion: 'lion', Moon: 'moon', Nest: 'nest', Orange: 'orange', Pig: 'pig',
   Queen: 'queen', Rocket: 'rocket', Sun: 'sun', Train: 'train', Umbrella: 'umbrella', Van: 'van', Watermelon: 'watermelon',
-  Xylophone: 'xylophone', Yellow: 'banana', Zebra: 'zebra',
+  Xylophone: 'xylophone', 'Yo-yo': 'yoyo', Zebra: 'zebra',
 };
 
 // A Thing behaves like a Character for mount(): gentle turntable sway, a soft bounce when tapped.
@@ -318,7 +486,11 @@ export class Thing {
   constructor(name, group) {
     this.name = name; this.root = G(); this.spin = G(); this.root.add(this.spin); this.spin.add(group);
     group.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
-    this.t = Math.random() * 6; this.react = -1;
+    this.t = Math.random() * 6; this.react = -1; this.wag = group.getObjectByName('wag');
+    // frame tightly around the object: [height, width, aim y] for mount()'s camera
+    const bb = new THREE.Box3().setFromObject(group), sz = bb.getSize(new THREE.Vector3());
+    const w = Math.max(sz.x, sz.z) * 1.12 + 0.3, h = sz.y * 1.15 + 0.3;
+    this.frame = [h, w, (bb.min.y + bb.max.y) / 2];
   }
   play() {}
   tap() { if (this.react < 0 || this.react > 0.5) this.react = 0; }
@@ -333,6 +505,7 @@ export class Thing {
     this.spin.position.y = y;
     this.spin.rotation.y = Math.sin(t * 0.6) * 0.35 + wob;
     this.spin.scale.set(1 + sq * 0.6, 1 - sq, 1 + sq * 0.6);
+    if (this.wag) this.wag.rotation.z = Math.sin(t * (this.react >= 0 ? 16 : 7)) * 0.5;
   }
 }
 export const createThing = key => new Thing(key, THINGS[key]());

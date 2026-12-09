@@ -8,7 +8,9 @@ const app = read('app.js'), css = read('style.css') + read('foxlings.css');
 
 const files = new Set(['index.html', 'style.css', 'foxlings.css', 'data.js', 'app.js', 'manifest.webmanifest']);
 // 3D cast (loaded on demand by buddy3d in app.js)
-['chars3d/kit3d.js', 'chars3d/cast.js', 'vendor/three.module.js'].forEach(f => files.add(f));
+['chars3d/kit3d.js', 'chars3d/cast.js', 'chars3d/things.js', 'vendor/three.module.js'].forEach(f => files.add(f));
+// My Body photos (bodyPhoto in app.js), only those that exist
+D.WORD_SETS.find(s => s.id === 'body').items.forEach(x => { const f = `brand/kit/photos/body/${x.i}.jpg`; if (fs.existsSync(path.join(ROOT, f))) files.add(f); });
 // fonts referenced by the stylesheet
 for (const m of css.matchAll(/url\("([^"]+)"\)/g)) files.add(m[1]);
 // brand logo/world used by name

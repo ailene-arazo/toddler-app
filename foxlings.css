@@ -181,21 +181,20 @@ body[data-theme="pray"] .title { -webkit-text-stroke-color: #5A4A1F; color: #FFE
 @keyframes padhit { 30% { transform: scale(.9); } 70% { transform: scale(1.05); } }
 @media (prefers-reduced-motion: reduce) { .pad.hit .padart { animation: none; } }
 
-/* drum kit: cymbals on top, toms in the middle, snare + big drum at the bottom */
-.kit-drums { grid-template-columns: repeat(6, 1fr); grid-template-areas: "crash crash hat hat ride ride" ". tom1 tom1 tom2 tom2 ." "snare snare kick kick clap clap"; max-width: 900px; margin: 0 auto; width: 100%; }
-.kit-drums .pad { width: 100%; max-width: min(210px, 21vh); aspect-ratio: 1; }
-.kit-drums .pad:nth-child(1) { grid-area: crash; } .kit-drums .pad:nth-child(2) { grid-area: hat; } .kit-drums .pad:nth-child(3) { grid-area: ride; }
-.kit-drums .pad:nth-child(4) { grid-area: tom1; } .kit-drums .pad:nth-child(5) { grid-area: tom2; }
-.kit-drums .pad:nth-child(6) { grid-area: snare; } .kit-drums .pad:nth-child(7) { grid-area: kick; max-width: min(250px, 25vh); } .kit-drums .pad:nth-child(8) { grid-area: clap; }
-/* cymbals: thin gold discs with rings */
-.pad-crash .padart, .pad-hat .padart, .pad-ride .padart { transform: scaleY(.55);
-  background: radial-gradient(circle, #FFF4B8 0 9%, #C99C00 10% 13%, var(--c) 14% 40%, #E8B400 41% 43%, var(--c) 44% 70%, #E8B400 71% 73%, var(--c) 74%); }
-.pad-crash.hit .padart, .pad-hat.hit .padart, .pad-ride.hit .padart { animation: cymhit .5s ease-out; }
-@keyframes cymhit { 20% { transform: scaleY(.55) rotate(-8deg); } 55% { transform: scaleY(.55) rotate(5deg); } }
-/* drums: white drum head with a coloured rim */
-.pad-tom .padart, .pad-snare .padart, .pad-kick .padart { background: radial-gradient(circle, #FFF8EC 0 64%, var(--c) 65%); border: 8px solid var(--c); }
-.pad-kick .padart { background: radial-gradient(circle, var(--c) 0 16%, #FFF8EC 17% 64%, var(--c) 65%); }
-.pad-clap .padart { border-radius: 36px; }
+/* drum kit: one drawing of a real kit; each drum and cymbal is its own tap target */
+.kit-drums { display: flex; align-items: center; justify-content: center; }
+.drumsvg { width: 100%; max-width: 1000px; max-height: calc(100vh - 130px); overflow: visible; touch-action: none; }
+.dpiece { cursor: pointer; outline: none; -webkit-tap-highlight-color: transparent; }
+.dpiece .dart { transform-box: fill-box; transform-origin: 50% 50%; }
+.dpiece.hit .dart { animation: drumhit .22s ease-out; }
+.dpiece.hit .dhead { filter: brightness(1.12) drop-shadow(0 0 14px rgba(255, 209, 35, .9)); }
+.dp-crash.hit .dart, .dp-ride.hit .dart, .dp-hat.hit .dart { animation: cymswing .6s ease-out; transform-origin: 50% 0; }
+.dpiece:focus-visible .dart { filter: drop-shadow(0 0 0 4px #fff); }
+.dlab rect { filter: drop-shadow(0 3px 0 rgba(10, 5, 30, .4)); }
+.dlab text { font: 600 22px "Fredoka", sans-serif; fill: var(--ink); }
+@keyframes drumhit { 35% { transform: scale(.94) translateY(4px); } 75% { transform: scale(1.02); } }
+@keyframes cymswing { 20% { transform: rotate(-7deg); } 50% { transform: rotate(5deg); } 75% { transform: rotate(-2deg); } }
+@media (prefers-reduced-motion: reduce) { .dpiece.hit .dart { animation: none; } }
 
 /* xylophone: a row of rainbow bars, longest (lowest) on the left */
 .kit-xylophone { grid-template-columns: repeat(8, 1fr); align-items: center; max-width: 960px; margin: 0 auto; width: 100%; height: min(60vh, 460px); }
@@ -225,7 +224,6 @@ body[data-theme="pray"] .title { -webkit-text-stroke-color: #5A4A1F; color: #FFE
 @keyframes shake { 25% { transform: rotate(-10deg) translateX(-6px); } 75% { transform: rotate(10deg) translateX(6px); } }
 
 @media (max-width: 640px) {
-  .kit-drums { grid-template-columns: repeat(4, 1fr); grid-template-areas: "crash crash hat hat" "ride ride clap clap" "tom1 tom1 tom2 tom2" "snare snare kick kick"; }
   .kit-bells { grid-template-columns: repeat(3, 1fr); }
   .kit-xylophone { gap: 6px; padding-left: 10px; padding-right: 10px; }
 }
@@ -246,3 +244,53 @@ body[data-theme="pray"] .title { -webkit-text-stroke-color: #5A4A1F; color: #FFE
 .obj.hero .thing3d { width: 100%; height: 100%; position: relative; }
 .obj.hero .thing3d canvas { position: absolute; inset: 0; }
 .obj.hero .thing3d .art { width: 82%; height: 82%; margin: 9%; }
+
+/* Letter screen: size the picture card from the height that is really left, so it never covers the letter,
+   the word or the game buttons (big letter ~ 15vh, word ~ 6vh, game buttons ~ 13vw, top bar + host room ~ 200px). */
+.letterview { justify-content: safe center; gap: clamp(4px, 1.2vh, 12px); overflow-y: auto; }
+.letterview .bigletter { font-size: clamp(3rem, min(17vw, 12vh), 8rem); }
+.letterrow { flex: 0 0 auto; }
+.letterrow .obj.hero { --s: clamp(120px, min(calc(100vw - 2 * clamp(64px, 12vw, 96px) - 40px), calc(100vh - 470px), 22rem), 22rem); }
+.letterview .word { margin-top: 2px; }
+@media (orientation: landscape) and (max-height: 560px) {
+  .letterrow .obj.hero { --s: min(60vh, 34vw, 15rem); }
+}
+
+/* real photos: rounded square, fill the card */
+.art.photo { width: 86%; max-width: 150px; aspect-ratio: 1; object-fit: cover; border-radius: 18px; }
+.bodyparts .card .art.photo { width: 86%; max-width: 150px; }
+.choice .art.photo { width: 92%; height: auto; border-radius: 20px; }
+/* short landscape screens: keep the 3D Kit inside its (small) box so it never covers the section pills */
+@media (orientation: landscape) and (max-height: 600px) {
+  .foxhero .kit.buddy3d { width: min(20vh, 120px); }
+  .foxhero .kit.buddy3d.live3d canvas { inset: 0; width: 100% !important; height: 100% !important; }
+  .foxhero { overflow: hidden; }
+}
+/* the character class "kit" collides with the music-kit layout (.kit at the drums/xylophone screen): undo it for the buddy */
+.buddy3d.kit, img.kit { display: block; padding: 0; gap: 0; flex: none; place-items: initial; }
+
+/* ---------- UX review round 2 ---------- */
+/* phones: menus show two tiles a row so more choices fit without scrolling */
+@media (max-width: 600px) {
+  .grid.big { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; padding-left: 14px; padding-right: 14px; }
+  .grid.big .tile { min-height: min(46vw, 200px); aspect-ratio: auto; padding: 10px 8px; }
+  .grid.big .tile .tart { width: 68%; max-height: min(30vw, 130px); }
+  .grid.big .tile .tlab { font-size: clamp(.95rem, 4.6vw, 1.2rem); }
+}
+/* "Let's play!" glows 3 times to invite, then rests (no endless flashing) */
+.playnow.ready { animation: glow 1.6s ease-in-out 3; }
+/* each new screen settles in softly */
+#app > * { animation: screenin .32s cubic-bezier(.2, .8, .3, 1) both; }
+#app > .tabbar, #app > .playnow { animation: none; }
+@keyframes screenin { from { opacity: 0; transform: translateY(10px) scale(.985); } }
+@media (prefers-reduced-motion: reduce) { #app > * { animation: none; } }
+/* home: picture doors (guide character + small badge) */
+.pill .pic.haspic { background: none; width: clamp(64px, 10vw, 92px); margin: -10px -4px -6px -8px; position: relative; overflow: visible; }
+.pill .door { position: relative; display: block; width: 100%; aspect-ratio: 1; }
+.pill .doorart { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 4px 4px rgba(10, 5, 30, .3)); transition: transform .2s; }
+.pill:active .doorart { transform: scale(1.08) rotate(-4deg); }
+.pill .badge { position: absolute; right: -6px; bottom: -2px; min-width: 30px; height: 26px; padding: 0 6px; border-radius: 9px; background: #fff; color: var(--ink);
+  display: grid; place-items: center; font: 700 .8rem/1 "Andika", "Fredoka", sans-serif; box-shadow: 0 2px 0 rgba(10, 5, 30, .25); }
+.pill .badge .ico { width: 16px; height: 16px; fill: var(--ink); }
+.p-light .pill .badge, .p-light .badge { background: var(--yellow); }
+@media (orientation: landscape) and (max-height: 600px) { .pill .pic.haspic { width: 54px; margin: -6px -2px -4px -6px; } .pill .badge { height: 20px; min-width: 24px; font-size: .65rem; } }

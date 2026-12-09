@@ -1,5 +1,5 @@
 // Offline cache for Foxlings. Every asset the app uses is listed in assets.json (built by tools/build_assets.js).
-const CACHE = 'foxlings-v5';
+const CACHE = 'foxlings-v8';
 
 self.addEventListener('install', e => {
   self.skipWaiting();

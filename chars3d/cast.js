@@ -109,7 +109,7 @@ export const CAST = {
   // Ellie the elephant – sky blue, big soft ears, curly trunk, little flower.
   ellie() {
     const BLUE = 0x7ab3e0, HEAD = 0x86bce6, EAR = 0xa3cdf0;
-    const b = body(BLUE, { tummy: 0x9fcaee }); b.add(feet(0x6aa3d4));
+    const b = body(BLUE, { tummy: 0xd4e9fb }); b.add(feet(0x6aa3d4));
     const h = headParts(HEAD, [1.15, 1, 1]);
     const eyes = face(h.head, h.parts, { eyeX: 0.4, eyeY: 0.18, blushX: 0.68, blushY: -0.12 });
     const trunk = [[0, -0.12, 0.85], [0, -0.38, 1.12], [0.06, -0.6, 1.25], [0.26, -0.66, 1.3], [0.4, -0.5, 1.3]];
@@ -148,12 +148,12 @@ export const CAST = {
     const b = body(G, { tummy: CREAM, w: 1.12 }); b.add(feet(0xf5a04a, { bird: true }));
     const h = headParts(G, [1.25, 1, 1]);
     for (const s of [-1, 1]) h.add(ball(fur(CREAM), [s * 0.4, 0.05, 0.62], [0.42, 0.42, 0.38]));
-    const eyes = face(h.head, h.parts, { eyeX: 0.4, eyeY: 0.05, blushX: 0.85, blushY: -0.28, beak: -0.28, beakColor: 0xf5a04a });
+    const eyes = face(h.head, h.parts, { eyeX: 0.4, eyeY: 0.05, blushX: 0.85, blushY: -0.28, beak: -0.3, beakColor: 0xf5a04a, beakSize: 1.35 });
     for (const s of [-1, 1]) stick(h.head, h.parts, mesh(new THREE.TorusGeometry(0.27, 0.035, 12, 40), gloss(ORANGE)), s * 0.4, 0.05, 0.04);
     h.head.add(mesh(new THREE.CapsuleGeometry(0.03, 0.14, 4, 8), gloss(ORANGE), [0, 0.1, 1.0], 1, [0, 0, Math.PI / 2]));
     const ears = [-1, 1].map(s => {
       const e = new THREE.Group(); e.position.set(s * 0.72, 0.72, 0); e.rotation.z = -s * 0.55;
-      e.add(mesh(lathe([[0, 0], [0.2, 0.02], [0.17, 0.2], [0.07, 0.4], [0, 0.46]], 32), fur(GS), [0, 0, 0], [1, 1, 0.55]));
+      for (const [dx, dy, r] of [[0, 0.1, 0.17], [s * 0.1, 0.28, 0.13], [s * 0.17, 0.42, 0.09]]) e.add(ball(fur(GS), [dx, dy, 0], [r, r * 1.15, r * 0.7]));
       h.head.add(e); return { obj: e, axis: 'z' };
     });
     return finish('hoot', { bodyGroup: b, head: h.head, headY: 1.92, arms: arms(GS, { wing: true, x: 0.6 }), ears, eyes });
@@ -203,8 +203,8 @@ export const CAST = {
     const branch = new THREE.Group();
     branch.add(mesh(new THREE.CapsuleGeometry(0.025, 0.7, 4, 8), fur(0x6fae5a), [0.25, 0, 0], 1, [0, 0, Math.PI / 2]));
     for (const [x, sgn] of [[0.12, 1], [0.3, -1], [0.48, 1], [0.6, -1]]) branch.add(ball(fur(0x7cc45f), [x, sgn * 0.06, 0], [0.09, 0.045, 0.03], [0, 0, sgn * 0.6]));
-    branch.position.set(0.05, -0.33, 1.02); branch.rotation.set(0, -0.3, -0.15);
-    h.head.add(branch);
+    branch.position.set(0.38, -0.42, 0.18); branch.rotation.set(0.2, -0.4, 0.9); branch.scale.setScalar(1.15);
+    wings[1].add(branch);
     return finish('dovey', { bodyGroup: b, head: h.head, headY: 1.98, arms: wings, ears: [], tail, eyes, scale: 0.95 });
   },
 
@@ -222,7 +222,9 @@ export const CAST = {
     b.add(mesh(new THREE.ExtrudeGeometry(heart, { depth: 0.02, bevelSize: 0.02, bevelThickness: 0.02, bevelSegments: 3 }), fur(0xff8fb0), [0, 0.55, 0.72], 1.3));
     const h = headParts(B, [1.15, 1.0, 1.0]);
     // big three-lobed red comb
-    for (const [x, y, r] of [[-0.28, 0.98, 0.24], [0, 1.14, 0.3], [0.28, 0.98, 0.24]]) h.add(ball(gloss(RED), [x, y, 0.12], [r * 0.85, r, r * 0.7]), false);
+    { const sh = new THREE.Shape(); sh.moveTo(-0.42, 0); sh.bezierCurveTo(-0.5, 0.3, -0.32, 0.42, -0.22, 0.28); sh.bezierCurveTo(-0.2, 0.55, 0.1, 0.6, 0.06, 0.32);
+      sh.bezierCurveTo(0.18, 0.52, 0.45, 0.42, 0.4, 0.18); sh.lineTo(0.42, 0); sh.closePath();
+      h.add(mesh(new THREE.ExtrudeGeometry(sh, { depth: 0.14, bevelEnabled: true, bevelSize: 0.07, bevelThickness: 0.07, bevelSegments: 4, curveSegments: 20 }), gloss(RED), [0, 0.86, 0.02], 1, [0, Math.PI / 2, 0]), false); }
     const eyes = face(h.head, h.parts, { eyeX: 0.4, eyeY: 0.14, blushX: 0.68, blushY: -0.12, blush: 0xff6f8e, beak: -0.15, beakColor: 0xffb21e, beakSize: 1.1 });
     // red wattle under the beak
     for (const s of [-1, 1]) stick(h.head, h.parts, ball(gloss(RED), [0, 0, 0], [0.08, 0.13, 0.07]), s * 0.07, -0.5, 0.03);

@@ -403,9 +403,15 @@ function doodles(box) {
   [['1 2 3', '6%', '8%'], ['a b c', '82%', '6%'], ['A B', '4%', '58%'], ['♪', '90%', '44%'], ['★', '12%', '34%']]
     .forEach(([t, x, y]) => { const d = el('span', 'doodle', t); d.style.left = x; d.style.top = y; box.append(d); });
 }
+// Picture door: the guide who lives behind a button, with a small badge saying what's inside, so non-readers can choose.
+function door(who, badge) {
+  const d = el('span', 'door'); d.append(img(C(who), 'doorart', ''));
+  const b = el('span', 'badge'); if (typeof badge === 'string') b.textContent = badge; else b.append(badge);
+  d.append(b); return d;
+}
 function sectionPill(cls, pic, label, fn, line) {
   const b = button('pill ' + cls, null, async () => { if (line) await say(line); fn(); });
-  const p = el('span', 'pic'); if (typeof pic === 'string') p.textContent = pic; else p.append(pic);
+  const p = el('span', 'pic' + (pic.classList && pic.classList.contains('door') ? ' haspic' : '')); if (typeof pic === 'string') p.textContent = pic; else p.append(pic);
   b.append(p, el('span', null, label)); return b;
 }
 function tabbar(active) {
@@ -424,12 +430,12 @@ function home() {
     const tag = el('p', 'tagline'); tag.innerHTML = 'LETTERS <b>•</b> NUMBERS <b>•</b> BEATS';
     const hero = el('div', 'foxhero', null, [kit, el('div', 'brand', null, [wordmark(), tag])]);
     const sections = el('div', 'sections', null, [
-      sectionPill('p-violet', 'ABC', 'ABC & Letters', () => lettersMenu(LETTERS, 'Letters', home), LINES.learn),
-      sectionPill('p-coral', '123', '123 & Counting', numbersMenu, LINES.learn),
-      sectionPill('p-teal', icon('note'), 'Phonics Songs', phonicsScreen),
-      sectionPill('p-yellow', icon('openbook'), 'Story Beats', storiesMenu),
-      sectionPill('p-light', icon('candle'), 'Little Lights', prayMenu, LINES.pray),
-      sectionPill('p-light', icon('star'), 'More to learn', learnMenu, LINES.learn),
+      sectionPill('p-violet', door('ellie', 'ABC'), 'ABC & Letters', () => lettersMenu(LETTERS, 'Letters', home), LINES.learn),
+      sectionPill('p-coral', door('dusty', '123'), '123 & Counting', numbersMenu, LINES.learn),
+      sectionPill('p-teal', door('leo-giggle', icon('note')), 'Phonics Songs', phonicsScreen),
+      sectionPill('p-yellow', door('hoot-wonder', icon('openbook')), 'Story Beats', storiesMenu),
+      sectionPill('p-light', door('dovey-pray', icon('candle')), 'Little Lights', prayMenu, LINES.pray),
+      sectionPill('p-light', door('chick-giggle', icon('star')), 'More to learn', learnMenu, LINES.learn),
     ]);
     page.append(hero, sections);
     app.append(page, tabbar('study'));
@@ -1020,6 +1026,13 @@ function wordsMenu() {
     screen('Words', learnMenu, {}, grid, host('pip'));
   });
 }
+// Real child photo of a body part (brand/kit/photos/body/<id>.jpg); falls back to the drawn icon if it's missing.
+const bodyPhotoSrc = it => `brand/kit/photos/body/${it.i}.jpg`;
+function bodyPhoto(it, cls = 'art photo') {
+  const p = img(bodyPhotoSrc(it), cls, it.w);
+  p.onerror = () => { p.onerror = null; p.className = 'art'; p.src = I(it.i); };
+  return p;
+}
 // My Body: Kit stands at the top and shows each part on itself (glows + moves) while the voice names it.
 const BODY_PART = { eyes: 'eyes', nose: 'nose', mouth: 'mouth', ear: 'ears', hand: 'hand', foot: 'foot', tooth: 'tooth', arm: 'arm' };
 function bodyMeet(set) {
@@ -1027,7 +1040,7 @@ function bodyMeet(set) {
     const kit = buddy3d('kit', 'bodykit', 'Kit the Fox', { onTap: () => say(LINES.hello) });
     const seen = new Set();
     const playBtn = button('playnow', null, () => quiz({ topic: 'words-' + set.id, titleText: 'Find it!', back: () => bodyMeet(set), hostName: 'ellie',
-      pool: set.items, keyOf: x => x.i, ask: x => say(`Where is the ${x.w}?`), right: x => `Yes! ${x.w}!`, draw: x => pic(x) }));
+      pool: set.items, keyOf: x => x.i, ask: x => say(`Where is the ${x.w}?`), right: x => `Yes! ${x.w}!`, draw: x => bodyPhoto(x) }));
     playBtn.append(icon('play'), el('span', null, "Let's play!"));
     const grid = el('div', 'grid bodyparts');
     set.items.forEach(it => {
@@ -1040,7 +1053,7 @@ function bodyMeet(set) {
         card.classList.remove('on');
         if (seen.size >= Math.min(3, set.items.length)) playBtn.classList.add('ready');
       });
-      card.append(pic(it), lab); grid.append(card);
+      card.append(bodyPhoto(it), lab); grid.append(card);
     });
     screen(set.name, wordsMenu, {}, el('div', 'bodyview', null, [kit, grid]), playBtn);
   });
@@ -1061,13 +1074,13 @@ function playMenu() {
     const grid = el('div', 'grid big');
     grid.append(
       tile(C('leo'), 'Music', '#FFD123', musicScreen),
-      tile(C('leo-brave'), 'Big & Small', '#FF8A3D', bigSmall),
-      tile(C('ellie-giggle'), 'Match Two', '#FF407D', matchPairs),
+      tile(C('ellie-brave'), 'Big & Small', '#FF8A3D', bigSmall),
+      tile(C('chick-giggle'), 'Match Two', '#FF407D', matchPairs),
       tile(I('apple'), 'How many?', '#FF6B1A', howMany),
       tile(I('balloon'), 'Bubbles', '#00E5C8', bubbles),
-      tile(I('cow'), 'Who says that?', '#8A3FFC', whoSays),
+      tile(C('hettie'), 'Who says that?', '#8A3FFC', whoSays),
     );
-    screen('Play', home, {}, grid, host('leo'));
+    screen('Play', home, {}, grid, host('kit'));
   });
 }
 
@@ -1076,7 +1089,7 @@ function phonicsScreen() {
   go(() => {
     const screenRun = run; let song = 0;          // song: bumps when a tap interrupts the sing-along
     const live = mine => mine === song && screenRun === run;
-    const big = el('div', 'phbig'), lyric = el('div', 'qpill lyric', 'A says ah!');
+    const big = el('div', 'phbig'), lyric = el('div', 'qpill lyric', phonicsLine(0));
     const show = i => { const L = String.fromCharCode(65 + i); big.replaceChildren(el('span', 'phl', L + L.toLowerCase()), pic(phonicsPic(i), 'art')); };
     const grid = el('div', 'phgrid');
     const tiles = LETTERS.map((_, i) => {
@@ -1194,11 +1207,11 @@ const KITS = {
     { w: 'Crash', k: 'crash', c: '#FFD123', play: () => { inst.metal(CYMBAL, 40, .22, 1.8, 6000); inst.hiss('highpass', 5000, .25, 1.6); } },
     { w: 'Hi-hat', k: 'hat', c: '#FFE14D', play: () => { inst.metal(CYMBAL, 40, .16, .09, 8000); inst.hiss('highpass', 9000, .12, .07); } },
     { w: 'Ride', k: 'ride', c: '#FFD123', play: () => { inst.metal(CYMBAL, 52, .14, .9, 5000); inst.strike(1300, [[1, .3, 1], [2.7, .2, .6]], .3, .8); } },
-    { w: 'High tom', k: 'tom', c: '#00E5C8', play: () => inst.clip('drum', 1.35, .9).then(ok => ok || inst.boom(260, 180, .7, .35)) },
-    { w: 'Low tom', k: 'tom', c: '#2EF0D6', play: () => inst.clip('drum', .8, .9).then(ok => ok || inst.boom(160, 100, .7, .5)) },
+    { w: 'Tom', k: 'tom1', c: '#00E5C8', play: () => inst.clip('drum', 1.35, .9).then(ok => ok || inst.boom(260, 180, .7, .35)) },
+    { w: 'Tom', k: 'tom2', c: '#2EF0D6', play: () => inst.clip('drum', 1.1, .9).then(ok => ok || inst.boom(210, 150, .7, .4)) },
+    { w: 'Floor tom', k: 'floor', c: '#00E5C8', play: () => inst.clip('drum', .75, 1).then(ok => ok || inst.boom(140, 90, .8, .6)) },
     { w: 'Snare', k: 'snare', c: '#FF407D', play: () => { inst.boom(220, 160, .5, .12); inst.hiss('bandpass', 3000, .7, .22, .6); } },
     { w: 'Big drum', k: 'kick', c: '#FF6B1A', play: () => { inst.boom(150, 45, 1, .5); inst.hiss('lowpass', 900, .15, .03); } },
-    { w: 'Clap', k: 'clap', c: '#A574FF', play: () => [0, 12, 24].forEach(ms => setTimeout(() => inst.hiss('bandpass', 1500, .5, .14, 1.2), ms)) },
   ],
   xylophone: [72, 74, 76, 77, 79, 81, 83, 84].map((n, i) => ({
     w: ['do', 're', 'mi', 'fa', 'so', 'la', 'ti', 'do'][i], k: 'bar', c: COLORS[[3, 0, 1, 2, 9, 4, 8, 3][i]],
@@ -1217,11 +1230,82 @@ const KITS = {
     { w: 'Woodblock', k: 'wood', c: '#FF8A3D', play: () => inst.strike(900, [[1, 1, 1], [2.1, .3, .5]], .45, .12) },
   ],
 };
+// ---------- Drum kit drawing: a real kit seen from the front (bass drum, toms, snare, floor tom, cymbals on stands) ----------
+function drumKitSvg(kit) {
+  const S = (tag, attrs, kids) => svgEl(tag, attrs, kids);
+  const CHROME = '#DCE1EE', CHROME_D = '#9AA3BC', HEAD = '#FFF8EC', HEAD_D = '#E8DCC6', SHELL = '#FF6B1A', SHELL_D = '#C24A05';
+  const svg = S('svg', { viewBox: '0 0 1000 640', class: 'drumsvg', role: 'group', 'aria-label': 'Drum kit' });
+  const defs = S('defs');
+  defs.innerHTML = `
+    <radialGradient id="dkCym" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#FFF4B8"/><stop offset=".14" stop-color="#E8B400"/>
+      <stop offset=".18" stop-color="#FFD84D"/><stop offset=".6" stop-color="#F2C21B"/><stop offset="1" stop-color="#C99C00"/></radialGradient>
+    <linearGradient id="dkShell" x1="0" x2="1"><stop offset="0" stop-color="${SHELL_D}"/><stop offset=".22" stop-color="${SHELL}"/>
+      <stop offset=".45" stop-color="#FF9A5C"/><stop offset=".7" stop-color="${SHELL}"/><stop offset="1" stop-color="${SHELL_D}"/></linearGradient>
+    <radialGradient id="dkHead" cx="45%" cy="40%" r="65%"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".7" stop-color="${HEAD}"/><stop offset="1" stop-color="${HEAD_D}"/></radialGradient>`;
+  svg.append(defs);
+  const line = (x1, y1, x2, y2, w = 8, c = CHROME_D) => S('line', { x1, y1, x2, y2, stroke: c, 'stroke-width': w, 'stroke-linecap': 'round' });
+  const tripod = (x, top, spread = 60, floor = 620) => S('g', {}, [line(x, top, x, floor - 40, 9, CHROME), line(x, floor - 40, x - spread, floor), line(x, floor - 40, x + spread, floor)]);
+  // a drum seen from slightly above: shell (cylinder), drum head on top, chrome hoops and tuning lugs
+  const drum = (cx, top, w, h, tilt = 0) => {
+    const rx = w / 2, ry = w * .17, g = S('g', { transform: `rotate(${tilt} ${cx} ${top + h / 2})` });
+    g.append(S('path', { d: `M${cx - rx} ${top} V${top + h} A${rx} ${ry} 0 0 0 ${cx + rx} ${top + h} V${top} Z`, fill: 'url(#dkShell)' }));
+    g.append(S('path', { d: `M${cx - rx} ${top + h - 4} A${rx} ${ry} 0 0 0 ${cx + rx} ${top + h - 4}`, fill: 'none', stroke: CHROME, 'stroke-width': 9 }));
+    const lugs = Math.max(3, Math.round(w / 55));
+    for (let i = 0; i < lugs; i++) {
+      const x = cx - rx + (w / (lugs + 1)) * (i + 1), drop = Math.sqrt(Math.max(0, 1 - ((x - cx) / rx) ** 2)) * ry;
+      g.append(S('rect', { x: x - 7, y: top + drop + h * .22, width: 14, height: h * .5, rx: 6, fill: CHROME, stroke: CHROME_D, 'stroke-width': 2 }));
+    }
+    g.append(S('ellipse', { cx, cy: top, rx, ry, fill: 'url(#dkHead)', stroke: CHROME, 'stroke-width': 10, class: 'dhead' }));
+    return g;
+  };
+  // a cymbal: thin gold disc, slightly tilted, with a raised bell in the middle
+  const cymbal = (cx, cy, rx, tilt = 0) => S('g', { transform: `rotate(${tilt} ${cx} ${cy})` }, [
+    S('ellipse', { cx, cy: cy + 4, rx, ry: rx * .16, fill: '#B38600' }),
+    S('ellipse', { cx, cy, rx, ry: rx * .16, fill: 'url(#dkCym)' }),
+    S('ellipse', { cx, cy: cy - 3, rx: rx * .2, ry: rx * .07, fill: '#FFE680', stroke: '#C99C00', 'stroke-width': 2 }),
+    S('ellipse', { cx, cy, rx: rx * .62, ry: rx * .1, fill: 'none', stroke: 'rgba(160,110,0,.35)', 'stroke-width': 2 }),
+  ]);
+  const label = (x, y, text) => S('g', { class: 'dlab' }, [S('rect', { x: x - text.length * 7.5 - 14, y: y - 20, width: text.length * 15 + 28, height: 38, rx: 19, fill: '#fff' }),
+    S('text', { x, y: y + 7, 'text-anchor': 'middle' }, [document.createTextNode(text)])]);
+  const piece = (k, art, lx, ly) => {
+    const p = kit.find(d => d.k === k), g = S('g', { class: 'dpiece dp-' + k, role: 'button', 'aria-label': p.w, tabindex: 0 }, [S('g', { class: 'dart' }, art), label(lx, ly, p.w)]);
+    const hit = e => { e.preventDefault(); p.play(); g.classList.remove('hit'); void g.getBBox(); g.classList.add('hit'); if (navigator.vibrate) navigator.vibrate(12); };
+    g.addEventListener('pointerdown', hit);
+    g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') hit(e); });
+    return g;
+  };
+  // stands go in first so the drums sit in front of them
+  svg.append(tripod(255, 150, 55), tripod(790, 170, 55), line(700, 520, 790, 170, 9, CHROME), line(300, 520, 255, 150, 9, CHROME));
+  svg.append(
+    piece('crash', [cymbal(255, 150, 140, -10)], 255, 82),
+    piece('ride', [cymbal(790, 170, 150, 9)], 790, 98),
+    // bass drum, seen from the front: orange shell ring, chrome hoop, cream front head with the fox mark
+    piece('kick', [
+      S('rect', { x: 395, y: 560, width: 26, height: 66, rx: 8, fill: CHROME_D, transform: 'rotate(18 408 560)' }),
+      S('rect', { x: 579, y: 560, width: 26, height: 66, rx: 8, fill: CHROME_D, transform: 'rotate(-18 592 560)' }),
+      S('circle', { cx: 500, cy: 450, r: 165, fill: SHELL_D }),
+      S('circle', { cx: 500, cy: 450, r: 156, fill: 'url(#dkShell)' }),
+      ...Array.from({ length: 10 }, (_, i) => { const a = i / 10 * Math.PI * 2; return S('rect', { x: 500 + Math.cos(a) * 150 - 8, y: 450 + Math.sin(a) * 150 - 14, width: 16, height: 28, rx: 5, fill: CHROME, stroke: CHROME_D, 'stroke-width': 2, transform: `rotate(${a * 180 / Math.PI + 90} ${500 + Math.cos(a) * 150} ${450 + Math.sin(a) * 150})` }); }),
+      S('circle', { cx: 500, cy: 450, r: 136, fill: CHROME, class: 'dhoop' }),
+      S('circle', { cx: 500, cy: 450, r: 126, fill: 'url(#dkHead)', class: 'dhead' }),
+      S('circle', { cx: 500, cy: 450, r: 74, fill: 'none', stroke: SHELL, 'stroke-width': 8 }),
+      S('image', { href: 'brand/kit/logo/mark.svg', x: 450, y: 398, width: 100, height: 100 }),
+    ], 500, 612),
+    piece('tom1', [line(470, 330, 452, 270, 10, CHROME_D), drum(410, 225, 170, 95, -8)], 395, 196),
+    piece('tom2', [line(530, 330, 548, 270, 10, CHROME_D), drum(590, 225, 170, 95, 8)], 605, 196),
+    piece('snare', [tripod(250, 420, 70), drum(250, 380, 210, 62, -4)], 250, 350),
+    piece('floor', [line(670, 470, 662, 620, 9, CHROME), line(890, 470, 898, 620, 9, CHROME), drum(780, 370, 230, 165, 0)], 780, 340),
+    piece('hat', [tripod(85, 280, 50), line(85, 280, 85, 230, 7, CHROME), cymbal(85, 262, 92, 0), cymbal(85, 246, 92, 0)], 85, 205),
+  );
+  return svg;
+}
+
 // One screen per instrument. Big pads shaped like the real thing; each pad flashes and bounces when hit.
 function instrumentScreen(ins) {
   go(() => {
     const pads = el('div', 'kit kit-' + ins.kit + ' nopop');
-    KITS[ins.kit].forEach((p, i) => {
+    if (ins.kit === 'drums') pads.append(drumKitSvg(KITS.drums));
+    else KITS[ins.kit].forEach((p, i) => {
       const b = button('pad pad-' + p.k, null, null);
       b.style.setProperty('--c', p.c);
       if (ins.kit === 'xylophone') b.style.setProperty('--h', (100 - i * 7) + '%');
@@ -1335,10 +1419,10 @@ function prayMenu() {
     const grid = el('div', 'grid big');
     grid.append(
       tile(C('dovey-pray'), 'Prayers', '#8A3FFC', prayersMenu),
-      tile(C('dovey-calm'), 'Feelings', '#FF7FA0', feelingsMenu),
-      tile(C('hoot'), 'Stories', '#00E5C8', storiesMenu),
-      tile(C('ellie'), 'Faith ABC', '#00E5C8', () => lettersMenu(FAITH_ABC, 'Faith ABC', prayMenu)),
-      tile(C('ellie-giggle'), 'Noah', '#FFD123', noahMenu),
+      tile(C('chick-calm'), 'Feelings', '#FF7FA0', feelingsMenu),
+      tile(C('hoot-wonder'), 'Stories', '#00E5C8', storiesMenu),
+      tile(C('leo-pray'), 'Faith ABC', '#00E5C8', () => lettersMenu(FAITH_ABC, 'Faith ABC', prayMenu)),
+      tile(C('dusty-giggle'), 'Noah', '#FFD123', noahMenu),
       tile(C('hettie-pray'), 'Bedtime', '#6A3FD6', () => bedtime(PRAYERS.find(p => p.id === 'bedtime')), 'dark'),
     );
     screen('Pray', home, {}, grid);

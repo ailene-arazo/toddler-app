@@ -2,7 +2,7 @@
 // key = what app.js passes to say(); text = what the voice reads; voice = which cast member says it.
 const fs = require('fs'), path = require('path');
 const src = fs.readFileSync(path.join(__dirname, '..', 'data.js'), 'utf8');
-const D = new Function(src + '; return { ANIMALS, SKY_ITEMS, PLANETS, COLOR_ITEMS, SHAPE_ITEMS, WORD_SETS, LETTERS, COUNT_THINGS, INSTRUMENTS, PHONICS, phonicsLine, SONG, FEELINGS, FAITH_ABC, PRAYERS, STORIES, LINES, PRAISE, NUM_WORDS, BIG_SMALL };')();
+const D = new Function(src + '; return { ANIMALS, SKY_ITEMS, PLANETS, COLOR_ITEMS, SHAPE_ITEMS, WORD_SETS, LETTERS, COUNT_THINGS, INSTRUMENTS, PHONICS, phonicsLine, phonicsVoice, SONG, FEELINGS, FAITH_ABC, PRAYERS, STORIES, LINES, PRAISE, NUM_WORDS, BIG_SMALL };')();
 
 const LET = ['ay', 'bee', 'see', 'dee', 'ee', 'eff', 'gee', 'aitch', 'eye', 'jay', 'kay', 'ell', 'em', 'en', 'oh', 'pee', 'cue', 'are',
   'ess', 'tee', 'you', 'vee', 'double you', 'ex', 'why', 'zee'];
@@ -57,7 +57,7 @@ D.INSTRUMENTS.forEach(i => { add(i.w, 'leo'); add(i.line, 'leo'); });
 // Phonics song (Ellie): the letter NAME is spelled out for the voice, the letter SOUND is said as written.
 LET.forEach((w, i) => {
   const L = String.fromCharCode(65 + i), line = D.phonicsLine(i);
-  add(line, 'ellie', line.replace(L + ' says', w + ' says')); add(`${L} says ${D.PHONICS[i].s}!`, 'ellie', `${w} says ${D.PHONICS[i].s}!`);
+  add(line, 'ellie', D.phonicsVoice(i, w));
 });
 D.SONG.lines.forEach(l => add(l, 'leo'));
 // Feelings (Dovey)

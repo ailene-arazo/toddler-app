@@ -67,9 +67,9 @@ const WORD_SETS = [
 const LETTERS = [
   { w: 'Apple', i: 'apple' }, { w: 'Ball', i: 'ball' }, { w: 'Cat', i: 'cat' }, { w: 'Dog', i: 'dog' }, { w: 'Elephant', i: 'elephant' },
   { w: 'Fish', i: 'fish' }, { w: 'Grapes', i: 'grapes' }, { w: 'Horse', i: 'horse' }, { w: 'Ice cream', e: '🍦' }, { w: 'Juice', e: '🧃' },
-  { w: 'Kite', e: '🪁' }, { w: 'Lion', i: 'lion' }, { w: 'Moon', i: 'moon' }, { w: 'Nose', i: 'nose' }, { w: 'Orange', i: 'orange' },
+  { w: 'Kite', e: '🪁' }, { w: 'Lion', i: 'lion' }, { w: 'Moon', i: 'moon' }, { w: 'Nest', e: '🪺' }, { w: 'Orange', i: 'orange' },
   { w: 'Pig', i: 'pig' }, { w: 'Queen', e: '👸' }, { w: 'Rocket', i: 'rocket' }, { w: 'Sun', i: 'sun' }, { w: 'Train', i: 'train' },
-  { w: 'Umbrella', e: '☂️' }, { w: 'Van', e: '🚐' }, { w: 'Watermelon', i: 'watermelon' }, { w: 'Xylophone', i: 'xylophone' }, { w: 'Yellow', i: 'banana' }, { w: 'Zebra', e: '🦓' },
+  { w: 'Umbrella', e: '☂️' }, { w: 'Van', e: '🚐' }, { w: 'Watermelon', i: 'watermelon' }, { w: 'Xylophone', i: 'xylophone' }, { w: 'Yo-yo', e: '🪀' }, { w: 'Zebra', e: '🦓' },
 ];
 
 // How to write each capital letter, one SVG path per stroke, in school order (top to bottom, left to right).
@@ -117,16 +117,20 @@ const INSTRUMENTS = [
   { i: 'shaker', w: 'shaker', s: 'shaker', kit: 'shakers', name: 'Shakers', line: 'Shake, shake, shake!' },
 ];
 
-// Phonics: the SOUND each letter makes (s = how the voice says it), and a word that starts with that sound.
+// Phonics: the SOUND each letter makes (s = how it is written on screen), and a word that starts with that sound.
+// v = how the voice must be spelled to make that sound: the voice reads "sss", "ks", "puh" and "zzz" as
+// letter names ("S S S", "K S", "P U H"), so those use spellings it says as one sound.
 // w overrides LETTERS when the picture word starts with a different sound (Ice cream, Orange, Xylophone).
 const PHONICS = [
   { s: 'ah' }, { s: 'buh' }, { s: 'kuh' }, { s: 'duh' }, { s: 'eh' }, { s: 'fuh' }, { s: 'guh' }, { s: 'huh' },
   { s: 'ih', w: 'Insect', e: '🐛' }, { s: 'juh' }, { s: 'kuh' }, { s: 'luh' }, { s: 'mmm' }, { s: 'nuh' },
-  { s: 'aw', w: 'Octopus', e: '🐙' }, { s: 'puh' }, { s: 'kwuh' }, { s: 'ruh' }, { s: 'sss' }, { s: 'tuh' },
-  { s: 'uh' }, { s: 'vuh' }, { s: 'wuh' }, { s: 'ks', w: 'Fox', e: '🦊' }, { s: 'yuh' }, { s: 'zzz' },
+  { s: 'aw', w: 'Octopus', e: '🐙' }, { s: 'puh', v: 'pə' }, { s: 'kwuh' }, { s: 'ruh' }, { s: 'sss', v: 'suh' }, { s: 'tuh' },
+  { s: 'uh' }, { s: 'vuh' }, { s: 'wuh' }, { s: 'ks', v: 'icks', w: 'Fox', e: '🦊' }, { s: 'yuh' }, { s: 'zzz', v: 'zuh' },
 ];
 // "A says ah, ah, Apple!" - the line sung for each letter (the key app.js passes to say()).
 const phonicsLine = i => { const L = String.fromCharCode(65 + i), p = PHONICS[i]; return `${L} says ${p.s}, ${p.s}, ${p.w || LETTERS[i].w}!`; };
+// what the voice reads for a phonics line (letter name spelled out, sound in its voice spelling)
+const phonicsVoice = (i, name) => { const p = PHONICS[i], v = p.v || p.s; return `${name} says ${v}, ${v}, ${p.w || LETTERS[i].w}!`; };
 const phonicsPic = i => PHONICS[i].w ? PHONICS[i] : LETTERS[i];
 // "This Little Light of Mine" (traditional spiritual, public domain). Played as tones, one line at a time.
 const SONG = {

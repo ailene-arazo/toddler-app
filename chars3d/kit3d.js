@@ -241,10 +241,10 @@ export class Character {
       const p = (this.partT += dt) / 2.4, u = ease(Math.min(p / 0.15, 1)) * ease(Math.min((1 - p) / 0.15, 1));
       spin *= 1 - u; // face the child
       const pulse = 0.5 + 0.5 * Math.sin(this.partT * 7);
-      if (this.glowing) for (const o of this.glowing) o.traverse(m => { if (m.isMesh && m.userData.mat0) m.material.emissive.setRGB(1, 0.85, 0.35).multiplyScalar(0.45 * u * pulse); });
+      if (this.glowing) for (const o of this.glowing) o.traverse(m => { if (m.isMesh && m.userData.mat0) m.material.emissive.setRGB(1, 0.82, 0.25).multiplyScalar((0.35 + 0.5 * pulse) * u); });
       switch (this.part) {
         case 'eyes': this.blinkT = -1; partScale = 1 - 0.9 * bump(((this.partT * 2.2) % 1)) * u; break;
-        case 'nose': noseWig = Math.sin(this.partT * 16) * u; break;
+        case 'nose': noseWig = Math.sin(this.partT * 16) * u; this.noseGrow = 0.35 * u; break;
         case 'ears': earX += Math.sin(this.partT * 12) * 0.35 * u; headTurn = Math.sin(this.partT * 2.5) * 0.25 * u; break;
         case 'mouth': case 'tooth': mouthScale = 1 + 0.45 * u * (0.7 + 0.3 * Math.sin(this.partT * 6)); break;
         case 'hand': armR = armR * (1 - u) + (1.6 + Math.sin(this.partT * 8) * 0.35) * u; break;
@@ -259,7 +259,7 @@ export class Character {
     this.body.scale.set(1 - squash * 0.8, 1 + squash, 1 - squash * 0.8);
     this.head.position.y = this.headY + squash * 1.2;
     this.head.rotation.set(B(this.head).x + headX, B(this.head).y + headTurn, B(this.head).z + headZ);
-    if (this.nose) { this.nose.userData.p0 = this.nose.userData.p0 || this.nose.position.clone(); this.nose.position.copy(this.nose.userData.p0); this.nose.position.y += noseWig * 0.025; this.nose.scale.setScalar(1 + Math.abs(noseWig) * 0.25); }
+    if (this.nose) { this.nose.userData.p0 = this.nose.userData.p0 || this.nose.position.clone(); this.nose.position.copy(this.nose.userData.p0); this.nose.position.y += noseWig * 0.025; this.nose.scale.setScalar(1 + (this.part === 'nose' ? this.noseGrow || 0 : 0) + Math.abs(noseWig) * 0.15); }
     if (this.mouth) this.mouth.scale.set(mouthScale, mouthScale, 1);
     this.feet.forEach((f, i) => { f.userData.y0 ??= f.position.y; const side = i ? 1 : -1; f.position.y = f.userData.y0 + (side > 0 ? footLift : 0) * 0.22; f.rotation.x = -(side > 0 ? footLift : 0) * 0.5; });
     this.ears.forEach(({ obj, axis = 'x' }, i) => { obj.rotation[axis] = B(obj)[axis] + (i ? earX : -earX) * (axis === 'y' ? 2.5 : 1); });
@@ -348,9 +348,9 @@ export function mount(container, char, { mood = 'idle', onTap, tappable = true }
   const fit = () => {
     const dpr = Math.min(devicePixelRatio, 2), w = container.clientWidth || 1, h = container.clientHeight || 1;
     canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr); camera.aspect = w / h;
-    const H = 4.2, W = 4.0, half = THREE.MathUtils.degToRad(15);
+    const [H, W, aimY] = char.frame || [4.2, 4.0, 1.75], half = THREE.MathUtils.degToRad(15);
     const dist = Math.max(H / 2 / Math.tan(half), W / 2 / (Math.tan(half) * camera.aspect));
-    camera.position.set(0, 1.9, dist); camera.lookAt(0, 1.75, 0); camera.updateProjectionMatrix();
+    camera.position.set(0, aimY + 0.15, dist); camera.lookAt(0, aimY, 0); camera.updateProjectionMatrix();
   };
   const ro = new ResizeObserver(fit); ro.observe(container); fit();
   let visible = true;

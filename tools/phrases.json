@@ -1905,9 +1905,9 @@
   "text": "Moon"
  },
  {
-  "key": "Nose",
+  "key": "Nest",
   "voice": "ellie",
-  "text": "Nose"
+  "text": "Nest"
  },
  {
   "key": "Orange",
@@ -1960,9 +1960,9 @@
   "text": "Xylophone"
  },
  {
-  "key": "Yellow",
+  "key": "Yo-yo",
   "voice": "ellie",
-  "text": "Yellow"
+  "text": "Yo-yo"
  },
  {
   "key": "Zebra",
@@ -2715,9 +2715,9 @@
   "text": "Find the letter en!"
  },
  {
-  "key": "Yes! N is for Nose!",
+  "key": "Yes! N is for Nest!",
   "voice": "ellie",
-  "text": "Yes! en is for Nose!"
+  "text": "Yes! en is for Nest!"
  },
  {
   "key": "big N",
@@ -3210,9 +3210,9 @@
   "text": "Find the letter why!"
  },
  {
-  "key": "Yes! Y is for Yellow!",
+  "key": "Yes! Y is for Yo-yo!",
   "voice": "ellie",
-  "text": "Yes! why is for Yellow!"
+  "text": "Yes! why is for Yo-yo!"
  },
  {
   "key": "big Y",
@@ -3685,19 +3685,9 @@
   "text": "ay says ah, ah, Apple!"
  },
  {
-  "key": "A says ah!",
-  "voice": "ellie",
-  "text": "ay says ah!"
- },
- {
   "key": "B says buh, buh, Ball!",
   "voice": "ellie",
   "text": "bee says buh, buh, Ball!"
- },
- {
-  "key": "B says buh!",
-  "voice": "ellie",
-  "text": "bee says buh!"
  },
  {
   "key": "C says kuh, kuh, Cat!",
@@ -3705,19 +3695,9 @@
   "text": "see says kuh, kuh, Cat!"
  },
  {
-  "key": "C says kuh!",
-  "voice": "ellie",
-  "text": "see says kuh!"
- },
- {
   "key": "D says duh, duh, Dog!",
   "voice": "ellie",
   "text": "dee says duh, duh, Dog!"
- },
- {
-  "key": "D says duh!",
-  "voice": "ellie",
-  "text": "dee says duh!"
  },
  {
   "key": "E says eh, eh, Elephant!",
@@ -3725,19 +3705,9 @@
   "text": "ee says eh, eh, Elephant!"
  },
  {
-  "key": "E says eh!",
-  "voice": "ellie",
-  "text": "ee says eh!"
- },
- {
   "key": "F says fuh, fuh, Fish!",
   "voice": "ellie",
   "text": "eff says fuh, fuh, Fish!"
- },
- {
-  "key": "F says fuh!",
-  "voice": "ellie",
-  "text": "eff says fuh!"
  },
  {
   "key": "G says guh, guh, Grapes!",
@@ -3745,19 +3715,9 @@
   "text": "gee says guh, guh, Grapes!"
  },
  {
-  "key": "G says guh!",
-  "voice": "ellie",
-  "text": "gee says guh!"
- },
- {
   "key": "H says huh, huh, Horse!",
   "voice": "ellie",
   "text": "aitch says huh, huh, Horse!"
- },
- {
-  "key": "H says huh!",
-  "voice": "ellie",
-  "text": "aitch says huh!"
  },
  {
   "key": "I says ih, ih, Insect!",
@@ -3765,19 +3725,9 @@
   "text": "eye says ih, ih, Insect!"
  },
  {
-  "key": "I says ih!",
-  "voice": "ellie",
-  "text": "eye says ih!"
- },
- {
   "key": "J says juh, juh, Juice!",
   "voice": "ellie",
   "text": "jay says juh, juh, Juice!"
- },
- {
-  "key": "J says juh!",
-  "voice": "ellie",
-  "text": "jay says juh!"
  },
  {
   "key": "K says kuh, kuh, Kite!",
@@ -3785,19 +3735,9 @@
   "text": "kay says kuh, kuh, Kite!"
  },
  {
-  "key": "K says kuh!",
-  "voice": "ellie",
-  "text": "kay says kuh!"
- },
- {
   "key": "L says luh, luh, Lion!",
   "voice": "ellie",
   "text": "ell says luh, luh, Lion!"
- },
- {
-  "key": "L says luh!",
-  "voice": "ellie",
-  "text": "ell says luh!"
  },
  {
   "key": "M says mmm, mmm, Moon!",
@@ -3805,19 +3745,9 @@
   "text": "em says mmm, mmm, Moon!"
  },
  {
-  "key": "M says mmm!",
+  "key": "N says nuh, nuh, Nest!",
   "voice": "ellie",
-  "text": "em says mmm!"
- },
- {
-  "key": "N says nuh, nuh, Nose!",
-  "voice": "ellie",
-  "text": "en says nuh, nuh, Nose!"
- },
- {
-  "key": "N says nuh!",
-  "voice": "ellie",
-  "text": "en says nuh!"
+  "text": "en says nuh, nuh, Nest!"
  },
  {
   "key": "O says aw, aw, Octopus!",
@@ -3825,19 +3755,9 @@
   "text": "oh says aw, aw, Octopus!"
  },
  {
-  "key": "O says aw!",
-  "voice": "ellie",
-  "text": "oh says aw!"
- },
- {
   "key": "P says puh, puh, Pig!",
   "voice": "ellie",
-  "text": "pee says puh, puh, Pig!"
- },
- {
-  "key": "P says puh!",
-  "voice": "ellie",
-  "text": "pee says puh!"
+  "text": "pee says pə, pə, Pig!"
  },
  {
   "key": "Q says kwuh, kwuh, Queen!",
@@ -3845,29 +3765,14 @@
   "text": "cue says kwuh, kwuh, Queen!"
  },
  {
-  "key": "Q says kwuh!",
-  "voice": "ellie",
-  "text": "cue says kwuh!"
- },
- {
   "key": "R says ruh, ruh, Rocket!",
   "voice": "ellie",
   "text": "are says ruh, ruh, Rocket!"
  },
  {
-  "key": "R says ruh!",
-  "voice": "ellie",
-  "text": "are says ruh!"
- },
- {
   "key": "S says sss, sss, Sun!",
   "voice": "ellie",
-  "text": "ess says sss, sss, Sun!"
- },
- {
-  "key": "S says sss!",
-  "voice": "ellie",
-  "text": "ess says sss!"
+  "text": "ess says suh, suh, Sun!"
  },
  {
   "key": "T says tuh, tuh, Train!",
@@ -3875,19 +3780,9 @@
   "text": "tee says tuh, tuh, Train!"
  },
  {
-  "key": "T says tuh!",
-  "voice": "ellie",
-  "text": "tee says tuh!"
- },
- {
   "key": "U says uh, uh, Umbrella!",
   "voice": "ellie",
   "text": "you says uh, uh, Umbrella!"
- },
- {
-  "key": "U says uh!",
-  "voice": "ellie",
-  "text": "you says uh!"
  },
  {
   "key": "V says vuh, vuh, Van!",
@@ -3895,49 +3790,24 @@
   "text": "vee says vuh, vuh, Van!"
  },
  {
-  "key": "V says vuh!",
-  "voice": "ellie",
-  "text": "vee says vuh!"
- },
- {
   "key": "W says wuh, wuh, Watermelon!",
   "voice": "ellie",
   "text": "double you says wuh, wuh, Watermelon!"
  },
  {
-  "key": "W says wuh!",
-  "voice": "ellie",
-  "text": "double you says wuh!"
- },
- {
   "key": "X says ks, ks, Fox!",
   "voice": "ellie",
-  "text": "ex says ks, ks, Fox!"
+  "text": "ex says icks, icks, Fox!"
  },
  {
-  "key": "X says ks!",
+  "key": "Y says yuh, yuh, Yo-yo!",
   "voice": "ellie",
-  "text": "ex says ks!"
- },
- {
-  "key": "Y says yuh, yuh, Yellow!",
-  "voice": "ellie",
-  "text": "why says yuh, yuh, Yellow!"
- },
- {
-  "key": "Y says yuh!",
-  "voice": "ellie",
-  "text": "why says yuh!"
+  "text": "why says yuh, yuh, Yo-yo!"
  },
  {
   "key": "Z says zzz, zzz, Zebra!",
   "voice": "ellie",
-  "text": "zee says zzz, zzz, Zebra!"
- },
- {
-  "key": "Z says zzz!",
-  "voice": "ellie",
-  "text": "zee says zzz!"
+  "text": "zee says zuh, zuh, Zebra!"
  },
  {
   "key": "This little light of mine,",
