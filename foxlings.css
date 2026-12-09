@@ -132,6 +132,7 @@ body[data-theme="pray"] .title { -webkit-text-stroke-color: #5A4A1F; color: #FFE
 
 /* 3D Kit (chars3d/): same box as the flat SVG it replaces; the 3D fox bobs on its own, so no CSS float */
 .buddy3d { position: relative; }
+.buddy3d.host { position: fixed; }   /* corner host floats over the screen; relative put it in the flow and squeezed the content */
 .tile .buddy3d.tart { height: auto; }
 .buddy3d .flat { width: 100%; height: 100%; display: block; }
 .buddy3d.live3d { animation: none; }
@@ -251,6 +252,8 @@ body[data-theme="pray"] .title { -webkit-text-stroke-color: #5A4A1F; color: #FFE
 .letterview .bigletter { font-size: clamp(3rem, min(17vw, 12vh), 8rem); }
 .letterrow { flex: 0 0 auto; }
 .letterrow .obj.hero { --s: clamp(120px, min(calc(100vw - 2 * clamp(64px, 12vw, 96px) - 40px), calc(100vh - 470px), 22rem), 22rem); }
+/* Tablets: let the picture card grow (it was capped at 22rem, leaving half an iPad screen empty). */
+@media (min-width: 700px) and (min-height: 900px) { .letterrow .obj.hero { --s: clamp(120px, min(calc(100vw - 2 * clamp(64px, 12vw, 96px) - 40px), calc(100vh - 520px), 34rem), 34rem); } }
 .letterview .word { margin-top: 2px; }
 @media (orientation: landscape) and (max-height: 560px) {
   .letterrow .obj.hero { --s: min(60vh, 34vw, 15rem); }
@@ -294,3 +297,19 @@ body[data-theme="pray"] .title { -webkit-text-stroke-color: #5A4A1F; color: #FFE
 .pill .badge .ico { width: 16px; height: 16px; fill: var(--ink); }
 .p-light .pill .badge, .p-light .badge { background: var(--yellow); }
 @media (orientation: landscape) and (max-height: 600px) { .pill .pic.haspic { width: 54px; margin: -6px -2px -4px -6px; } .pill .badge { height: 20px; min-width: 24px; font-size: .65rem; } }
+/* flat picture fades out as the 3D character fades in */
+.buddy3d .flat, .thing3d > :not(canvas) { transition: opacity .35s ease-out; }
+.buddy3d .flat.fadeout, .thing3d > .fadeout { opacity: 0; }
+.buddy3d:not(.live3d) canvas { position: absolute; inset: -6% -10% 0; width: 120% !important; height: 106% !important; }
+/* start screen: floating music notes and twinkling stars */
+.startfx { position: absolute; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+.foxstart > .kit, .foxstart > .wordmark { position: relative; z-index: 1; }
+.foxstart > .startbtn { z-index: 2; }
+.startfx .fx { position: absolute; height: auto; aspect-ratio: 1; filter: drop-shadow(0 5px 0 rgba(10, 5, 30, .28)) drop-shadow(0 0 10px rgba(255, 255, 255, .15)); transform: rotate(var(--r)); }
+.startfx .fxnote { animation: fxfloat 4.6s ease-in-out infinite, fxsway 3.1s ease-in-out infinite; }
+.startfx .fxstar { animation: fxtwinkle 2.8s ease-in-out infinite, fxsway 5s ease-in-out infinite; }
+@keyframes fxfloat { 0%, 100% { translate: 0 0; } 50% { translate: 0 -18px; } }
+@keyframes fxsway { 0%, 100% { rotate: -8deg; } 50% { rotate: 10deg; } }
+@keyframes fxtwinkle { 0%, 100% { scale: 1; opacity: 1; } 50% { scale: .72; opacity: .7; } }
+@media (max-width: 600px) { .startfx .fx { scale: 1; } .startfx .fxstar { animation: fxtwinkle 2.8s ease-in-out infinite; } }
+@media (prefers-reduced-motion: reduce) { .startfx .fx { animation: none; } }

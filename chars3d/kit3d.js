@@ -1,6 +1,6 @@
 // Foxlings 3D character kit: shared materials, shape helpers, face parts, limbs, moods and a mount() helper.
 // Every character in cast.js is built from these pieces so they all look and move like one family.
-import * as THREE from '../vendor/three.module.js';
+import * as THREE from '../vendor/three.module.min.js';
 export { THREE };
 
 // ---------- materials (soft plush look) ----------
@@ -336,7 +336,9 @@ function sharedRenderer() {
 
 // mount(container, character, { mood, onTap }) → { char, play, dispose } or null when WebGL is missing.
 // Transparent, taps only (no drag/zoom for little hands), pauses when the tab is hidden or the stage is off screen.
-export function mount(container, char, { mood = 'idle', onTap, tappable = true } = {}) {
+// still: true draws a few frames and then holds the pose (wakes for a moment when tapped or resized). Menu tiles use
+// it: every live stage costs a GPU render plus a GPU-to-2D copy each frame, and 4+ live stages froze low-end tablets.
+export function mount(container, char, { mood = 'idle', onTap, tappable = true, still = false } = {}) {
   if (!webglOK()) return null;
   const { renderer, stages } = sharedRenderer();
   const canvas = document.createElement('canvas'), ctx2d = canvas.getContext('2d');
@@ -346,18 +348,26 @@ export function mount(container, char, { mood = 'idle', onTap, tappable = true }
   const scene = new THREE.Scene(); lights(scene); scene.add(groundShadow(), char.root);
   const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 50);
   const fit = () => {
-    const dpr = Math.min(devicePixelRatio, 2), w = container.clientWidth || 1, h = container.clientHeight || 1;
+    wake(400);
+    const dpr = Math.min(devicePixelRatio, still ? 1.5 : 2), w = container.clientWidth || 1, h = container.clientHeight || 1;
     canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr); camera.aspect = w / h;
     const [H, W, aimY] = char.frame || [4.2, 4.0, 1.75], half = THREE.MathUtils.degToRad(15);
     const dist = Math.max(H / 2 / Math.tan(half), W / 2 / (Math.tan(half) * camera.aspect));
     camera.position.set(0, aimY + 0.15, dist); camera.lookAt(0, aimY, 0); camera.updateProjectionMatrix();
   };
+  let awakeUntil = 0;
+  function wake(ms) { awakeUntil = Math.max(awakeUntil, performance.now() + ms); }
   const ro = new ResizeObserver(fit); ro.observe(container); fit();
   let visible = true;
   const io = new IntersectionObserver(([e]) => (visible = e.isIntersecting)); io.observe(container);
 
+  // Shaders compile in the background (KHR_parallel_shader_compile) before the stage joins the render loop, so the
+  // first draw doesn't freeze the page for a second; `ready` resolves on the first frame actually drawn.
+  canvas.style.opacity = '0'; canvas.style.transition = 'opacity .35s ease-out';
+  let shown, drawn = false; const ready = new Promise(r => (shown = r));
   const stage = {
     frame(dt) {
+      if (still && performance.now() > awakeUntil) return;
       char.update(dt);
       if (!visible || !canvas.width) return;
       const sz = renderer.getSize(new THREE.Vector2());
@@ -365,11 +375,16 @@ export function mount(container, char, { mood = 'idle', onTap, tappable = true }
       renderer.render(scene, camera);
       ctx2d.clearRect(0, 0, canvas.width, canvas.height);
       ctx2d.drawImage(renderer.domElement, 0, 0);
+      if (!drawn) { drawn = true; canvas.style.opacity = '1'; shown(); }
     },
   };
-  stages.add(stage);
+  let gone = false;
+  const join = () => { if (!gone) stages.add(stage); };
+  (renderer.compileAsync ? renderer.compileAsync(scene, camera).catch(() => {}) : Promise.resolve()).then(join);
 
-  char.play(mood);
+  char.play(mood); wake(700);
+  const tap0 = char.tap.bind(char);
+  char.tap = () => { wake(1800); tap0(); };
   const ray = new THREE.Raycaster(), p = new THREE.Vector2();
   const down = e => {
     const r = canvas.getBoundingClientRect();
@@ -380,9 +395,9 @@ export function mount(container, char, { mood = 'idle', onTap, tappable = true }
   if (tappable) canvas.addEventListener('pointerdown', down);
 
   return {
-    char, play: m => char.play(m),
+    char, ready, play: m => char.play(m),
     dispose() {
-      stages.delete(stage); ro.disconnect(); io.disconnect(); canvas.removeEventListener('pointerdown', down); canvas.remove();
+      gone = true; stages.delete(stage); ro.disconnect(); io.disconnect(); canvas.removeEventListener('pointerdown', down); canvas.remove();
       scene.traverse(o => o.geometry && o.geometry.dispose());
     },
   };

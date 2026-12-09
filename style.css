@@ -2,11 +2,6 @@
    visual direction (../story-guide/visual-direction-prompt.md): flat pastel shapes, soft everything, no outlines,
    the backyard as the world, and light that tells the time of day. */
 @font-face { font-family: "Fredoka"; src: url("fonts/Fredoka.ttf") format("truetype"); font-weight: 300 700; font-display: swap; }
-@font-face { font-family: "Poppins"; src: url("fonts/Poppins-Regular.ttf") format("truetype"); font-weight: 400; font-display: swap; }
-@font-face { font-family: "Poppins"; src: url("fonts/Poppins-Medium.ttf") format("truetype"); font-weight: 500; font-display: swap; }
-@font-face { font-family: "Poppins"; src: url("fonts/Poppins-Bold.ttf") format("truetype"); font-weight: 700; font-display: swap; }
-@font-face { font-family: "Poppins"; src: url("fonts/Poppins-ExtraBold.ttf") format("truetype"); font-weight: 800; font-display: swap; }
-@font-face { font-family: "Poppins"; src: url("fonts/Poppins-Black.ttf") format("truetype"); font-weight: 900; font-display: swap; }
 @font-face { font-family: "Andika"; src: url("fonts/Andika-Bold.ttf") format("truetype"); font-weight: 700; font-display: swap; }
 
 :root {
@@ -148,7 +143,7 @@ body[data-theme="night"] .title, body[data-theme="space"] .title { color: var(--
 .gatebox { background: var(--ink); color: #fff; border-radius: 28px; padding: 26px 30px; width: min(440px, 100%); text-align: center; }
 .gatebox h2 { margin: 6px 0 2px; font-size: 1.6rem; } .gatebox p { margin: 0 0 16px; font-size: 1.3rem; }
 .gatelock .ico { width: 40px; height: 40px; fill: var(--sun); }
-.gateopts { display: flex; gap: 12px; justify-content: center; }
+.gateopts { display: grid; grid-template-columns: repeat(3, 84px); gap: 12px; justify-content: center; }
 .gopt { width: 84px; height: 72px; border-radius: 20px; border: 0; background: var(--sun); font-size: 1.8rem; font-weight: 700; }
 .gclose { margin-top: 18px; background: none; border: 0; color: #C9D1E6; font-size: 1rem; text-decoration: underline; }
 .scroll { flex: 1; overflow-y: auto; padding: 6px 20px 40px; }
@@ -410,7 +405,8 @@ body[data-theme="space"] .choice, body[data-theme="space"] .card, .pbig { backgr
 
 /* trace */
 .stage.trace { flex-wrap: nowrap; gap: clamp(10px, 3vw, 34px); padding-bottom: 0; min-height: 0; }
-.traceboard { --s: min(62vh, 70vw, 560px); width: var(--s); height: var(--s); flex: none; background: #fff; border-radius: 40px; touch-action: none;
+/* The board leaves room for the top bar and the Next button, so the button never sits on the tracing area. */
+.traceboard { --s: min(calc(100vh - 290px), 70vw, 560px); width: var(--s); height: var(--s); flex: none; background: #fff; border-radius: 40px; touch-action: none;
   box-shadow: 0 8px 0 rgba(74, 59, 59, .08), 0 14px 30px rgba(74, 59, 59, .10); }
 .traceboard polyline, .pboard polyline, .ppiece polyline { fill: none; stroke-linecap: round; stroke-linejoin: round; }
 .tguide { stroke: #F3EADF; stroke-width: 15; }
@@ -441,11 +437,12 @@ body[data-theme="space"] .choice, body[data-theme="space"] .card, .pbig { backgr
 .ppiece.lift { z-index: 30; filter: drop-shadow(0 12px 10px rgba(74, 59, 59, .22)); }
 .ppiece.placing { z-index: 30; pointer-events: none; }
 @media (orientation: portrait) {
-  .stage.trace { flex-direction: column; } .tracepic { flex-direction: row; width: auto; padding: 8px 18px; } .tracepic .art { width: 70px; }
+  .stage.trace { flex-direction: column; align-items: center; } .traceboard { --s: min(calc(100vh - 390px), 86vw, 640px); } .tracepic { flex-direction: row; width: auto; padding: 8px 18px; } .tracepic .art { width: 70px; }
   .tracepic .emoji { font-size: 3.4rem; }
   .stage.puzzle { flex-direction: column; flex-wrap: nowrap; }
 }
 @media (orientation: landscape) and (max-height: 560px) {
-  .traceboard { --s: min(70vh, 60vw); } .pboard { --s: min(68vh, 50vw); }
+  .traceboard { --s: min(calc(100vh - 110px), 60vw); }
+  .stage.trace ~ .nav { position: fixed; right: 16px; bottom: 12px; padding: 0; }   /* Next sits in the corner, not in a row of its own */ .pboard { --s: min(68vh, 50vw); }
   .lgames { flex-direction: column; } .lgame { width: 13vh; border-width: 4px; }
 }

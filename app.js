@@ -218,25 +218,26 @@ const loadCast3d = () => (cast3d = cast3d || Promise.all([import('./chars3d/kit3
   .catch(e => { console.warn('3D cast unavailable', e); return null; }));
 // Live 3D stage inside `box`, built by make(lib) once the 3D code has loaded; `fallback` stays if it can't.
 // Returns a handle whose .stage appears later (null until then, or forever without WebGL).
-function live3d(box, fallback, make, mood = 'idle') {
+function live3d(box, fallback, make, mood = 'idle', still = false) {
   const h = { stage: null }, myRun = run;
   loadCast3d().then(lib => {
     if (!lib || myRun !== run || !box.isConnected) return;
     const obj = make(lib); if (!obj) return;
-    h.stage = lib.mount(box, obj, { mood, tappable: false });
+    h.stage = lib.mount(box, obj, { mood, tappable: false, still });
     if (!h.stage) return;
-    fallback && fallback.remove(); box.classList.add('live3d');
+    const st = h.stage;      // keep the flat picture until the 3D one has drawn, then cross-fade (no blank gap)
+    (st.ready || Promise.resolve()).then(() => { if (h.stage !== st) return; box.classList.add('live3d'); if (fallback) { fallback.classList.add('fadeout'); setTimeout(() => fallback.remove(), 380); } });
   });
   onLeave(() => { if (h.stage) h.stage.dispose(); h.stage = null; });
   return h;
 }
 const MOOD_OF = { sleepy: 'sleep', giggle: 'dance', brave: 'wave' };
-function buddy3d(svgName, cls, alt, { onTap, mood } = {}) {
+function buddy3d(svgName, cls, alt, { onTap, mood, still } = {}) {
   const [species, feel] = svgName.split('-');
   const box = el('div', cls + ' buddy3d tapme'); box.setAttribute('role', 'img'); box.setAttribute('aria-label', alt || species);
   box.style.aspectRatio = species === 'kit' ? '276 / 284' : '250 / 282';
   const flat = img(C(svgName), 'flat', alt || species); box.append(flat);
-  const h = live3d(box, flat, lib => lib.create(species), mood || MOOD_OF[feel] || 'idle');
+  const h = live3d(box, flat, lib => lib.create(species), mood || MOOD_OF[feel] || 'idle', still);
   box.onclick = () => { if (h.stage) h.stage.char.tap(); else hop(box); onTap && onTap(); };
   box.live = h;
   return box;
@@ -346,7 +347,7 @@ function host(name, line) {          // a cast member standing in the corner; ta
 function tile(art, label, color, fn, cls = '') {
   const t = button('tile ' + cls, null, fn); t.style.setProperty('--c', color);
   const buddy = typeof art === 'string' && /buddies\/([a-z-]+)\.svg$/.exec(art);
-  if (buddy) t.append(buddy3d(buddy[1], 'tart', label));
+  if (buddy) t.append(buddy3d(buddy[1], 'tart', label, { still: true }));   // tiles hold still; only the host animates
   else if (typeof art === 'string') t.append(img(art, 'tart'));
   else t.append(art);
   t.append(el('span', 'tlab', label)); return t;
@@ -452,12 +453,14 @@ function holdGate(node, onPass) {
   node.addEventListener('contextmenu', e => e.preventDefault());
 }
 function grownUpGate(after = parentMenu) {
-  const a = 3 + Math.floor(Math.random() * 6), b = 3 + Math.floor(Math.random() * 6);
+  // The sum is written in words (pre-readers can't read it) and has 6 two-digit choices, so a lucky tap passes 1 time in 6.
+  const WORDS = ['', '', '', '', '', '', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen'];
+  const a = 11 + Math.floor(Math.random() * 5), b = 6 + Math.floor(Math.random() * 4), sum = a + b;
   const ov = el('div', 'overlay grownup');
   const lock = el('div', 'gatelock'); lock.append(icon('lock'));
-  const box = el('div', 'gatebox', null, [lock, el('h2', null, 'Grown-ups only'), el('p', null, `What is ${a} + ${b}?`)]);
+  const box = el('div', 'gatebox', null, [lock, el('h2', null, 'Grown-ups only'), el('p', null, `What is ${WORDS[a]} plus ${WORDS[b]}?`)]);
   const row = el('div', 'gateopts');
-  shuffle([a + b, a + b + 1, a + b - 2]).forEach(v => row.append(button('gopt', String(v), () => { ov.remove(); if (v === a + b) after(); })));
+  shuffle([sum, sum + 1, sum - 1, sum + 2, sum - 2, sum + 10]).forEach(v => row.append(button('gopt', String(v), () => { ov.remove(); if (v === sum) after(); })));
   box.append(row, button('gclose', 'Not now', () => ov.remove()));
   ov.append(box); document.body.append(ov);
 }
@@ -1073,12 +1076,12 @@ function playMenu() {
   go(() => {
     const grid = el('div', 'grid big');
     grid.append(
-      tile(C('leo'), 'Music', '#FFD123', musicScreen),
-      tile(C('ellie-brave'), 'Big & Small', '#FF8A3D', bigSmall),
-      tile(C('chick-giggle'), 'Match Two', '#FF407D', matchPairs),
+      tile(I('drum'), 'Music', '#FFD123', musicScreen),
+      tile(I('elephant'), 'Big & Small', '#FF8A3D', bigSmall),
+      tile(I('cherries'), 'Match Two', '#FF407D', matchPairs),
       tile(I('apple'), 'How many?', '#FF6B1A', howMany),
       tile(I('balloon'), 'Bubbles', '#00E5C8', bubbles),
-      tile(C('hettie'), 'Who says that?', '#8A3FFC', whoSays),
+      tile(I('cow'), 'Who says that?', '#8A3FFC', whoSays),
     );
     screen('Play', home, {}, grid, host('kit'));
   });
@@ -1655,11 +1658,34 @@ function privacyScreen() {
 }
 
 // ---------- Boot ----------
+// Music notes and stars that drift and twinkle around Kit on the start screen (pure CSS motion, no extra files).
+const NOTE_SVG = {
+  note: '<path d="M14 3v11.2A3.6 3.6 0 1 0 16 17V8h4V3Z"/>',
+  beam: '<path d="M7 6.2 20 3.4v12.1a3.2 2.6 0 1 1-2-2.4V7.6L9 9.5v8.3a3.2 2.6 0 1 1-2-2.4Z"/>',
+  star: '<path d="M12 2.8c.8 0 1.2 4.6 2.4 5.5s5.9.4 6.2 1.3-3.4 3.6-3.8 5 1.6 5.6.9 6.2-4.6-2.3-5.7-2.3-5 2.9-5.7 2.3 1.4-4.8.9-6.2-4.1-4.1-3.8-5 5-.4 6.2-1.3S11.2 2.8 12 2.8Z"/>',
+};
+function confetti() {
+  const box = el('div', 'startfx'); box.setAttribute('aria-hidden', 'true');
+  // [shape, colour, left %, top %, size px, delay s]
+  [['beam', '#5EC8F2', 16, 18, 64, 0], ['beam', '#FF5C8A', 10, 32, 76, 1.2], ['note', '#5EC8F2', 22, 46, 50, 2.1],
+   ['note', '#B48CFF', 80, 34, 60, .6], ['note', '#FFD123', 84, 16, 48, 1.8], ['note', '#FFD123', 88, 52, 34, 2.6],
+   ['star', '#FFD123', 8, 64, 58, .3], ['star', '#FFD123', 86, 70, 40, 1.5], ['star', '#FFD123', 26, 8, 30, 2.4],
+   ['star', '#FFE88A', 70, 6, 26, .9], ['note', '#FF8A3D', 6, 50, 36, 3.1], ['star', '#FFE88A', 93, 40, 24, 2]]
+    .forEach(([k, c, x, y, sz, d], i) => {
+      const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      s.setAttribute('viewBox', '0 0 24 24'); s.innerHTML = NOTE_SVG[k];
+      s.classList.add('fx', k === 'star' ? 'fxstar' : 'fxnote');
+      Object.assign(s.style, { left: x + '%', top: y + '%', width: 'clamp(' + Math.round(sz * .85) + 'px, ' + (sz / 5).toFixed(1) + 'vmin, ' + Math.round(sz * 1.7) + 'px)', fill: c, animationDelay: -d + 's, ' + (-d * 1.3) + 's' });
+      s.style.setProperty('--r', ((i * 37) % 30 - 15) + 'deg');
+      box.append(s);
+    });
+  return box;
+}
 // A big "Tap to start" with Kit: the first tap unlocks sound on every browser (required on iPad/iPhone).
 function startScreen() {
   go(() => {
     const s = el('div', 'foxstart');
-    doodles(s);
+    doodles(s); s.append(confetti());
     const kit = buddy3d('kit', 'kit', 'Kit the Fox', { mood: 'dance' });
     const b = button('startbtn', null, () => { unlockAudio(); home(); setTimeout(() => say(LINES.hello), 150); });
     b.append(icon('play'), el('span', null, 'Tap to start'));
@@ -1669,8 +1695,9 @@ function startScreen() {
 }
 startScreen();
 loadRecs().catch(() => {});
-fetch('audio/manifest.json').then(r => r.json()).then(m => {
+fetch('audio/manifest.json').then(r => r.json()).then(async m => {
   manifest = m;
+  await sleep(1500);      // let Kit's 3D warm up first; voices aren't needed until the first tap
   // Only the common lines are decoded ahead of time; everything else decodes on first use (iPad memory).
   preload(Object.keys(m).filter(k => /^(\d+|[A-Z])$/.test(k) || PRAISE.includes(k) || Object.values(LINES).includes(k)));
 }).catch(() => {});

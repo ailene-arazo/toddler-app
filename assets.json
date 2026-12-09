@@ -6,7 +6,6 @@
  "brand/foxlings/icon-512.png",
  "brand/foxlings/icon-maskable-512.png",
  "brand/kit/buddies/chick-calm.svg",
- "brand/kit/buddies/chick-giggle.svg",
  "brand/kit/buddies/chick-sleepy.svg",
  "brand/kit/buddies/dovey-brave.svg",
  "brand/kit/buddies/dovey-calm.svg",
@@ -16,11 +15,9 @@
  "brand/kit/buddies/dovey.svg",
  "brand/kit/buddies/dusty-giggle.svg",
  "brand/kit/buddies/dusty.svg",
- "brand/kit/buddies/ellie-brave.svg",
  "brand/kit/buddies/ellie.svg",
  "brand/kit/buddies/hettie-pray.svg",
  "brand/kit/buddies/hettie-sleepy.svg",
- "brand/kit/buddies/hettie.svg",
  "brand/kit/buddies/hoot-wonder.svg",
  "brand/kit/buddies/hoot.svg",
  "brand/kit/buddies/kit-head.svg",
@@ -143,11 +140,6 @@
  "fonts/Baloo2.ttf",
  "fonts/Fredoka.ttf",
  "fonts/Nunito.ttf",
- "fonts/Poppins-Black.ttf",
- "fonts/Poppins-Bold.ttf",
- "fonts/Poppins-ExtraBold.ttf",
- "fonts/Poppins-Medium.ttf",
- "fonts/Poppins-Regular.ttf",
  "foxlings.css",
  "index.html",
  "manifest.webmanifest",
@@ -174,5 +166,5 @@
  "sounds/sheep.mp3",
  "sounds/xylophone.mp3",
  "style.css",
- "vendor/three.module.js"
+ "vendor/three.module.min.js"
 ]
