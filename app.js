@@ -466,25 +466,18 @@ function grownUpGate(after = parentMenu) {
 }
 
 // ================= LEARN =================
-// Topic art for the Learn tiles: each tile shows what it teaches, on a colour that differs from the art.
+// Chips for the letter-game tiles. The Learn tiles use pictures in brand/kit/items/, matching the Play tiles.
 const chip = (txt, bg, cls = '') => { const c = el('span', 'chip ' + cls, txt); c.style.background = bg; return c; };
-const dot = bg => { const d = el('span', 'cdot'); d.style.background = bg; return d; };
-const topicArt = {
-  numbers: () => el('div', 'tart-row', null, [chip('1', '#FFFFFF'), chip('2', '#FFFFFF'), chip('3', '#FFFFFF')]),
-  letters: () => el('div', 'tart-row', null, [chip('A', '#FFFFFF', 'ltr'), chip('a', '#FFFFFF', 'ltr')]),
-  colors: () => el('div', 'tart-row', null, [dot('#F2453D'), dot('#3D8BF2'), dot('#4FB847')]),
-  shapes: () => el('div', 'tart-row', null, ['circle', 'square', 'triangle'].map(n => img(I(n), 'tshape'))),
-};
 function learnMenu() {
   go(() => {
     const grid = el('div', 'grid big');
     grid.append(
       tile(C('pip'), 'Animals', '#FF6B1A', animalsMeet),
       tile(C('hoot'), 'Sky & Space', '#6A3FD6', skyMenu, 'dark'),
-      tile(topicArt.numbers(), 'Numbers', '#00E5C8', numbersMenu),
-      tile(topicArt.letters(), 'Letters', '#FF407D', () => lettersMenu(LETTERS, 'Letters', learnMenu)),
-      tile(topicArt.colors(), 'Colors', '#FFD123', colorsMeet),
-      tile(topicArt.shapes(), 'Shapes', '#8A3FFC', shapesMeet),
+      tile(I('number-blocks'), 'Numbers', '#00E5C8', numbersMenu),
+      tile(I('letter-blocks'), 'Letters', '#FF407D', () => lettersMenu(LETTERS, 'Letters', learnMenu)),
+      tile(I('palette'), 'Colors', '#FFD123', colorsMeet),
+      tile(I('shapes'), 'Shapes', '#8A3FFC', shapesMeet),
       tile(I('apple'), 'Words', '#FF8A3D', wordsMenu),
     );
     screen('Learn', home, {}, grid);
@@ -1080,7 +1073,7 @@ function playMenu() {
       tile(I('elephant'), 'Big & Small', '#FF8A3D', bigSmall),
       tile(I('cherries'), 'Match Two', '#FF407D', matchPairs),
       tile(I('apple'), 'How many?', '#FF6B1A', howMany),
-      tile(I('balloon'), 'Bubbles', '#00E5C8', bubbles),
+      tile(I('bubbles'), 'Bubbles', '#00E5C8', bubbles),
       tile(I('cow'), 'Who says that?', '#8A3FFC', whoSays),
     );
     screen('Play', home, {}, grid, host('kit'));

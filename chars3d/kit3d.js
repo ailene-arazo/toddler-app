@@ -359,7 +359,7 @@ export function mount(container, char, { mood = 'idle', onTap, tappable = true, 
   function wake(ms) { awakeUntil = Math.max(awakeUntil, performance.now() + ms); }
   const ro = new ResizeObserver(fit); ro.observe(container); fit();
   let visible = true;
-  const io = new IntersectionObserver(([e]) => (visible = e.isIntersecting)); io.observe(container);
+  const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) wake(400); }); io.observe(container);   // a still tile scrolled into view draws again
 
   // Shaders compile in the background (KHR_parallel_shader_compile) before the stage joins the render loop, so the
   // first draw doesn't freeze the page for a second; `ready` resolves on the first frame actually drawn.
@@ -367,7 +367,7 @@ export function mount(container, char, { mood = 'idle', onTap, tappable = true, 
   let shown, drawn = false; const ready = new Promise(r => (shown = r));
   const stage = {
     frame(dt) {
-      if (still && performance.now() > awakeUntil) return;
+      if (still && drawn && performance.now() > awakeUntil) return;   // always draw the first frame: shader compile can outlast the wake window
       char.update(dt);
       if (!visible || !canvas.width) return;
       const sz = renderer.getSize(new THREE.Vector2());
@@ -375,7 +375,7 @@ export function mount(container, char, { mood = 'idle', onTap, tappable = true, 
       renderer.render(scene, camera);
       ctx2d.clearRect(0, 0, canvas.width, canvas.height);
       ctx2d.drawImage(renderer.domElement, 0, 0);
-      if (!drawn) { drawn = true; canvas.style.opacity = '1'; shown(); }
+      if (!drawn) { drawn = true; canvas.style.opacity = '1'; shown(); wake(700); }
     },
   };
   let gone = false;
