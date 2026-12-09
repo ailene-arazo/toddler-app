@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMax slice">
+  <!-- Little Lights sky: a soft beam of warm light from above and a calm cloud bank below.
+       Drawn on transparent so the Studio Indigo page shows through. Stars and the dove are added in app.js. -->
+  <defs>
+    <linearGradient id="beam" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFE38A" stop-opacity=".22"/>
+      <stop offset=".55" stop-color="#FFD123" stop-opacity=".07"/>
+      <stop offset="1" stop-color="#FFD123" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="halo" cx="800" cy="0" r="520" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFF1B8" stop-opacity=".42"/>
+      <stop offset=".45" stop-color="#FFD123" stop-opacity=".12"/>
+      <stop offset="1" stop-color="#FFD123" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="cloudBack" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#6E58C9" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#4B3A93" stop-opacity=".75"/>
+    </linearGradient>
+    <linearGradient id="cloudFront" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#9C86F0" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#6A52C8" stop-opacity=".8"/>
+    </linearGradient>
+  </defs>
+  <!-- the beam: three soft rays fanning down from the top centre -->
+  <path d="M700 0 H900 L1180 1000 H420 Z" fill="url(#beam)"/>
+  <path d="M760 0 H840 L1000 1000 H600 Z" fill="url(#beam)" opacity=".8"/>
+  <circle cx="800" cy="0" r="520" fill="url(#halo)"/>
+  <!-- back cloud bank -->
+  <path d="M0 860 C80 800 170 790 240 830 C300 770 420 760 480 820 C560 770 680 780 720 840 C800 790 920 790 980 845
+           C1060 795 1180 790 1230 840 C1300 780 1430 790 1480 840 C1530 815 1580 815 1600 830 V1000 H0 Z" fill="url(#cloudBack)"/>
+  <!-- front cloud bank -->
+  <path d="M0 925 C60 885 150 880 200 915 C260 870 360 870 410 915 C480 880 580 885 620 925 C690 885 800 885 850 925
+           C920 880 1030 885 1080 922 C1150 880 1260 885 1300 925 C1370 885 1480 888 1530 922 C1560 905 1590 905 1600 910 V1000 H0 Z" fill="url(#cloudFront)"/>
+  <!-- a little warm rim where the light touches the clouds -->
+  <path d="M560 925 C620 900 700 895 760 912 C820 895 900 898 980 925" fill="none" stroke="#FFE38A" stroke-opacity=".35" stroke-width="5" stroke-linecap="round"/>
+</svg>

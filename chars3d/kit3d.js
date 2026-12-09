@@ -66,14 +66,18 @@ export function gradeY(g, a, b, from, to) {
 
 // ---------- face ----------
 // Places obj on the surface of `parts` (meshes inside an un-transformed head group) at face coords x, y.
+// Works in head-local space, so the head (or its parents) may already be moved or rotated.
 export function stick(head, parts, obj, x, y, lift = 0) {
-  head.updateMatrixWorld(true);
-  const rc = new THREE.Raycaster(new THREE.Vector3(x, y, 6), new THREE.Vector3(0, 0, -1));
-  const hit = rc.intersectObjects(parts, false)[0];
+  head.updateWorldMatrix(true, true);
+  const toWorld = head.matrixWorld, toLocal = toWorld.clone().invert();
+  const from = new THREE.Vector3(x, y, 6).applyMatrix4(toWorld);
+  const dir = new THREE.Vector3(0, 0, -1).transformDirection(toWorld);
+  const hit = new THREE.Raycaster(from, dir).intersectObjects(parts, false)[0];
   if (!hit) { console.warn('stick: missed face at', x, y); return obj; }
-  const n = hit.face.normal.clone().transformDirection(hit.object.matrixWorld);
-  obj.position.copy(hit.point).addScaledVector(n, lift);
-  obj.lookAt(obj.position.clone().add(n));
+  const p = hit.point.clone().applyMatrix4(toLocal);
+  const n = hit.face.normal.clone().transformDirection(hit.object.matrixWorld).transformDirection(toLocal);
+  obj.position.copy(p).addScaledVector(n, lift);
+  obj.lookAt(obj.position.clone().add(n));   // lookAt uses world space only when obj has a parent; it has none yet
   head.add(obj);
   return obj;
 }
@@ -114,9 +118,9 @@ export function face(head, parts, o) {
   const eyes = [];
   for (const s of [-1, 1]) eyes.push(stick(head, parts, eye(o.eyeSize || 1), s * o.eyeX, o.eyeY, -0.02));
   if (o.blushX) for (const s of [-1, 1]) stick(head, parts, ball(blushMat(o.blush || 0xff8fb0), [0, 0, 0], [0.14, 0.09, 0.02]), s * o.blushX, o.blushY, 0);
-  if (o.nose != null) stick(head, parts, nose(o.noseColor, o.noseSize), 0, o.nose, 0.02);
-  if (o.mouth != null) stick(head, parts, smile(o.mouthSize || 1), 0, o.mouth, -0.005);
-  if (o.beak != null) stick(head, parts, beak(o.beakColor, o.beakSize || 1), 0, o.beak, 0);
+  if (o.nose != null) eyes.nose = stick(head, parts, nose(o.noseColor, o.noseSize), 0, o.nose, 0.02);
+  if (o.mouth != null) eyes.mouth = stick(head, parts, smile(o.mouthSize || 1), 0, o.mouth, -0.005);
+  if (o.beak != null) eyes.mouth = stick(head, parts, beak(o.beakColor, o.beakSize || 1), 0, o.beak, 0);
   return eyes;
 }
 
@@ -129,8 +133,9 @@ export function body(hex, { tummy, w = 1, h = 1 } = {}) {
 }
 export function feet(hex, { bird = false, spread = 0.3 } = {}) {
   const g = new THREE.Group(), m = fur(hex);
+  g.userData.isFeet = true;
   for (const s of [-1, 1]) {
-    if (!bird) g.add(ball(m, [s * spread, 0.06, 0.16], [0.24, 0.17, 0.3]));
+    if (!bird) { const f = ball(m, [s * spread, 0.06, 0.16], [0.24, 0.17, 0.3]); f.userData.foot = s; g.add(f); }
     else {
       g.add(mesh(new THREE.CapsuleGeometry(0.06, 0.12, 6, 12), gloss(hex), [s * spread * 0.8, 0.12, 0.05]));
       for (const a of [-0.45, 0, 0.45]) g.add(ball(gloss(hex), [s * spread * 0.8 + Math.sin(a) * 0.1, 0.03, 0.08 + Math.cos(a) * 0.12], [0.06, 0.04, 0.12], [0, a, 0]));
@@ -175,6 +180,21 @@ export class Character {
     if (this.react < 0 || this.react > 0.6) this.startReact(0.9);   // ignore rapid re-taps mid-hop
   }
   startReact(len) { this.react = 0; this.reactLen = len; }
+  // show('nose' | 'eyes' | 'mouth' | 'ears' | 'hand' | 'arm' | 'foot' | 'tooth'): Kit points the part out on itself
+  // for ~2.4 s: the part glows softly and moves (blink, wiggle, wave, stomp, big smile, strong arms).
+  show(part) { this.part = part; this.partT = 0; this.mood = 'idle'; this.react = -1; this.glow(this.partObjs(part), true); }
+  partObjs(part) {
+    return { eyes: this.eyes, nose: [this.nose], mouth: [this.mouth], tooth: [this.mouth], ears: this.ears.map(e => e.obj),
+      hand: [this.arms[1]], arm: this.arms, foot: this.feet }[part]?.filter(Boolean) || [];
+  }
+  glow(objs, on) {
+    for (const o of objs) o.traverse(m => {
+      if (!m.isMesh || !m.material.emissive) return;
+      if (on) { if (!m.userData.mat0) { m.userData.mat0 = m.material; m.material = m.material.clone(); } }
+      else if (m.userData.mat0) { m.material.dispose(); m.material = m.userData.mat0; delete m.userData.mat0; }
+    });
+    this.glowing = on ? objs : null;
+  }
   update(dt) {
     const t = (this.t += dt), B = o => this.base.get(o);
     // blend mood weights towards their targets (~0.4 s)
@@ -215,11 +235,33 @@ export class Character {
       }
     }
 
+    // body-part demo (show())
+    let partScale = null, footLift = 0, mouthScale = 1, noseWig = 0, headTurn = 0;
+    if (this.part) {
+      const p = (this.partT += dt) / 2.4, u = ease(Math.min(p / 0.15, 1)) * ease(Math.min((1 - p) / 0.15, 1));
+      spin *= 1 - u; // face the child
+      const pulse = 0.5 + 0.5 * Math.sin(this.partT * 7);
+      if (this.glowing) for (const o of this.glowing) o.traverse(m => { if (m.isMesh && m.userData.mat0) m.material.emissive.setRGB(1, 0.85, 0.35).multiplyScalar(0.45 * u * pulse); });
+      switch (this.part) {
+        case 'eyes': this.blinkT = -1; partScale = 1 - 0.9 * bump(((this.partT * 2.2) % 1)) * u; break;
+        case 'nose': noseWig = Math.sin(this.partT * 16) * u; break;
+        case 'ears': earX += Math.sin(this.partT * 12) * 0.35 * u; headTurn = Math.sin(this.partT * 2.5) * 0.25 * u; break;
+        case 'mouth': case 'tooth': mouthScale = 1 + 0.45 * u * (0.7 + 0.3 * Math.sin(this.partT * 6)); break;
+        case 'hand': armR = armR * (1 - u) + (1.6 + Math.sin(this.partT * 8) * 0.35) * u; break;
+        case 'arm': armL = armL * (1 - u) + 1.35 * u; armR = armR * (1 - u) + 1.35 * u; squash += 0.03 * u * Math.sin(this.partT * 8); break;
+        case 'foot': footLift = Math.max(0, Math.sin(this.partT * 7)) * u; break;
+      }
+      if (p >= 1) { this.glow(this.glowing || [], false); this.part = null; }
+    }
+
     this.bob.position.y = y;
     this.bob.rotation.y = spin;
     this.body.scale.set(1 - squash * 0.8, 1 + squash, 1 - squash * 0.8);
     this.head.position.y = this.headY + squash * 1.2;
-    this.head.rotation.set(B(this.head).x + headX, B(this.head).y, B(this.head).z + headZ);
+    this.head.rotation.set(B(this.head).x + headX, B(this.head).y + headTurn, B(this.head).z + headZ);
+    if (this.nose) { this.nose.userData.p0 = this.nose.userData.p0 || this.nose.position.clone(); this.nose.position.copy(this.nose.userData.p0); this.nose.position.y += noseWig * 0.025; this.nose.scale.setScalar(1 + Math.abs(noseWig) * 0.25); }
+    if (this.mouth) this.mouth.scale.set(mouthScale, mouthScale, 1);
+    this.feet.forEach((f, i) => { f.userData.y0 ??= f.position.y; const side = i ? 1 : -1; f.position.y = f.userData.y0 + (side > 0 ? footLift : 0) * 0.22; f.rotation.x = -(side > 0 ? footLift : 0) * 0.5; });
     this.ears.forEach(({ obj, axis = 'x' }, i) => { obj.rotation[axis] = B(obj)[axis] + (i ? earX : -earX) * (axis === 'y' ? 2.5 : 1); });
     if (this.tail) this.tail.rotation.y = B(this.tail).y + tailY;
     this.arms.forEach(a => { a.rotation.z = B(a).z + a.userData.side * (a.userData.side > 0 ? armR : armL); });
@@ -229,19 +271,22 @@ export class Character {
     if (t > this.nextBlink) { this.blinkT = 0; this.nextBlink = t + 2.5 + Math.random() * 3; }
     if (this.blinkT >= 0) { this.blinkT += dt; open = Math.max(0.1, Math.abs(1 - this.blinkT / 0.08)); if (this.blinkT > 0.16) this.blinkT = -1; }
     open = Math.min(open, 1 - 0.9 * ease(S));
+    if (partScale != null) open = Math.min(open, partScale);
     this.eyes.forEach(e => (e.scale.y = open));
   }
 }
 
 // Wrap built parts into the standard rig.
-export function rig({ bodyGroup, head, headY = 1.95, arms = [], ears = [], tail, eyes = [], scale = 1, extras = [] }) {
+export function rig({ bodyGroup, head, headY = 1.95, arms = [], ears = [], tail, eyes = [], scale = 1, extras = [], headphones }) {
   const root = new THREE.Group(), bob = new THREE.Group();
   root.add(bob); bob.add(bodyGroup, head, ...extras);
   arms.forEach(a => bodyGroup.add(a));
   if (tail) bodyGroup.add(tail);
   head.position.y = headY;
   root.scale.setScalar(scale);
-  return { root, bob, body: bodyGroup, head, headY, arms, ears, tail, eyes };
+  const feetObjs = [];
+  bodyGroup.traverse(o => { if (o.userData.foot) feetObjs.push(o); });
+  return { root, bob, body: bodyGroup, head, headY, arms, ears, tail, eyes, nose: eyes.nose, mouth: eyes.mouth, feet: feetObjs, headphones };
 }
 
 // ---------- staging ----------
@@ -259,8 +304,15 @@ export function groundShadow(r = 1.6) {
   const g = new THREE.Mesh(new THREE.CircleGeometry(r, 40), new THREE.ShadowMaterial({ opacity: 0.25 }));
   g.rotation.x = -Math.PI / 2; g.receiveShadow = true; return g;
 }
+// Checked once: every probe would otherwise open (and leak) a real WebGL context.
+let glOK = null;
 export function webglOK() {
-  try { const c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch { return false; }
+  if (glOK !== null) return glOK;
+  try {
+    const c = document.createElement('canvas'), gl = c.getContext('webgl2') || c.getContext('webgl');
+    glOK = !!gl; gl && gl.getExtension('WEBGL_lose_context')?.loseContext();
+  } catch { glOK = false; }
+  return glOK;
 }
 
 // One WebGL renderer shared by every character on the page (browsers allow only a handful of contexts).

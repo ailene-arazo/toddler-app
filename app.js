@@ -201,28 +201,44 @@ function stars(n = 8) {
 const wobble = n => { n.classList.remove('wobble'); void n.offsetWidth; n.classList.add('wobble'); };
 const hop = n => { n.classList.remove('hop'); void n.offsetWidth; n.classList.add('hop'); };
 
+// 3D picture of a letter word (chars3d/things.js), e.g. thing3d({ w: 'Apple', i: 'apple' }). Falls back to pic().
+function thing3d(item, cls = 'art') {
+  const box = el('div', cls + ' thing3d'), flat = pic(item); box.append(flat);
+  box.live = live3d(box, flat, lib => lib.THING_FOR[item.w] && lib.createThing(lib.THING_FOR[item.w]));
+  box.tap = () => { if (box.live.stage) box.live.stage.char.tap(); };
+  return box;
+}
+
 // 3D cast (chars3d/). buddy3d('leo-brave', 'host', alt, { onTap, mood }) shows the flat SVG at once, then swaps in
 // the live 3D character when it has loaded. If the device has no WebGL (or the module fails), the SVG simply stays.
 // The SVG name picks the 3D species and its mood: -sleepy → sleep, -giggle → dance, -brave → wave, others → idle.
 let cast3d = null;
-const loadCast3d = () => (cast3d = cast3d || Promise.all([import('./chars3d/kit3d.js'), import('./chars3d/cast.js')])
-  .then(([kit, cast]) => ({ mount: kit.mount, create: cast.create })).catch(e => { console.warn('3D cast unavailable', e); return null; }));
+const loadCast3d = () => (cast3d = cast3d || Promise.all([import('./chars3d/kit3d.js'), import('./chars3d/cast.js'), import('./chars3d/things.js')])
+  .then(([kit, cast, things]) => ({ mount: kit.mount, create: cast.create, createThing: things.createThing, THING_FOR: things.THING_FOR }))
+  .catch(e => { console.warn('3D cast unavailable', e); return null; }));
+// Live 3D stage inside `box`, built by make(lib) once the 3D code has loaded; `fallback` stays if it can't.
+// Returns a handle whose .stage appears later (null until then, or forever without WebGL).
+function live3d(box, fallback, make, mood = 'idle') {
+  const h = { stage: null }, myRun = run;
+  loadCast3d().then(lib => {
+    if (!lib || myRun !== run || !box.isConnected) return;
+    const obj = make(lib); if (!obj) return;
+    h.stage = lib.mount(box, obj, { mood, tappable: false });
+    if (!h.stage) return;
+    fallback && fallback.remove(); box.classList.add('live3d');
+  });
+  onLeave(() => { if (h.stage) h.stage.dispose(); h.stage = null; });
+  return h;
+}
 const MOOD_OF = { sleepy: 'sleep', giggle: 'dance', brave: 'wave' };
 function buddy3d(svgName, cls, alt, { onTap, mood } = {}) {
   const [species, feel] = svgName.split('-');
   const box = el('div', cls + ' buddy3d tapme'); box.setAttribute('role', 'img'); box.setAttribute('aria-label', alt || species);
   box.style.aspectRatio = species === 'kit' ? '276 / 284' : '250 / 282';
   const flat = img(C(svgName), 'flat', alt || species); box.append(flat);
-  let stage = null;
-  box.onclick = () => { if (stage) stage.char.tap(); else hop(box); onTap && onTap(); };
-  const myRun = run;
-  loadCast3d().then(lib => {
-    if (!lib || myRun !== run || !box.isConnected) return;
-    stage = lib.mount(box, lib.create(species), { mood: mood || MOOD_OF[feel] || 'idle', tappable: false });
-    if (!stage) return;
-    flat.remove(); box.classList.add('live3d');
-  });
-  onLeave(() => { if (stage) stage.dispose(); stage = null; });
+  const h = live3d(box, flat, lib => lib.create(species), mood || MOOD_OF[feel] || 'idle');
+  box.onclick = () => { if (h.stage) h.stage.char.tap(); else hop(box); onTap && onTap(); };
+  box.live = h;
   return box;
 }
 
@@ -245,9 +261,49 @@ const onLeave = fn => cleanups.push(fn);
 function go(render, theme = 'day') {
   run++; stopSpeech();
   cleanups.forEach(f => f()); cleanups = [];
-  document.querySelectorAll('.floaty, .spark, .overlay').forEach(n => n.remove());
+  document.querySelectorAll('.floaty, .spark, .overlay, .lltoast').forEach(n => n.remove());
   document.body.dataset.theme = theme;
+  skyFor(theme);
   app.replaceChildren(); render();
+}
+
+// ---------- Little Lights sky (faith screens) ----------
+// A calm sky behind every Pray screen: a beam of warm light, a cloud bank, a dove that glides by now and then,
+// and one star for every prayer, story or feeling the child finishes. Stars are saved, so the sky fills up over days.
+const MAX_LIGHTS = 80;
+function skyFor(theme) {
+  const want = theme === 'pray' || theme === 'night';
+  let sky = document.querySelector('.llsky');
+  if (!want) { if (sky) sky.remove(); return; }
+  if (!sky) {
+    sky = el('div', 'llsky'); sky.setAttribute('aria-hidden', 'true');
+    sky.append(el('div', 'llbeam'), img(I('bird'), 'lldove'));
+    store.get('lights', []).forEach(l => sky.append(starNode(l)));
+    document.body.prepend(sky);
+  }
+  sky.classList.toggle('night', theme === 'night');
+}
+function starNode(l, fresh = false) {
+  const s = el('span', 'llstar' + (fresh ? ' fresh' : ''));
+  s.style.left = l.x + '%'; s.style.top = l.y + '%';
+  s.style.setProperty('--sz', l.s + 'px');
+  s.style.setProperty('--tw', (6 + (l.x * 7 + l.y * 3) % 6) + 's');        // each star twinkles at its own slow pace
+  s.style.setProperty('--td', -((l.x * 13 + l.y) % 9) + 's');
+  return s;
+}
+// One light per prayer/story/feeling per day, so replaying a prayer doesn't flood the sky.
+async function addLight(key) {
+  const day = new Date().toISOString().slice(0, 10);
+  const lights = store.get('lights', []);
+  if (lights.some(l => l.k === key && l.d === day)) return;
+  const l = { k: key, d: day, x: Math.round(6 + Math.random() * 88), y: Math.round(4 + Math.random() * 56), s: 10 + Math.floor(Math.random() * 9) };
+  lights.push(l); store.set('lights', lights.slice(-MAX_LIGHTS));
+  const sky = document.querySelector('.llsky');
+  if (sky) { const old = sky.querySelectorAll('.llstar'); if (old.length >= MAX_LIGHTS) old[0].remove(); sky.append(starNode(l, true)); }
+  const toast = el('div', 'lltoast', LINES.lightAdded); document.body.append(toast);
+  sfx.chime();
+  await say(LINES.lightAdded);
+  await sleep(600); toast.remove();
 }
 // Sticker-style title (Brand Kit: Poppins, made playful with a white outline and soft shadow).
 function title(text) { const t = el('h1', 'title'); t.dataset.text = text; t.textContent = text; return t; }
@@ -370,7 +426,7 @@ function home() {
     const sections = el('div', 'sections', null, [
       sectionPill('p-violet', 'ABC', 'ABC & Letters', () => lettersMenu(LETTERS, 'Letters', home), LINES.learn),
       sectionPill('p-coral', '123', '123 & Counting', numbersMenu, LINES.learn),
-      sectionPill('p-teal', icon('note'), 'Phonics Songs', musicScreen, LINES.songTime),
+      sectionPill('p-teal', icon('note'), 'Phonics Songs', phonicsScreen),
       sectionPill('p-yellow', icon('openbook'), 'Story Beats', storiesMenu),
       sectionPill('p-light', icon('candle'), 'Little Lights', prayMenu, LINES.pray),
       sectionPill('p-light', icon('star'), 'More to learn', learnMenu, LINES.learn),
@@ -629,7 +685,8 @@ function letterScreen(set, i, titleText, back) {
   go(() => {
     const L = String.fromCharCode(65 + i), item = set[i];
     const letter = button('bigletter', L + L.toLowerCase(), () => speak());
-    const art = button('obj hero', null, () => { hop(art); speak(); }); art.append(pic(item));
+    const pict = faith ? pic(item) : thing3d(item);
+    const art = button('obj hero', null, () => { if (pict.live && pict.live.stage) pict.tap(); else hop(art); speak(); }); art.append(pict);
     const word = el('p', 'word', item.w);
     const open = j => (j >= 0 && j < 26) ? letterScreen(set, j, titleText, back) : null;
     const prev = button('rbtn side', null, () => open(i - 1)); prev.append(icon('prev')); prev.setAttribute('aria-label', 'Previous letter');
@@ -963,7 +1020,33 @@ function wordsMenu() {
     screen('Words', learnMenu, {}, grid, host('pip'));
   });
 }
+// My Body: Kit stands at the top and shows each part on itself (glows + moves) while the voice names it.
+const BODY_PART = { eyes: 'eyes', nose: 'nose', mouth: 'mouth', ear: 'ears', hand: 'hand', foot: 'foot', tooth: 'tooth', arm: 'arm' };
+function bodyMeet(set) {
+  go(() => {
+    const kit = buddy3d('kit', 'bodykit', 'Kit the Fox', { onTap: () => say(LINES.hello) });
+    const seen = new Set();
+    const playBtn = button('playnow', null, () => quiz({ topic: 'words-' + set.id, titleText: 'Find it!', back: () => bodyMeet(set), hostName: 'ellie',
+      pool: set.items, keyOf: x => x.i, ask: x => say(`Where is the ${x.w}?`), right: x => `Yes! ${x.w}!`, draw: x => pic(x) }));
+    playBtn.append(icon('play'), el('span', null, "Let's play!"));
+    const grid = el('div', 'grid bodyparts');
+    set.items.forEach(it => {
+      const lab = el('span', 'cardlab', it.w);
+      const card = button('card', null, async () => {
+        hop(card); seen.add(it);
+        grid.querySelectorAll('.card.on').forEach(c => c.classList.remove('on')); card.classList.add('on');
+        if (kit.live.stage) kit.live.stage.char.show(BODY_PART[it.i]); else hop(kit);
+        await say(it.w, lab); if (it.f) await say(it.f);
+        card.classList.remove('on');
+        if (seen.size >= Math.min(3, set.items.length)) playBtn.classList.add('ready');
+      });
+      card.append(pic(it), lab); grid.append(card);
+    });
+    screen(set.name, wordsMenu, {}, el('div', 'bodyview', null, [kit, grid]), playBtn);
+  });
+}
 function wordsMeet(set) {
+  if (set.id === 'body') return bodyMeet(set);
   meet(set.name, set.items, {
     back: wordsMenu, hostName: 'pip',
     play: () => quiz({ topic: 'words-' + set.id, titleText: 'Find it!', back: () => wordsMeet(set), hostName: 'ellie', pool: set.items, keyOf: x => x.i,
@@ -988,18 +1071,60 @@ function playMenu() {
   });
 }
 
-// ---------- Music & Move (Leo): real instruments + "This Little Light of Mine" ----------
+// ---------- Phonics Songs (Ellie): what SOUND does each letter make? ----------
+function phonicsScreen() {
+  go(() => {
+    const screenRun = run; let song = 0;          // song: bumps when a tap interrupts the sing-along
+    const live = mine => mine === song && screenRun === run;
+    const big = el('div', 'phbig'), lyric = el('div', 'qpill lyric', 'A says ah!');
+    const show = i => { const L = String.fromCharCode(65 + i); big.replaceChildren(el('span', 'phl', L + L.toLowerCase()), pic(phonicsPic(i), 'art')); };
+    const grid = el('div', 'phgrid');
+    const tiles = LETTERS.map((_, i) => {
+      const L = String.fromCharCode(65 + i);
+      const t = button('phtile', L, async () => {
+        song++; tiles.forEach(x => x.classList.remove('on')); hop(t); show(i); lyric.textContent = phonicsLine(i);
+        jingle(i, .09); await say(phonicsLine(i), lyric);
+      });
+      t.style.setProperty('--c', COLORS[i % COLORS.length]); grid.append(t); return t;
+    });
+    const sing = button('playnow ready', null, () => singAll()); sing.append(icon('play'), el('span', null, "Let's sing!"));
+    show(0);
+    screen('Phonics Songs', home, { replay: () => say(lyric.textContent, lyric) }, el('div', 'phstage', null, [big, lyric]), grid, sing, host('ellie'));
+    say(LINES.phonics);
+    // a little four-note tune under each line, rising through the alphabet in steps
+    function jingle(i, vol = .1) {
+      const base = [60, 62, 64, 65, 67][Math.floor(i / 6) % 5];
+      [base + 7, base + 4, base + 4, base + 7, base + 12].forEach((n, j) => tone(midi(n), .28, 'triangle', vol, j * .3));
+    }
+    async function singAll() {
+      const mine = ++song; await say(LINES.songTime);
+      for (let i = 0; i < 26; i++) {
+        if (!live(mine)) return;
+        tiles.forEach((t, j) => t.classList.toggle('on', j === i));
+        tiles[i].scrollIntoView({ block: 'nearest', behavior: reduceMotion ? 'auto' : 'smooth' });
+        show(i); lyric.textContent = phonicsLine(i); jingle(i);
+        await say(phonicsLine(i), lyric);
+        await sleep(250);
+      }
+      tiles.forEach(t => t.classList.remove('on'));
+      if (live(mine)) { stars(12); await say(LINES.phonicsEnd); if (live(mine)) await giveSticker('phonics'); }
+    }
+  });
+}
+
+// ---------- Music & Move (Leo): pick an instrument, then play it for real ----------
 function musicScreen() {
   go(() => {
     const row = el('div', 'instruments');
     INSTRUMENTS.forEach(ins => {
-      const b = button('instr', null, () => { hop(b); sound(ins.s); });
+      const b = button('instr', null, async () => { hop(b); sound(ins.s, .8); await sleep(250); instrumentScreen(ins); });
       b.append(img(I(ins.i), 'art'), el('span', 'cardlab', ins.w)); row.append(b);
     });
-    const keys = el('div', 'keys');
+    const keys = el('div', 'keys nopop');
     const KEYC = ['#FF6B1A', '#FFD123', '#FFD123', '#FF6B1A', '#00E5C8', '#00E5C8', '#A574FF', '#FF407D'];
     [60, 62, 64, 65, 67, 69, 71, 72].forEach((n, i) => {
-      const k = button('key', null, () => { hop(k); tone(midi(n), .5, 'triangle', .16); });
+      const k = button('key', null, null);
+      k.addEventListener('pointerdown', () => { hop(k); tone(midi(n), .5, 'triangle', .16); });
       k.style.setProperty('--c', KEYC[i]); k.style.height = (190 - i * 12) + 'px'; keys.append(k);
     });
     const sing = button('playnow ready', null, () => singAlong()); sing.append(icon('play'), el('span', null, "Let's sing!"));
@@ -1017,6 +1142,101 @@ function musicScreen() {
       }
       if (mine === run) { stars(10); await giveSticker('music'); }
     }
+  });
+}
+
+// ---------- Instrument sounds: real clips where we have them, the rest built in Web Audio ----------
+// All fire on pointerdown (not click) so fast little fingers can play rhythms without lag.
+const inst = {
+  out() { const c = ctx(); if (c.state !== 'running') c.resume().catch(() => {}); return c; },
+  noise(c, dur) {
+    const b = c.createBuffer(1, Math.ceil(c.sampleRate * dur), c.sampleRate), d = b.getChannelData(0);
+    for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+    const s = c.createBufferSource(); s.buffer = b; return s;
+  },
+  env(c, t, peak, dur, attack = .002) {
+    const g = c.createGain(); g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(peak, t + attack);
+    g.gain.exponentialRampToValueAtTime(.0001, t + dur); g.connect(c.destination); return g;
+  },
+  // hit of filtered noise: snare wires, hi-hats, cymbals, shakers
+  hiss(type, freq, peak, dur, q = .8) {
+    const c = inst.out(), t = c.currentTime, n = inst.noise(c, dur + .05), f = c.createBiquadFilter();
+    f.type = type; f.frequency.value = freq; f.Q.value = q;
+    n.connect(f); f.connect(inst.env(c, t, peak, dur)); n.start(t); n.stop(t + dur + .05);
+  },
+  // pitched body that drops in pitch: kick drum and toms
+  boom(from, to, peak, dur) {
+    const c = inst.out(), t = c.currentTime, o = c.createOscillator();
+    o.type = 'sine'; o.frequency.setValueAtTime(from, t); o.frequency.exponentialRampToValueAtTime(to, t + dur * .6);
+    o.connect(inst.env(c, t, peak, dur)); o.start(t); o.stop(t + dur + .05);
+  },
+  // metal: a cluster of inharmonic square waves, high-passed (classic 808-style cymbal/cowbell)
+  metal(ratios, base, peak, dur, hp = 7000) {
+    const c = inst.out(), t = c.currentTime, f = c.createBiquadFilter(); f.type = 'highpass'; f.frequency.value = hp;
+    const g = inst.env(c, t, peak, dur); f.connect(g);
+    ratios.forEach(r => { const o = c.createOscillator(); o.type = 'square'; o.frequency.value = base * r; o.connect(f); o.start(t); o.stop(t + dur + .05); });
+  },
+  // a struck bar or bell: sine partials that fade at different speeds
+  strike(freq, partials, peak, dur) {
+    const c = inst.out(), t = c.currentTime;
+    partials.forEach(([r, v, d]) => { const o = c.createOscillator(); o.frequency.value = freq * r; o.connect(inst.env(c, t, peak * v, dur * d)); o.start(t); o.stop(t + dur * d + .05); });
+  },
+  // a real recorded clip, re-pitched (rate 2 = one octave up)
+  async clip(id, rate = 1, vol = 1) {
+    const buf = await loadFile(`sounds/${id}.mp3`); if (!buf) return false;
+    const c = inst.out(), s = c.createBufferSource(), g = c.createGain(); g.gain.value = vol;
+    s.buffer = buf; s.playbackRate.value = rate; s.connect(g); g.connect(c.destination); s.start(); return true;
+  },
+};
+const CYMBAL = [2, 3, 4.16, 5.43, 6.79, 8.21];
+const KITS = {
+  drums: [
+    { w: 'Crash', k: 'crash', c: '#FFD123', play: () => { inst.metal(CYMBAL, 40, .22, 1.8, 6000); inst.hiss('highpass', 5000, .25, 1.6); } },
+    { w: 'Hi-hat', k: 'hat', c: '#FFE14D', play: () => { inst.metal(CYMBAL, 40, .16, .09, 8000); inst.hiss('highpass', 9000, .12, .07); } },
+    { w: 'Ride', k: 'ride', c: '#FFD123', play: () => { inst.metal(CYMBAL, 52, .14, .9, 5000); inst.strike(1300, [[1, .3, 1], [2.7, .2, .6]], .3, .8); } },
+    { w: 'High tom', k: 'tom', c: '#00E5C8', play: () => inst.clip('drum', 1.35, .9).then(ok => ok || inst.boom(260, 180, .7, .35)) },
+    { w: 'Low tom', k: 'tom', c: '#2EF0D6', play: () => inst.clip('drum', .8, .9).then(ok => ok || inst.boom(160, 100, .7, .5)) },
+    { w: 'Snare', k: 'snare', c: '#FF407D', play: () => { inst.boom(220, 160, .5, .12); inst.hiss('bandpass', 3000, .7, .22, .6); } },
+    { w: 'Big drum', k: 'kick', c: '#FF6B1A', play: () => { inst.boom(150, 45, 1, .5); inst.hiss('lowpass', 900, .15, .03); } },
+    { w: 'Clap', k: 'clap', c: '#A574FF', play: () => [0, 12, 24].forEach(ms => setTimeout(() => inst.hiss('bandpass', 1500, .5, .14, 1.2), ms)) },
+  ],
+  xylophone: [72, 74, 76, 77, 79, 81, 83, 84].map((n, i) => ({
+    w: ['do', 're', 'mi', 'fa', 'so', 'la', 'ti', 'do'][i], k: 'bar', c: COLORS[[3, 0, 1, 2, 9, 4, 8, 3][i]],
+    play: () => inst.strike(midi(n), [[1, 1, 1], [3.93, .3, .25], [9.5, .08, .1]], .35, 1.1),
+  })),
+  bells: [72, 74, 76, 79, 81, 84].map((n, i) => ({
+    w: ['do', 're', 'mi', 'so', 'la', 'do'][i], k: 'bell', c: ['#FF407D', '#FF6B1A', '#FFD123', '#00E5C8', '#A574FF', '#FF6F9C'][i],
+    play: () => inst.strike(midi(n), [[1, 1, 1], [2.76, .35, .5], [5.4, .18, .3], [8.9, .08, .2]], .22, 2.2),
+  })),
+  shakers: [
+    { w: 'Maraca', k: 'maraca', c: '#FF6B1A', play: () => inst.clip('shaker', 1, 1).then(ok => ok || inst.hiss('highpass', 4000, .4, .15)) },
+    { w: 'Egg shaker', k: 'egg', c: '#FFD123', play: () => { inst.hiss('bandpass', 6000, .35, .08, 1.5); setTimeout(() => inst.hiss('bandpass', 6000, .25, .07, 1.5), 90); } },
+    { w: 'Tambourine', k: 'tamb', c: '#00E5C8', play: () => { inst.metal([1, 1.48, 1.97, 2.63], 2400, .1, .35, 4000); inst.hiss('highpass', 7000, .25, .3); } },
+    { w: 'Triangle', k: 'tri', c: '#A574FF', play: () => inst.strike(2100, [[1, 1, 1], [2.4, .5, .7], [3.9, .3, .5]], .12, 2.4) },
+    { w: 'Cowbell', k: 'cowbell', c: '#FF407D', play: () => inst.metal([1, 1.48], 560, .18, .35, 400) },
+    { w: 'Woodblock', k: 'wood', c: '#FF8A3D', play: () => inst.strike(900, [[1, 1, 1], [2.1, .3, .5]], .45, .12) },
+  ],
+};
+// One screen per instrument. Big pads shaped like the real thing; each pad flashes and bounces when hit.
+function instrumentScreen(ins) {
+  go(() => {
+    const pads = el('div', 'kit kit-' + ins.kit + ' nopop');
+    KITS[ins.kit].forEach((p, i) => {
+      const b = button('pad pad-' + p.k, null, null);
+      b.style.setProperty('--c', p.c);
+      if (ins.kit === 'xylophone') b.style.setProperty('--h', (100 - i * 7) + '%');
+      if (ins.kit === 'bells') b.style.setProperty('--s', (1.15 - i * .06).toFixed(2));
+      b.setAttribute('aria-label', p.w);
+      b.append(el('span', 'padart'), el('span', 'padlab', p.w));
+      b.addEventListener('pointerdown', e => {
+        e.preventDefault(); p.play();
+        b.classList.remove('hit'); void b.offsetWidth; b.classList.add('hit');
+        if (navigator.vibrate) navigator.vibrate(12);
+      });
+      pads.append(b);
+    });
+    screen(ins.name, musicScreen, { replay: () => say(ins.line) }, pads, host('leo', ins.line));
+    say(ins.line);
   });
 }
 
@@ -1137,7 +1357,7 @@ function prayerScreen(p) {
     const d = buddy3d('dovey-pray', 'bighost', 'Dovey', { onTap: () => say(p.text, verse) });
     const verse = el('p', 'verse', p.text);
     screen(p.name, prayersMenu, { replay: () => say(p.text, verse) }, el('div', 'stage', null, [d]), verse);
-    say(p.text, verse);
+    const mine = run; say(p.text, verse).then(() => mine === run && addLight('prayer-' + p.id));
   }, 'pray');
 }
 // Feelings with Dovey: name the feeling, then a calm breathing game.
@@ -1146,7 +1366,7 @@ function feelingsMenu() {
     const grid = el('div', 'grid cards');
     FEELINGS.forEach(f => {
       const lab = el('span', 'cardlab', f.w);
-      const card = button('card', null, async () => { hop(card); await say(f.w, lab); await say(f.f); if (f.id === 'calm') breathe(); });
+      const card = button('card', null, async () => { hop(card); const mine = run; await say(f.w, lab); await say(f.f); if (mine !== run) return; await addLight('feeling-' + f.id); if (f.id === 'calm' && mine === run) breathe(); });
       card.append(img(C(f.id === 'happy' ? 'dovey' : 'dovey-' + f.id), 'art'), lab); grid.append(card);
     });
     const play = button('playnow ready', null, breathe); play.append(icon('play'), el('span', null, 'Breathe with Dovey'));
@@ -1166,7 +1386,7 @@ function breathe() {
         if (mine !== run) return;
         word.textContent = LINES.out; ring.classList.remove('in'); say(LINES.out); await sleep(3500);
       }
-      if (mine === run) { await giveSticker('breathe'); feelingsMenu(); }
+      if (mine === run) { await addLight('breathe'); await giveSticker('breathe'); feelingsMenu(); }
     })();
   }, 'pray');
 }
@@ -1175,7 +1395,7 @@ function bedtime(p) {
   go(() => {
     const pill = el('div', 'qpill night', 'Thank you, God, for today.');
     const scene = el('div', 'nightscene', null, [buddy3d('chick-sleepy', 'chick l'), buddy3d('hettie-pray', 'hettie', 'Mama Hettie', { mood: 'sleep' }), buddy3d('chick-sleepy', 'chick r')]);
-    const play = button('playbig', null, async () => { await say(LINES.snuggle); await say(p.text, pill); }); play.append(icon('play'));
+    const play = button('playbig', null, async () => { const mine = run; await say(LINES.snuggle); await say(p.text, pill); if (mine === run) addLight('prayer-' + p.id); }); play.append(icon('play'));
     screen('Bedtime', prayMenu, {}, pill, scene, play);
   }, 'night');
 }
@@ -1194,7 +1414,7 @@ function storyScreen(s, i) {
     const verse = el('p', 'verse', pg.t);
     const prev = button('rbtn', null, () => i > 0 && storyScreen(s, i - 1)); prev.append(icon('prev'));
     const last = i === s.pages.length - 1;
-    const next = button('rbtn', null, async () => { if (last) { await giveSticker('story-' + s.id); storiesMenu(); } else storyScreen(s, i + 1); });
+    const next = button('rbtn', null, async () => { if (last) { await addLight('story-' + s.id); await giveSticker('story-' + s.id); storiesMenu(); } else storyScreen(s, i + 1); });
     next.append(icon(last ? 'home' : 'next'));
     screen(s.name, storiesMenu, { replay: () => say(pg.t, verse) }, scene, verse, el('p', 'ref', s.ref), el('div', 'nav', null, [prev, next]), host('hoot'));
     say(pg.t, verse);
@@ -1256,7 +1476,7 @@ function goodbye() {
 // ================= Grown-ups area (behind the gate) =================
 const TOPIC_NAMES = { animals: 'Animal sounds', sky: 'Sun, moon & stars', planets: 'Planets', parade: 'Planet order', count: 'Counting',
   colors: 'Colors', shapes: 'Shapes', 'words-food': 'Food words', 'words-go': 'Things that go', 'words-body': 'My body',
-  bigsmall: 'Big & small', match: 'Memory pairs', music: 'Music', breathe: 'Calm breathing',
+  bigsmall: 'Big & small', match: 'Memory pairs', music: 'Music', phonics: 'Phonics songs', breathe: 'Calm breathing',
   trace: 'Letter tracing', balloons: 'Letter balloons', puzzle: 'Letter puzzles', findletter: 'Find the letter', lettermatch: 'Big & little letters' };
 function parentMenu() {
   go(() => {

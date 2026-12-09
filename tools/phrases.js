@@ -2,7 +2,7 @@
 // key = what app.js passes to say(); text = what the voice reads; voice = which cast member says it.
 const fs = require('fs'), path = require('path');
 const src = fs.readFileSync(path.join(__dirname, '..', 'data.js'), 'utf8');
-const D = new Function(src + '; return { ANIMALS, SKY_ITEMS, PLANETS, COLOR_ITEMS, SHAPE_ITEMS, WORD_SETS, LETTERS, COUNT_THINGS, INSTRUMENTS, SONG, FEELINGS, FAITH_ABC, PRAYERS, STORIES, LINES, PRAISE, NUM_WORDS, BIG_SMALL };')();
+const D = new Function(src + '; return { ANIMALS, SKY_ITEMS, PLANETS, COLOR_ITEMS, SHAPE_ITEMS, WORD_SETS, LETTERS, COUNT_THINGS, INSTRUMENTS, PHONICS, phonicsLine, SONG, FEELINGS, FAITH_ABC, PRAYERS, STORIES, LINES, PRAISE, NUM_WORDS, BIG_SMALL };')();
 
 const LET = ['ay', 'bee', 'see', 'dee', 'ee', 'eff', 'gee', 'aitch', 'eye', 'jay', 'kay', 'ell', 'em', 'en', 'oh', 'pee', 'cue', 'are',
   'ess', 'tee', 'you', 'vee', 'double you', 'ex', 'why', 'zee'];
@@ -14,8 +14,8 @@ for (let n = 1; n <= 10; n++) add(String(n), 'pip', D.NUM_WORDS[n]);
 LET.forEach((w, i) => add(String.fromCharCode(65 + i), 'ellie', w));
 D.PRAISE.forEach(p => add(p));
 const HOST_LINE = { pip: 'pip', ellie: 'ellie', leo: 'leo', dovey: 'dovey', hoot: 'hoot', hettie: 'hettie', dusty: 'dusty',
-  snuggle: 'hettie', goodbye: 'hettie', breathe: 'dovey', in: 'dovey', out: 'dovey', pray: 'dovey',
-  planetsOrder: 'hoot', matchTwo: 'ellie', letterGames: 'ellie', traceHow: 'ellie', puzzleHow: 'dusty', matchLetters: 'ellie', sunFirst: 'hoot', skyFact: 'hoot', shapes: 'dusty', music: 'leo', songTime: 'leo', bigger: 'leo', smaller: 'leo', noah: 'ellie' };
+  snuggle: 'hettie', goodbye: 'hettie', breathe: 'dovey', in: 'dovey', out: 'dovey', pray: 'dovey', lightAdded: 'dovey',
+  planetsOrder: 'hoot', matchTwo: 'ellie', letterGames: 'ellie', traceHow: 'ellie', puzzleHow: 'dusty', matchLetters: 'ellie', sunFirst: 'hoot', skyFact: 'hoot', shapes: 'dusty', music: 'leo', songTime: 'leo', phonics: 'ellie', phonicsEnd: 'ellie', bigger: 'leo', smaller: 'leo', noah: 'ellie' };
 Object.entries(D.LINES).forEach(([k, v]) => add(v, HOST_LINE[k] || 'pip'));
 
 // Animals (Pip meets, Ellie plays)
@@ -53,7 +53,12 @@ for (let n = 1; n <= 10; n++) add(`${n} ${n === 1 ? 'animal' : 'animals'}!`, 'el
 // Big and small (Leo)
 D.BIG_SMALL.forEach(b => { add(`Yes! The big ${b.replace('-', ' ')}!`, 'leo'); add(`Yes! The small ${b.replace('-', ' ')}!`, 'leo'); });
 // Music (Leo)
-D.INSTRUMENTS.forEach(i => add(i.w, 'leo'));
+D.INSTRUMENTS.forEach(i => { add(i.w, 'leo'); add(i.line, 'leo'); });
+// Phonics song (Ellie): the letter NAME is spelled out for the voice, the letter SOUND is said as written.
+LET.forEach((w, i) => {
+  const L = String.fromCharCode(65 + i), line = D.phonicsLine(i);
+  add(line, 'ellie', line.replace(L + ' says', w + ' says')); add(`${L} says ${D.PHONICS[i].s}!`, 'ellie', `${w} says ${D.PHONICS[i].s}!`);
+});
 D.SONG.lines.forEach(l => add(l, 'leo'));
 // Feelings (Dovey)
 D.FEELINGS.forEach(f => { add(f.w, 'dovey'); add(f.f, 'dovey'); add(`Who feels ${f.w}?`, 'dovey'); });

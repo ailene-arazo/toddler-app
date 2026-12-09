@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Foxlings – 3D cast</title>
+<title>Foxlings – 3D cast & letter things</title>
 <style>
   body { margin: 0; min-height: 100vh; background: radial-gradient(circle at 50% 30%, #6b4fc4, #2a1b5e); font-family: system-ui, sans-serif; color: #fff; }
   h1 { text-align: center; margin: 18px 0 4px; font-size: 26px; }
@@ -25,22 +25,35 @@
 <script type="module">
 import { mount } from './kit3d.js';
 import { create, NAMES } from './cast.js';
+import { createThing, THING_FOR } from './things.js';
 
 const grid = document.getElementById('grid'), bar = document.getElementById('bar');
 const stages = [];
-for (const name of Object.keys(NAMES)) {
+const add = (label, make) => {
   const card = document.createElement('div'); card.className = 'card';
   const stage = document.createElement('div'); stage.className = 'stage';
-  card.append(stage, Object.assign(document.createElement('div'), { className: 'name', textContent: NAMES[name] }));
+  card.append(stage, Object.assign(document.createElement('div'), { className: 'name', textContent: label }));
   grid.append(card);
-  try { stages.push(mount(stage, create(name), { mood: 'idle' })); }
-  catch (e) { console.error(name, e); stage.textContent = 'error: ' + e.message; }
-}
-for (const m of ['idle', 'wave', 'dance', 'cheer', 'sleep']) {
+  try { stages.push(mount(stage, make(), { mood: 'idle' })); }
+  catch (e) { console.error(label, e); stage.textContent = 'error: ' + e.message; }
+};
+const things = location.hash === '#things';
+if (things) Object.entries(THING_FOR).forEach(([w, k], i) => add(String.fromCharCode(65 + i) + ' · ' + w, () => createThing(k)));
+else for (const name of Object.keys(NAMES)) add(NAMES[name], () => create(name));
+const moods = things ? [] : ['idle', 'wave', 'dance', 'cheer', 'sleep'];
+for (const m of moods) {
   const b = document.createElement('button'); b.textContent = m; if (m === 'idle') b.className = 'on';
   b.onclick = () => { bar.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); stages.forEach(s => s && s.play(m)); };
   bar.append(b);
 }
+if (!things) for (const part of ['eyes', 'nose', 'mouth', 'ears', 'hand', 'arm', 'foot']) {
+  const b = document.createElement('button'); b.textContent = part;
+  b.onclick = () => stages.forEach(s => s && s.char.show && s.char.show(part));
+  bar.append(b);
+}
+const sw = document.createElement('button'); sw.textContent = things ? 'show cast' : 'show letter things';
+sw.onclick = () => { location.hash = things ? '' : 'things'; location.reload(); };
+bar.append(sw);
 </script>
 </body>
 </html>

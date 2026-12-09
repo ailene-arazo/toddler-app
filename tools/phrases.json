@@ -225,6 +225,11 @@
   "text": "Let's talk to God."
  },
  {
+  "key": "You added a little light!",
+  "voice": "dovey",
+  "text": "You added a little light!"
+ },
+ {
   "key": "Let's try another!",
   "voice": "pip",
   "text": "Let's try another!"
@@ -288,6 +293,16 @@
   "key": "Let's sing!",
   "voice": "leo",
   "text": "Let's sing!"
+ },
+ {
+  "key": "Every letter makes a sound! Tap a letter, or let's sing!",
+  "voice": "ellie",
+  "text": "Every letter makes a sound! Tap a letter, or let's sing!"
+ },
+ {
+  "key": "Now you know all your letter sounds!",
+  "voice": "ellie",
+  "text": "Now you know all your letter sounds!"
  },
  {
   "key": "Let's breathe with Dovey.",
@@ -3630,9 +3645,19 @@
   "text": "drum"
  },
  {
+  "key": "Bang the drums!",
+  "voice": "leo",
+  "text": "Bang the drums!"
+ },
+ {
   "key": "bell",
   "voice": "leo",
   "text": "bell"
+ },
+ {
+  "key": "Ring the bells!",
+  "voice": "leo",
+  "text": "Ring the bells!"
  },
  {
   "key": "xylophone",
@@ -3640,9 +3665,279 @@
   "text": "xylophone"
  },
  {
+  "key": "Tap the xylophone!",
+  "voice": "leo",
+  "text": "Tap the xylophone!"
+ },
+ {
   "key": "shaker",
   "voice": "leo",
   "text": "shaker"
+ },
+ {
+  "key": "Shake, shake, shake!",
+  "voice": "leo",
+  "text": "Shake, shake, shake!"
+ },
+ {
+  "key": "A says ah, ah, Apple!",
+  "voice": "ellie",
+  "text": "ay says ah, ah, Apple!"
+ },
+ {
+  "key": "A says ah!",
+  "voice": "ellie",
+  "text": "ay says ah!"
+ },
+ {
+  "key": "B says buh, buh, Ball!",
+  "voice": "ellie",
+  "text": "bee says buh, buh, Ball!"
+ },
+ {
+  "key": "B says buh!",
+  "voice": "ellie",
+  "text": "bee says buh!"
+ },
+ {
+  "key": "C says kuh, kuh, Cat!",
+  "voice": "ellie",
+  "text": "see says kuh, kuh, Cat!"
+ },
+ {
+  "key": "C says kuh!",
+  "voice": "ellie",
+  "text": "see says kuh!"
+ },
+ {
+  "key": "D says duh, duh, Dog!",
+  "voice": "ellie",
+  "text": "dee says duh, duh, Dog!"
+ },
+ {
+  "key": "D says duh!",
+  "voice": "ellie",
+  "text": "dee says duh!"
+ },
+ {
+  "key": "E says eh, eh, Elephant!",
+  "voice": "ellie",
+  "text": "ee says eh, eh, Elephant!"
+ },
+ {
+  "key": "E says eh!",
+  "voice": "ellie",
+  "text": "ee says eh!"
+ },
+ {
+  "key": "F says fuh, fuh, Fish!",
+  "voice": "ellie",
+  "text": "eff says fuh, fuh, Fish!"
+ },
+ {
+  "key": "F says fuh!",
+  "voice": "ellie",
+  "text": "eff says fuh!"
+ },
+ {
+  "key": "G says guh, guh, Grapes!",
+  "voice": "ellie",
+  "text": "gee says guh, guh, Grapes!"
+ },
+ {
+  "key": "G says guh!",
+  "voice": "ellie",
+  "text": "gee says guh!"
+ },
+ {
+  "key": "H says huh, huh, Horse!",
+  "voice": "ellie",
+  "text": "aitch says huh, huh, Horse!"
+ },
+ {
+  "key": "H says huh!",
+  "voice": "ellie",
+  "text": "aitch says huh!"
+ },
+ {
+  "key": "I says ih, ih, Insect!",
+  "voice": "ellie",
+  "text": "eye says ih, ih, Insect!"
+ },
+ {
+  "key": "I says ih!",
+  "voice": "ellie",
+  "text": "eye says ih!"
+ },
+ {
+  "key": "J says juh, juh, Juice!",
+  "voice": "ellie",
+  "text": "jay says juh, juh, Juice!"
+ },
+ {
+  "key": "J says juh!",
+  "voice": "ellie",
+  "text": "jay says juh!"
+ },
+ {
+  "key": "K says kuh, kuh, Kite!",
+  "voice": "ellie",
+  "text": "kay says kuh, kuh, Kite!"
+ },
+ {
+  "key": "K says kuh!",
+  "voice": "ellie",
+  "text": "kay says kuh!"
+ },
+ {
+  "key": "L says luh, luh, Lion!",
+  "voice": "ellie",
+  "text": "ell says luh, luh, Lion!"
+ },
+ {
+  "key": "L says luh!",
+  "voice": "ellie",
+  "text": "ell says luh!"
+ },
+ {
+  "key": "M says mmm, mmm, Moon!",
+  "voice": "ellie",
+  "text": "em says mmm, mmm, Moon!"
+ },
+ {
+  "key": "M says mmm!",
+  "voice": "ellie",
+  "text": "em says mmm!"
+ },
+ {
+  "key": "N says nuh, nuh, Nose!",
+  "voice": "ellie",
+  "text": "en says nuh, nuh, Nose!"
+ },
+ {
+  "key": "N says nuh!",
+  "voice": "ellie",
+  "text": "en says nuh!"
+ },
+ {
+  "key": "O says aw, aw, Octopus!",
+  "voice": "ellie",
+  "text": "oh says aw, aw, Octopus!"
+ },
+ {
+  "key": "O says aw!",
+  "voice": "ellie",
+  "text": "oh says aw!"
+ },
+ {
+  "key": "P says puh, puh, Pig!",
+  "voice": "ellie",
+  "text": "pee says puh, puh, Pig!"
+ },
+ {
+  "key": "P says puh!",
+  "voice": "ellie",
+  "text": "pee says puh!"
+ },
+ {
+  "key": "Q says kwuh, kwuh, Queen!",
+  "voice": "ellie",
+  "text": "cue says kwuh, kwuh, Queen!"
+ },
+ {
+  "key": "Q says kwuh!",
+  "voice": "ellie",
+  "text": "cue says kwuh!"
+ },
+ {
+  "key": "R says ruh, ruh, Rocket!",
+  "voice": "ellie",
+  "text": "are says ruh, ruh, Rocket!"
+ },
+ {
+  "key": "R says ruh!",
+  "voice": "ellie",
+  "text": "are says ruh!"
+ },
+ {
+  "key": "S says sss, sss, Sun!",
+  "voice": "ellie",
+  "text": "ess says sss, sss, Sun!"
+ },
+ {
+  "key": "S says sss!",
+  "voice": "ellie",
+  "text": "ess says sss!"
+ },
+ {
+  "key": "T says tuh, tuh, Train!",
+  "voice": "ellie",
+  "text": "tee says tuh, tuh, Train!"
+ },
+ {
+  "key": "T says tuh!",
+  "voice": "ellie",
+  "text": "tee says tuh!"
+ },
+ {
+  "key": "U says uh, uh, Umbrella!",
+  "voice": "ellie",
+  "text": "you says uh, uh, Umbrella!"
+ },
+ {
+  "key": "U says uh!",
+  "voice": "ellie",
+  "text": "you says uh!"
+ },
+ {
+  "key": "V says vuh, vuh, Van!",
+  "voice": "ellie",
+  "text": "vee says vuh, vuh, Van!"
+ },
+ {
+  "key": "V says vuh!",
+  "voice": "ellie",
+  "text": "vee says vuh!"
+ },
+ {
+  "key": "W says wuh, wuh, Watermelon!",
+  "voice": "ellie",
+  "text": "double you says wuh, wuh, Watermelon!"
+ },
+ {
+  "key": "W says wuh!",
+  "voice": "ellie",
+  "text": "double you says wuh!"
+ },
+ {
+  "key": "X says ks, ks, Fox!",
+  "voice": "ellie",
+  "text": "ex says ks, ks, Fox!"
+ },
+ {
+  "key": "X says ks!",
+  "voice": "ellie",
+  "text": "ex says ks!"
+ },
+ {
+  "key": "Y says yuh, yuh, Yellow!",
+  "voice": "ellie",
+  "text": "why says yuh, yuh, Yellow!"
+ },
+ {
+  "key": "Y says yuh!",
+  "voice": "ellie",
+  "text": "why says yuh!"
+ },
+ {
+  "key": "Z says zzz, zzz, Zebra!",
+  "voice": "ellie",
+  "text": "zee says zzz, zzz, Zebra!"
+ },
+ {
+  "key": "Z says zzz!",
+  "voice": "ellie",
+  "text": "zee says zzz!"
  },
  {
   "key": "This little light of mine,",

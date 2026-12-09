@@ -136,3 +136,113 @@ body[data-theme="pray"] .title { -webkit-text-stroke-color: #5A4A1F; color: #FFE
 .buddy3d .flat { width: 100%; height: 100%; display: block; }
 .buddy3d.live3d { animation: none; }
 .buddy3d.live3d canvas { position: absolute; inset: -6% -10% 0; width: 120% !important; height: 106% !important; }
+
+/* ---------- Little Lights sky (faith screens): beam of light, clouds, a gliding dove, and saved stars ---------- */
+#app { z-index: 1; }
+.llsky { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden;
+  background: url("brand/kit/world/little-lights-sky.svg") center bottom / cover no-repeat; }
+.llsky.night { background-image: none; }
+.llbeam { position: absolute; left: 50%; top: -10%; width: 70vmin; height: 70vmin; transform: translateX(-50%); border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 227, 138, .18), transparent 65%); animation: llbreathe 9s ease-in-out infinite; }
+.llsky.night .llbeam { opacity: .45; }
+@keyframes llbreathe { 50% { opacity: .55; transform: translateX(-50%) scale(1.06); } }
+.llstar { position: absolute; width: var(--sz); height: var(--sz); transform: translate(-50%, -50%);
+  background: #FFE38A; clip-path: polygon(50% 0, 61% 38%, 100% 50%, 61% 62%, 50% 100%, 39% 62%, 0 50%, 39% 38%);
+  filter: drop-shadow(0 0 6px rgba(255, 209, 35, .8)); opacity: .85; animation: lltwinkle var(--tw) ease-in-out var(--td) infinite; }
+@keyframes lltwinkle { 50% { opacity: .45; transform: translate(-50%, -50%) scale(.82); } }
+.llstar.fresh { animation: llarrive 1.6s ease-out both, lltwinkle var(--tw) ease-in-out 1.6s infinite; }
+@keyframes llarrive { from { opacity: 0; transform: translate(-50%, 40vh) scale(2.4); } 70% { opacity: 1; transform: translate(-50%, -50%) scale(1.8); } }
+.lldove { position: absolute; top: 14%; left: -12vw; width: clamp(54px, 9vw, 90px); opacity: 0; animation: llglide 34s linear 6s infinite; }
+@keyframes llglide { 0% { opacity: 0; transform: translate(0, 0); } 4% { opacity: .9; } 22% { transform: translate(62vw, -4vh); }
+  40% { opacity: .9; transform: translate(124vw, 2vh); } 41%, 100% { opacity: 0; transform: translate(124vw, 2vh); } }
+.llsky.night .lldove { display: none; }
+.lltoast { position: fixed; left: 50%; top: 18%; transform: translateX(-50%); z-index: 75; pointer-events: none; white-space: nowrap;
+  background: #fff; color: var(--ink); border-radius: 999px; padding: 10px 28px; font-weight: 700; font-size: clamp(1.3rem, 4vw, 1.8rem);
+  box-shadow: 0 0 0 6px rgba(255, 209, 35, .5), 0 10px 24px rgba(10, 5, 30, .35); animation: popin .4s ease-out; }
+@media (prefers-reduced-motion: reduce) { .llbeam, .llstar, .llstar.fresh, .lldove { animation: none; } .lldove { display: none; } }
+
+/* ---------- Phonics Songs ---------- */
+.phstage { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 4px 18px 0; flex: none; }
+.phbig { display: flex; align-items: center; justify-content: center; gap: clamp(14px, 4vw, 40px); }
+.phbig .phl { font-family: "Andika", "Fredoka", sans-serif; font-weight: 700; line-height: 1; font-size: clamp(4.5rem, min(16vw, 16vh), 8rem); color: #fff; text-shadow: 0 6px 0 rgba(10, 5, 30, .45); }
+.phbig .art { width: clamp(90px, min(22vw, 20vh), 170px); height: auto; }
+.phbig .art.emoji { font-size: clamp(4rem, min(16vw, 15vh), 7.5rem); line-height: 1; }
+.phgrid { flex: 1; display: grid; gap: 10px; padding: 12px 22px 120px; grid-template-columns: repeat(auto-fill, minmax(68px, 1fr)); align-content: start; overflow-y: auto; }
+.phtile { --c: var(--teal); border: 0; border-radius: 22px; aspect-ratio: 1; background: var(--c); font-family: "Andika", "Fredoka", sans-serif; font-weight: 700;
+  font-size: clamp(1.8rem, 5vw, 2.6rem); color: var(--ink); box-shadow: 0 6px 0 rgba(10, 5, 30, .45), inset 0 -5px 0 rgba(0, 0, 0, .12); }
+.phtile.on { outline: 6px solid #fff; transform: scale(1.08); }
+
+/* ---------- Playable instruments ---------- */
+.kit { flex: 1; display: grid; gap: clamp(8px, 2vh, 22px); padding: 10px clamp(14px, 4vw, 40px) 24px; padding-left: max(clamp(14px, 4vw, 40px), clamp(110px, 18vw, 170px)); place-items: center; touch-action: none; user-select: none; -webkit-user-select: none; }
+.pad { --c: var(--orange); position: relative; border: 0; padding: 0; display: grid; place-items: center; background: none; touch-action: none; -webkit-tap-highlight-color: transparent; }
+.pad .padart { position: absolute; inset: 0; border-radius: 50%; background: var(--c); box-shadow: 0 8px 0 rgba(10, 5, 30, .45), inset 0 -8px 0 rgba(0, 0, 0, .14); transition: filter .1s; }
+.pad .padlab { position: relative; background: #fff; color: var(--ink); border-radius: 999px; padding: 4px 12px; font-weight: 600; font-size: clamp(.85rem, 2.4vw, 1.15rem); white-space: nowrap; }
+.pad.hit .padart { animation: padhit .28s ease-out; filter: brightness(1.25); }
+@keyframes padhit { 30% { transform: scale(.9); } 70% { transform: scale(1.05); } }
+@media (prefers-reduced-motion: reduce) { .pad.hit .padart { animation: none; } }
+
+/* drum kit: cymbals on top, toms in the middle, snare + big drum at the bottom */
+.kit-drums { grid-template-columns: repeat(6, 1fr); grid-template-areas: "crash crash hat hat ride ride" ". tom1 tom1 tom2 tom2 ." "snare snare kick kick clap clap"; max-width: 900px; margin: 0 auto; width: 100%; }
+.kit-drums .pad { width: 100%; max-width: min(210px, 21vh); aspect-ratio: 1; }
+.kit-drums .pad:nth-child(1) { grid-area: crash; } .kit-drums .pad:nth-child(2) { grid-area: hat; } .kit-drums .pad:nth-child(3) { grid-area: ride; }
+.kit-drums .pad:nth-child(4) { grid-area: tom1; } .kit-drums .pad:nth-child(5) { grid-area: tom2; }
+.kit-drums .pad:nth-child(6) { grid-area: snare; } .kit-drums .pad:nth-child(7) { grid-area: kick; max-width: min(250px, 25vh); } .kit-drums .pad:nth-child(8) { grid-area: clap; }
+/* cymbals: thin gold discs with rings */
+.pad-crash .padart, .pad-hat .padart, .pad-ride .padart { transform: scaleY(.55);
+  background: radial-gradient(circle, #FFF4B8 0 9%, #C99C00 10% 13%, var(--c) 14% 40%, #E8B400 41% 43%, var(--c) 44% 70%, #E8B400 71% 73%, var(--c) 74%); }
+.pad-crash.hit .padart, .pad-hat.hit .padart, .pad-ride.hit .padart { animation: cymhit .5s ease-out; }
+@keyframes cymhit { 20% { transform: scaleY(.55) rotate(-8deg); } 55% { transform: scaleY(.55) rotate(5deg); } }
+/* drums: white drum head with a coloured rim */
+.pad-tom .padart, .pad-snare .padart, .pad-kick .padart { background: radial-gradient(circle, #FFF8EC 0 64%, var(--c) 65%); border: 8px solid var(--c); }
+.pad-kick .padart { background: radial-gradient(circle, var(--c) 0 16%, #FFF8EC 17% 64%, var(--c) 65%); }
+.pad-clap .padart { border-radius: 36px; }
+
+/* xylophone: a row of rainbow bars, longest (lowest) on the left */
+.kit-xylophone { grid-template-columns: repeat(8, 1fr); align-items: center; max-width: 960px; margin: 0 auto; width: 100%; height: min(60vh, 460px); }
+.kit-xylophone .pad { width: 100%; height: var(--h); }
+.kit-xylophone .padart { border-radius: 18px; }
+.kit-xylophone .padart::before, .kit-xylophone .padart::after { content: ""; position: absolute; left: 50%; width: 14px; height: 14px; margin-left: -7px; border-radius: 50%; background: rgba(10, 5, 30, .45); }
+.kit-xylophone .padart::before { top: 14px; } .kit-xylophone .padart::after { bottom: 14px; }
+.kit-xylophone .padlab { font-size: clamp(.8rem, 2vw, 1.05rem); padding: 3px 8px; }
+
+/* bells: bell shapes, biggest (lowest) on the left */
+.kit-bells { grid-template-columns: repeat(6, 1fr); align-items: end; max-width: 900px; margin: 0 auto; width: 100%; }
+.kit-bells .pad { width: calc(100% * var(--s)); max-width: min(170px, 40vh); aspect-ratio: .85; }
+.kit-bells .padart { border-radius: 50% 50% 18% 18% / 60% 60% 18% 18%; }
+.kit-bells .padart::after { content: ""; position: absolute; left: 50%; bottom: -14px; width: 26px; height: 26px; margin-left: -13px; border-radius: 50%; background: #FFD123; box-shadow: 0 4px 0 #C99C00; }
+.kit-bells .pad.hit .padart { animation: bellhit .5s ease-out; transform-origin: 50% 0; }
+@keyframes bellhit { 25% { transform: rotate(-12deg); } 60% { transform: rotate(8deg); } }
+
+/* shakers and friends */
+.kit-shakers { grid-template-columns: repeat(3, 1fr); max-width: 760px; margin: 0 auto; width: 100%; }
+.kit-shakers .pad { width: 100%; max-width: min(190px, 30vh); aspect-ratio: 1; }
+.pad-egg .padart { border-radius: 50% 50% 50% 50% / 58% 58% 42% 42%; inset: 0 12%; }
+.pad-tamb .padart { background: radial-gradient(circle, #FFF8EC 0 58%, var(--c) 59%); border: 8px dashed #FFD123; }
+.pad-tri .padart { border-radius: 0; background: none; box-shadow: none; clip-path: polygon(50% 4%, 96% 92%, 4% 92%, 50% 4%, 50% 22%, 18% 82%, 82% 82%, 50% 22%); background: var(--c); }
+.pad-cowbell .padart { border-radius: 26px 26px 14px 14px; clip-path: polygon(22% 0, 78% 0, 100% 100%, 0 100%); }
+.pad-wood .padart { border-radius: 24px; inset: 22% 0; }
+.kit-shakers .pad.hit .padart { animation: shake .3s ease-in-out; }
+@keyframes shake { 25% { transform: rotate(-10deg) translateX(-6px); } 75% { transform: rotate(10deg) translateX(6px); } }
+
+@media (max-width: 640px) {
+  .kit-drums { grid-template-columns: repeat(4, 1fr); grid-template-areas: "crash crash hat hat" "ride ride clap clap" "tom1 tom1 tom2 tom2" "snare snare kick kick"; }
+  .kit-bells { grid-template-columns: repeat(3, 1fr); }
+  .kit-xylophone { gap: 6px; padding-left: 10px; padding-right: 10px; }
+}
+
+/* My Body: Kit on top, part cards below (the tapped card glows while Kit shows the part) */
+.bodyview { flex: 1; min-height: 0; display: flex; flex-direction: column; align-items: center; overflow-y: auto; padding: 0 12px 120px; }
+.bodyview .bodykit { width: min(300px, 62vw, 34vh); flex: none; }
+.bodyview .bodyparts { width: 100%; max-width: 900px; grid-template-columns: repeat(4, 1fr); gap: 10px; padding: 0; }
+.bodyparts .card { padding: 8px 6px 10px; transition: transform .2s, box-shadow .2s; }
+.bodyparts .card .art { width: 70%; max-width: 110px; }
+.bodyparts .card.on { box-shadow: 0 0 0 5px #FFD123, 0 6px 18px rgba(255, 209, 35, .45); transform: translateY(-3px); }
+@media (max-width: 560px) { .bodyview .bodyparts { grid-template-columns: repeat(2, 1fr); } }
+@media (max-height: 600px) and (orientation: landscape) {
+  .bodyview { flex-direction: row; align-items: flex-start; gap: 12px; }
+  .bodyview .bodykit { width: min(36vw, 70vh); position: sticky; top: 0; }
+}
+/* 3D letter pictures fill the hero card */
+.obj.hero .thing3d { width: 100%; height: 100%; position: relative; }
+.obj.hero .thing3d canvas { position: absolute; inset: 0; }
+.obj.hero .thing3d .art { width: 82%; height: 82%; margin: 9%; }

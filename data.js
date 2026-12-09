@@ -109,9 +109,25 @@ const COUNT_THINGS = [
   { i: 'fish', w: 'fish' }, { i: 'flower', w: 'flowers' }, { i: 'strawberry', w: 'strawberries' }, { i: 'bee', w: 'bees' },
 ];
 const BIG_SMALL = ['elephant', 'ball', 'sun', 'apple', 'cow', 'star', 'car', 'balloon'];
+// Each card opens a playable instrument (kit = which screen; name = its title; line = what Leo says).
 const INSTRUMENTS = [
-  { i: 'drum', w: 'drum', s: 'drum' }, { i: 'bell', w: 'bell', s: 'bell' }, { i: 'xylophone', w: 'xylophone', s: 'xylophone' }, { i: 'shaker', w: 'shaker', s: 'shaker' },
+  { i: 'drum', w: 'drum', s: 'drum', kit: 'drums', name: 'Drum kit', line: 'Bang the drums!' },
+  { i: 'bell', w: 'bell', s: 'bell', kit: 'bells', name: 'Bells', line: 'Ring the bells!' },
+  { i: 'xylophone', w: 'xylophone', s: 'xylophone', kit: 'xylophone', name: 'Xylophone', line: 'Tap the xylophone!' },
+  { i: 'shaker', w: 'shaker', s: 'shaker', kit: 'shakers', name: 'Shakers', line: 'Shake, shake, shake!' },
 ];
+
+// Phonics: the SOUND each letter makes (s = how the voice says it), and a word that starts with that sound.
+// w overrides LETTERS when the picture word starts with a different sound (Ice cream, Orange, Xylophone).
+const PHONICS = [
+  { s: 'ah' }, { s: 'buh' }, { s: 'kuh' }, { s: 'duh' }, { s: 'eh' }, { s: 'fuh' }, { s: 'guh' }, { s: 'huh' },
+  { s: 'ih', w: 'Insect', e: '🐛' }, { s: 'juh' }, { s: 'kuh' }, { s: 'luh' }, { s: 'mmm' }, { s: 'nuh' },
+  { s: 'aw', w: 'Octopus', e: '🐙' }, { s: 'puh' }, { s: 'kwuh' }, { s: 'ruh' }, { s: 'sss' }, { s: 'tuh' },
+  { s: 'uh' }, { s: 'vuh' }, { s: 'wuh' }, { s: 'ks', w: 'Fox', e: '🦊' }, { s: 'yuh' }, { s: 'zzz' },
+];
+// "A says ah, ah, Apple!" - the line sung for each letter (the key app.js passes to say()).
+const phonicsLine = i => { const L = String.fromCharCode(65 + i), p = PHONICS[i]; return `${L} says ${p.s}, ${p.s}, ${p.w || LETTERS[i].w}!`; };
+const phonicsPic = i => PHONICS[i].w ? PHONICS[i] : LETTERS[i];
 // "This Little Light of Mine" (traditional spiritual, public domain). Played as tones, one line at a time.
 const SONG = {
   lines: ['This little light of mine,', "I'm gonna let it shine.", 'This little light of mine,', "I'm gonna let it shine.",
@@ -161,13 +177,14 @@ const STORIES = [
 // Every fixed line the app speaks (Brand Kit voice: short, warm, "we" and "let's", never "wrong").
 const LINES = {
   hello: "Hi! I'm Kit the fox. Let's learn to the beat!",
-  learn: "Let's learn!", play: "Let's play!", pray: "Let's talk to God.",
+  learn: "Let's learn!", play: "Let's play!", pray: "Let's talk to God.", lightAdded: 'You added a little light!',
   tryAnother: "Let's try another!", together: "Uh-oh! Let's try that one together.",
   noah: 'Noah took the animals on the ark.',
   snuggle: 'Time to snuggle in!', goodbye: 'Time to rest. See you tomorrow, little fox!',
   stars: 'You got three stars! Yay!', sticker: 'You got a sticker!', meetDone: "Now let's play!",
   bigger: 'Which one is big?', smaller: 'Which one is small?',
   shapes: 'Put the shape in its home.', music: 'Tap to make music!', songTime: "Let's sing!",
+  phonics: "Every letter makes a sound! Tap a letter, or let's sing!", phonicsEnd: 'Now you know all your letter sounds!',
   breathe: "Let's breathe with Dovey.", in: 'Breathe in.', out: 'And out.',
   planetsOrder: 'Tap the planets in order from the sun!',
   skyFact: 'God made the sun, moon and stars.',
