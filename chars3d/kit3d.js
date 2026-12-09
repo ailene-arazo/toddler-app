@@ -1,0 +1,337 @@
+// Foxlings 3D character kit: shared materials, shape helpers, face parts, limbs, moods and a mount() helper.
+// Every character in cast.js is built from these pieces so they all look and move like one family.
+import * as THREE from '../vendor/three.module.js';
+export { THREE };
+
+// ---------- materials (soft plush look) ----------
+const cache = new Map();
+const memo = (key, make) => cache.get(key) || (cache.set(key, make()), cache.get(key));
+export const fur = hex => memo('f' + hex, () => new THREE.MeshPhysicalMaterial({
+  color: hex, roughness: 0.7, sheen: 0.6, sheenRoughness: 0.5,
+  sheenColor: new THREE.Color(0xffffff).lerp(new THREE.Color(hex), 0.85),
+}));
+export const gloss = hex => memo('g' + hex, () => new THREE.MeshPhysicalMaterial({ color: hex, roughness: 0.25, clearcoat: 1, clearcoatRoughness: 0.2 }));
+export const matte = (hex, o = {}) => memo('m' + hex + JSON.stringify(o), () => new THREE.MeshStandardMaterial({ color: hex, roughness: 0.6, ...o }));
+export const furVC = () => memo('vc', () => new THREE.MeshPhysicalMaterial({ color: 0xffffff, vertexColors: true, roughness: 0.7, sheen: 0.4, sheenRoughness: 0.5, sheenColor: 0xffffff }));
+export const SHINE = new THREE.MeshBasicMaterial({ color: 0xffffff });
+const EYE = gloss(0x231510), MOUTH = matte(0x6e1d2c), TONGUE = matte(0xff7c98, { roughness: 0.5 });
+
+// ---------- shape helpers ----------
+const UNIT = new THREE.SphereGeometry(1, 48, 24);
+export function mesh(geo, material, pos = [0, 0, 0], scale = [1, 1, 1], rot = [0, 0, 0]) {
+  const m = new THREE.Mesh(geo, material);
+  m.position.set(...pos); m.scale.set(...(typeof scale === 'number' ? [scale, scale, scale] : scale)); m.rotation.set(...rot);
+  m.castShadow = true; m.receiveShadow = true;
+  return m;
+}
+export const ball = (material, pos, scale = 1, rot) => mesh(UNIT, material, pos, scale, rot);
+
+// Smooth solid of revolution from [radius, height] points (along +Y).
+export function lathe(profile, segs = 48) {
+  const curve = new THREE.SplineCurve(profile.map(([r, y]) => new THREE.Vector2(r, y)));
+  return new THREE.LatheGeometry(curve.getPoints(40).map(p => new THREE.Vector2(Math.max(p.x, 0), p.y)), segs);
+}
+// Recompute normals and average them across UV seams so deformed shapes shade smoothly.
+export function smoothNormals(g) {
+  g.computeVertexNormals();
+  const p = g.attributes.position, n = g.attributes.normal, sum = new Map(), key = i => `${p.getX(i).toFixed(4)},${p.getY(i).toFixed(4)},${p.getZ(i).toFixed(4)}`;
+  for (let i = 0; i < p.count; i++) { const k = key(i), s = sum.get(k) || [0, 0, 0]; s[0] += n.getX(i); s[1] += n.getY(i); s[2] += n.getZ(i); sum.set(k, s); }
+  for (let i = 0; i < p.count; i++) { const s = sum.get(key(i)), l = Math.hypot(...s) || 1; n.setXYZ(i, s[0] / l, s[1] / l, s[2] / l); }
+  return g;
+}
+// Tube along points whose radius follows r(t), t = 0..1. Optional colour blend a→b between t = from..to.
+export function tube(points, r, { color, tubular = 56, radial = 24 } = {}) {
+  const curve = new THREE.CatmullRomCurve3(points.map(p => new THREE.Vector3(...p)));
+  const g = new THREE.TubeGeometry(curve, tubular, 1, radial, false);
+  const pos = g.attributes.position, v = new THREE.Vector3(), c = new THREE.Vector3(), cols = [];
+  const A = color && new THREE.Color(color.a), B = color && new THREE.Color(color.b), mix = new THREE.Color();
+  for (let k = 0; k < pos.count; k++) {
+    const t = Math.floor(k / (radial + 1)) / tubular;
+    curve.getPointAt(t, c); v.fromBufferAttribute(pos, k).sub(c).multiplyScalar(r(t)).add(c);
+    pos.setXYZ(k, v.x, v.y, v.z);
+    if (color) { mix.copy(A).lerp(B, THREE.MathUtils.smoothstep(t, color.from, color.to)); cols.push(mix.r, mix.g, mix.b); }
+  }
+  if (color) g.setAttribute('color', new THREE.Float32BufferAttribute(cols, 3));
+  return smoothNormals(g);
+}
+// Rounded "puffy cone" radius: fat in the middle, closes smoothly at the tip.
+export const plump = (rmax, start = 0.15, power = 0.6) => t => rmax * Math.pow(Math.sin(Math.PI * (start + (1 - start) * t)), power);
+// Colour vertices by height (used for dark ear tips).
+export function gradeY(g, a, b, from, to) {
+  const A = new THREE.Color(a), B = new THREE.Color(b), c = new THREE.Color(), p = g.attributes.position, cols = [];
+  for (let i = 0; i < p.count; i++) { c.copy(A).lerp(B, THREE.MathUtils.smoothstep(p.getY(i), from, to)); cols.push(c.r, c.g, c.b); }
+  g.setAttribute('color', new THREE.Float32BufferAttribute(cols, 3));
+  return g;
+}
+
+// ---------- face ----------
+// Places obj on the surface of `parts` (meshes inside an un-transformed head group) at face coords x, y.
+export function stick(head, parts, obj, x, y, lift = 0) {
+  head.updateMatrixWorld(true);
+  const rc = new THREE.Raycaster(new THREE.Vector3(x, y, 6), new THREE.Vector3(0, 0, -1));
+  const hit = rc.intersectObjects(parts, false)[0];
+  if (!hit) { console.warn('stick: missed face at', x, y); return obj; }
+  const n = hit.face.normal.clone().transformDirection(hit.object.matrixWorld);
+  obj.position.copy(hit.point).addScaledVector(n, lift);
+  obj.lookAt(obj.position.clone().add(n));
+  head.add(obj);
+  return obj;
+}
+export function eye(size = 1) {
+  const g = new THREE.Group();
+  g.add(ball(EYE, [0, 0, 0], [0.16 * size, 0.2 * size, 0.08 * size]));
+  g.add(ball(SHINE, [-0.045 * size, 0.07 * size, 0.07 * size], 0.06 * size));
+  g.add(ball(SHINE, [0.05 * size, -0.07 * size, 0.07 * size], 0.028 * size));
+  return g;
+}
+export function smile(size = 1) {
+  const s = size, sh = new THREE.Shape();
+  sh.moveTo(-0.16 * s, 0); sh.quadraticCurveTo(0, 0.04 * s, 0.16 * s, 0);
+  sh.bezierCurveTo(0.15 * s, -0.14 * s, -0.15 * s, -0.14 * s, -0.16 * s, 0);
+  const geo = new THREE.ExtrudeGeometry(sh, { depth: 0.02, bevelEnabled: true, bevelSize: 0.015, bevelThickness: 0.01, bevelSegments: 3, curveSegments: 24 });
+  const g = new THREE.Group();
+  g.add(mesh(geo, MOUTH, [0, 0, -0.025]));
+  g.add(ball(TONGUE, [0, -0.075 * s, 0.005], [0.085 * s, 0.04 * s, 0.02]));
+  return g;
+}
+export function nose(hex = 0x2b1a14, size = 1) {
+  const g = new THREE.Group();
+  g.add(ball(gloss(hex), [0, 0, 0], [0.13 * size, 0.09 * size, 0.09 * size]));
+  g.add(ball(SHINE, [-0.04 * size, 0.035 * size, 0.08 * size], 0.025 * size));
+  return g;
+}
+// Soft rounded beak pointing out of the face (+Z), slightly open in a smile.
+export function beak(hex, size = 1) {
+  const g = new THREE.Group(), m = gloss(hex), s = size;
+  const cone = (r, h) => lathe([[0, 0], [r, 0.01], [r * 0.85, h * 0.35], [r * 0.35, h * 0.8], [0, h]], 32);
+  g.add(mesh(cone(0.17 * s, 0.3 * s), m, [0, 0.02 * s, -0.04], [1.3, 1, 0.75], [Math.PI / 2 - 0.15, 0, 0]));
+  g.add(mesh(cone(0.12 * s, 0.18 * s), m, [0, -0.07 * s, -0.04], [1.25, 1, 0.7], [Math.PI / 2 + 0.35, 0, 0]));
+  return g;
+}
+const blushMat = hex => memo('b' + hex, () => new THREE.MeshStandardMaterial({ color: hex, roughness: 0.9, transparent: true, opacity: 0.8 }));
+// Standard toddler face: big sparkly eyes, blush, then nose + smile or a beak.
+export function face(head, parts, o) {
+  const eyes = [];
+  for (const s of [-1, 1]) eyes.push(stick(head, parts, eye(o.eyeSize || 1), s * o.eyeX, o.eyeY, -0.02));
+  if (o.blushX) for (const s of [-1, 1]) stick(head, parts, ball(blushMat(o.blush || 0xff8fb0), [0, 0, 0], [0.14, 0.09, 0.02]), s * o.blushX, o.blushY, 0);
+  if (o.nose != null) stick(head, parts, nose(o.noseColor, o.noseSize), 0, o.nose, 0.02);
+  if (o.mouth != null) stick(head, parts, smile(o.mouthSize || 1), 0, o.mouth, -0.005);
+  if (o.beak != null) stick(head, parts, beak(o.beakColor, o.beakSize || 1), 0, o.beak, 0);
+  return eyes;
+}
+
+// ---------- body & limbs ----------
+export function body(hex, { tummy, w = 1, h = 1 } = {}) {
+  const g = new THREE.Group();
+  g.add(mesh(lathe([[0, 0], [0.45, 0.04], [0.6, 0.28], [0.6, 0.6], [0.48, 0.92], [0.28, 1.12], [0, 1.18]]), fur(hex), [0, 0.05, 0], [w, h, 0.9 * w]));
+  if (tummy) g.add(ball(fur(tummy), [0, 0.52 * h, 0.28 * w], [0.4 * w, 0.42 * h, 0.3 * w]));
+  return g;
+}
+export function feet(hex, { bird = false, spread = 0.3 } = {}) {
+  const g = new THREE.Group(), m = fur(hex);
+  for (const s of [-1, 1]) {
+    if (!bird) g.add(ball(m, [s * spread, 0.06, 0.16], [0.24, 0.17, 0.3]));
+    else {
+      g.add(mesh(new THREE.CapsuleGeometry(0.06, 0.12, 6, 12), gloss(hex), [s * spread * 0.8, 0.12, 0.05]));
+      for (const a of [-0.45, 0, 0.45]) g.add(ball(gloss(hex), [s * spread * 0.8 + Math.sin(a) * 0.1, 0.03, 0.08 + Math.cos(a) * 0.12], [0.06, 0.04, 0.12], [0, a, 0]));
+    }
+  }
+  return g;
+}
+// Two arm groups pivoting at the shoulder. wing: flattened feather paddles instead of paws.
+export function arms(hex, { paw, wing = false, x = 0.52, y = 0.78, z = 0.16, len = 0.3, r = 0.14 } = {}) {
+  return [-1, 1].map(s => {
+    const a = new THREE.Group(); a.position.set(s * x, y, z);
+    if (wing) a.add(ball(fur(hex), [s * 0.03, -0.26, -0.02], [0.13, 0.34, 0.26], [0, 0, s * 0.1]));
+    else {
+      a.add(mesh(new THREE.CapsuleGeometry(r, len, 8, 24), fur(hex), [0, -len * 0.66, 0]));
+      a.add(ball(fur(paw || hex), [0, -len * 1.4, 0.02], r * 1.14));
+    }
+    a.rotation.z = s * (wing ? 0.25 : 0.35);
+    a.userData.side = s;
+    return a;
+  });
+}
+
+// ---------- moods & animation ----------
+// Gentle, toddler-calm motion: everything is a slow sine or an eased one-shot, and pose changes blend smoothly
+// (no stacking of effects, no fast jitter). Moods: idle, wave, dance, cheer (one-shot), sleep. tap() = happy hop.
+const ease = t => (t <= 0 ? 0 : t >= 1 ? 1 : t * t * (3 - 2 * t));   // smoothstep
+const bump = t => (t <= 0 || t >= 1 ? 0 : Math.sin(Math.PI * t));      // 0 → 1 → 0
+export class Character {
+  constructor(name, rig) {
+    Object.assign(this, rig); this.name = name;
+    this.mood = 'idle'; this.t = Math.random() * 10;
+    this.react = -1; this.reactLen = 0.9;          // one-shot happy reaction (tap or cheer)
+    this.w = { dance: 0, sleep: 0, wave: 0 };       // blended mood weights
+    this.nextBlink = 1 + Math.random() * 2; this.blinkT = -1;
+    this.base = new Map();
+    const keep = o => o && this.base.set(o, o.rotation.clone());
+    [this.head, this.tail, ...this.arms, ...this.ears.map(e => e.obj)].forEach(keep);
+  }
+  play(mood) { if (mood === 'cheer') this.startReact(1.3); else this.mood = mood; }
+  tap() {
+    if (this.mood === 'sleep') this.mood = 'idle';
+    if (this.react < 0 || this.react > 0.6) this.startReact(0.9);   // ignore rapid re-taps mid-hop
+  }
+  startReact(len) { this.react = 0; this.reactLen = len; }
+  update(dt) {
+    const t = (this.t += dt), B = o => this.base.get(o);
+    // blend mood weights towards their targets (~0.4 s)
+    const k = 1 - Math.exp(-dt * 6);
+    for (const m of ['dance', 'sleep', 'wave']) this.w[m] += ((this.mood === m ? 1 : 0) - this.w[m]) * k;
+    const { dance: D, sleep: S, wave: W } = this.w, I = Math.max(0, 1 - D - S);
+
+    // idle breathing / sway
+    const br = Math.sin(t * 2);
+    let y = 0, squash = br * 0.015 * I, headZ = Math.sin(t * 1.1) * 0.05 * I, headX = Math.sin(t * 0.7) * 0.03 * I;
+    let earX = Math.sin(t * 1.6) * 0.04 * I, tailY = Math.sin(t * 1.2) * 0.15 * I, spin = Math.sin(t * 0.4) * 0.12 * I;
+    let armL = br * 0.04 * I, armR = -br * 0.04 * I;
+    // dance: steady bounce to a calm beat
+    if (D > 0.01) {
+      const beat = t * 2.6, b = Math.abs(Math.sin(beat));
+      y += b * 0.08 * D; squash += -(1 - b) * 0.04 * D; headZ += Math.sin(beat) * 0.07 * D; headX += Math.sin(beat * 2) * 0.025 * D;
+      earX += Math.sin(beat * 2) * 0.06 * D; tailY += Math.sin(beat) * 0.28 * D; spin += Math.sin(t * 0.6) * 0.15 * D;
+      armL += -Math.sin(beat) * 0.18 * D; armR += Math.sin(beat) * 0.18 * D;
+    }
+    // sleep: slow breathing, head tilted down
+    if (S > 0.01) { const sb = Math.sin(t * 1.2); squash += sb * 0.02 * S; headZ += 0.2 * S; headX += (0.16 + sb * 0.02) * S; tailY += Math.sin(t * 0.7) * 0.05 * S; }
+    // wave: right paw up, slow friendly wave
+    if (W > 0.01) armR = armR * (1 - W) + (1.5 + Math.sin(t * 4.5) * 0.3) * W;
+
+    // one-shot happy reaction: a single soft hop with arms up and a little head tilt
+    if (this.react >= 0) {
+      const p = (this.react += dt) / this.reactLen;
+      if (p >= 1) this.react = -1;
+      else {
+        const up = bump(p), land = p > 0.75 ? bump((p - 0.75) / 0.25) : 0;
+        const hop = Math.sin(Math.PI * ease(Math.min(p / 0.7, 1)));
+        y += hop * 0.22;
+        squash += -land * 0.06 + (p < 0.12 ? -bump(p / 0.12) * 0.05 : 0);   // tiny crouch before, squash on landing
+        armL = armL * (1 - up) + 1.9 * up; armR = armR * (1 - up) + 1.9 * up;
+        headZ += Math.sin(p * Math.PI * 2) * 0.08 * up;
+        earX += 0.12 * up; tailY += Math.sin(p * Math.PI * 2) * 0.35 * up;
+        S && (headX *= 1 - up);
+      }
+    }
+
+    this.bob.position.y = y;
+    this.bob.rotation.y = spin;
+    this.body.scale.set(1 - squash * 0.8, 1 + squash, 1 - squash * 0.8);
+    this.head.position.y = this.headY + squash * 1.2;
+    this.head.rotation.set(B(this.head).x + headX, B(this.head).y, B(this.head).z + headZ);
+    this.ears.forEach(({ obj, axis = 'x' }, i) => { obj.rotation[axis] = B(obj)[axis] + (i ? earX : -earX) * (axis === 'y' ? 2.5 : 1); });
+    if (this.tail) this.tail.rotation.y = B(this.tail).y + tailY;
+    this.arms.forEach(a => { a.rotation.z = B(a).z + a.userData.side * (a.userData.side > 0 ? armR : armL); });
+
+    // eyes: blink, or closed while asleep
+    let open = 1;
+    if (t > this.nextBlink) { this.blinkT = 0; this.nextBlink = t + 2.5 + Math.random() * 3; }
+    if (this.blinkT >= 0) { this.blinkT += dt; open = Math.max(0.1, Math.abs(1 - this.blinkT / 0.08)); if (this.blinkT > 0.16) this.blinkT = -1; }
+    open = Math.min(open, 1 - 0.9 * ease(S));
+    this.eyes.forEach(e => (e.scale.y = open));
+  }
+}
+
+// Wrap built parts into the standard rig.
+export function rig({ bodyGroup, head, headY = 1.95, arms = [], ears = [], tail, eyes = [], scale = 1, extras = [] }) {
+  const root = new THREE.Group(), bob = new THREE.Group();
+  root.add(bob); bob.add(bodyGroup, head, ...extras);
+  arms.forEach(a => bodyGroup.add(a));
+  if (tail) bodyGroup.add(tail);
+  head.position.y = headY;
+  root.scale.setScalar(scale);
+  return { root, bob, body: bodyGroup, head, headY, arms, ears, tail, eyes };
+}
+
+// ---------- staging ----------
+export function lights(scene) {
+  scene.add(new THREE.HemisphereLight(0xfff4e6, 0x6a50b8, 1.3));
+  const key = new THREE.DirectionalLight(0xffffff, 2.4);
+  key.position.set(2.5, 6, 6); key.castShadow = true; key.shadow.mapSize.set(1024, 1024); key.shadow.radius = 5;
+  Object.assign(key.shadow.camera, { left: -4, right: 4, top: 5, bottom: -2 });
+  const rim = new THREE.DirectionalLight(0xd2b4ff, 1.6); rim.position.set(-4, 4, -5);
+  const fill = new THREE.DirectionalLight(0xffd9c0, 0.6); fill.position.set(-5, 1, 4);
+  scene.add(key, rim, fill);
+  return key;
+}
+export function groundShadow(r = 1.6) {
+  const g = new THREE.Mesh(new THREE.CircleGeometry(r, 40), new THREE.ShadowMaterial({ opacity: 0.25 }));
+  g.rotation.x = -Math.PI / 2; g.receiveShadow = true; return g;
+}
+export function webglOK() {
+  try { const c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch { return false; }
+}
+
+// One WebGL renderer shared by every character on the page (browsers allow only a handful of contexts).
+// Each mounted character draws into its own plain 2D canvas, so any number can be on screen.
+let shared = null;
+function sharedRenderer() {
+  if (shared) return shared;
+  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
+  renderer.setPixelRatio(1);
+  renderer.toneMapping = THREE.NeutralToneMapping;
+  renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.setClearColor(0x000000, 0);
+  const stages = new Set(), clock = new THREE.Clock();
+  renderer.setAnimationLoop(() => {
+    const dt = Math.min(clock.getDelta(), 0.05);
+    if (document.hidden) return;
+    for (const st of stages) st.frame(dt);
+  });
+  return (shared = { renderer, stages });
+}
+
+// mount(container, character, { mood, onTap }) → { char, play, dispose } or null when WebGL is missing.
+// Transparent, taps only (no drag/zoom for little hands), pauses when the tab is hidden or the stage is off screen.
+export function mount(container, char, { mood = 'idle', onTap, tappable = true } = {}) {
+  if (!webglOK()) return null;
+  const { renderer, stages } = sharedRenderer();
+  const canvas = document.createElement('canvas'), ctx2d = canvas.getContext('2d');
+  Object.assign(canvas.style, { width: '100%', height: '100%', display: 'block', touchAction: 'manipulation' });
+  container.append(canvas);
+
+  const scene = new THREE.Scene(); lights(scene); scene.add(groundShadow(), char.root);
+  const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 50);
+  const fit = () => {
+    const dpr = Math.min(devicePixelRatio, 2), w = container.clientWidth || 1, h = container.clientHeight || 1;
+    canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr); camera.aspect = w / h;
+    const H = 4.2, W = 4.0, half = THREE.MathUtils.degToRad(15);
+    const dist = Math.max(H / 2 / Math.tan(half), W / 2 / (Math.tan(half) * camera.aspect));
+    camera.position.set(0, 1.9, dist); camera.lookAt(0, 1.75, 0); camera.updateProjectionMatrix();
+  };
+  const ro = new ResizeObserver(fit); ro.observe(container); fit();
+  let visible = true;
+  const io = new IntersectionObserver(([e]) => (visible = e.isIntersecting)); io.observe(container);
+
+  const stage = {
+    frame(dt) {
+      char.update(dt);
+      if (!visible || !canvas.width) return;
+      const sz = renderer.getSize(new THREE.Vector2());
+      if (sz.x !== canvas.width || sz.y !== canvas.height) renderer.setSize(canvas.width, canvas.height, false);
+      renderer.render(scene, camera);
+      ctx2d.clearRect(0, 0, canvas.width, canvas.height);
+      ctx2d.drawImage(renderer.domElement, 0, 0);
+    },
+  };
+  stages.add(stage);
+
+  char.play(mood);
+  const ray = new THREE.Raycaster(), p = new THREE.Vector2();
+  const down = e => {
+    const r = canvas.getBoundingClientRect();
+    p.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
+    ray.setFromCamera(p, camera);
+    if (ray.intersectObject(char.root, true).length) { char.tap(); onTap && onTap(char); }
+  };
+  if (tappable) canvas.addEventListener('pointerdown', down);
+
+  return {
+    char, play: m => char.play(m),
+    dispose() {
+      stages.delete(stage); ro.disconnect(); io.disconnect(); canvas.removeEventListener('pointerdown', down); canvas.remove();
+      scene.traverse(o => o.geometry && o.geometry.dispose());
+    },
+  };
+}

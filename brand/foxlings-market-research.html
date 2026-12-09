@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Foxlings · Market Research</title>
+<style>
+@font-face { font-family: "Fredoka"; src: url("../fonts/Baloo2.ttf") format("truetype"); font-weight: 400 800; }
+@font-face { font-family: "Fredoka"; src: url("../fonts/Fredoka.ttf") format("truetype"); font-weight: 300 700; }
+@font-face { font-family: "Nunito"; src: url("fonts/Nunito[wght].ttf") format("truetype"); font-weight: 200 1000; }
+:root { --orange: #FF6B1A; --yellow: #FFD123; --teal: #00E5C8; --coral: #FF407D; --violet: #8A3FFC;
+  --indigo: #2A1B5E; --ink: #1A1240; --cream: #FFF8EC; --panel: #33236E; --line: #4B3A93; --muted: #C9BEF5; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--ink); color: #fff; font-family: "Nunito", system-ui, sans-serif; line-height: 1.55; }
+.wrap { max-width: 1160px; margin: 0 auto; padding: 32px 20px 80px; }
+.card { background: var(--indigo); border: 2px solid var(--line); border-radius: 28px; padding: 30px; margin-bottom: 24px; }
+h1 { font-family: "Fredoka"; font-weight: 700; font-size: clamp(2.2rem, 6vw, 3.4rem); margin: 0 0 4px; line-height: 1.05; }
+h1 .fx { color: var(--orange); font-family: "Baloo 2"; font-weight: 800; }
+h2 { font-family: "Fredoka"; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; font-size: 1.3rem; margin: 0 0 6px; }
+h2 + .sub { color: var(--muted); margin: 0 0 20px; }
+h3 { font-family: "Fredoka"; font-weight: 600; margin: 0 0 6px; font-size: 1.12rem; }
+p { margin: 0 0 10px; } .muted { color: var(--muted); }
+ul { margin: 0; padding-left: 20px; } li { margin: 4px 0; }
+.grid { display: grid; gap: 16px; }
+.g2 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); }
+.g3 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }
+.g5 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr)); }
+@media (min-width: 1000px) { .g5 { grid-template-columns: repeat(5, 1fr); } }
+.tile { background: var(--panel); border-radius: 20px; padding: 18px 20px; }
+.tile.hl { border: 2px solid var(--teal); }
+.tile.bad { border: 2px solid var(--coral); }
+.tag { display: inline-block; font-family: "Fredoka"; font-weight: 600; font-size: .78rem; letter-spacing: .5px; padding: 2px 10px; border-radius: 999px; margin: 0 4px 4px 0; }
+.t-teal { background: var(--teal); color: var(--ink); } .t-coral { background: var(--coral); color: #fff; }
+.t-yellow { background: var(--yellow); color: var(--ink); } .t-violet { background: var(--violet); color: #fff; } .t-line { background: var(--line); color: #fff; }
+.kpi { font-family: "Fredoka"; font-weight: 700; font-size: 1.9rem; line-height: 1.1; }
+.scroll { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: .93rem; min-width: 860px; }
+th, td { text-align: left; padding: 10px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+thead th { font-family: "Fredoka"; font-weight: 600; color: var(--yellow); position: sticky; top: 0; background: var(--indigo); }
+td.us, th.us { background: rgba(0, 229, 200, .09); }
+th.us { color: var(--teal); }
+.y { color: var(--teal); font-weight: 800; font-size: 1.15em; } .n { color: var(--coral); font-weight: 800; } .p { color: var(--yellow); font-weight: 800; }
+.note { font-size: .85rem; color: var(--muted); }
+.ver { font-size: .72rem; font-family: "Fredoka"; padding: 1px 7px; border-radius: 999px; background: var(--teal); color: var(--ink); margin-left: 4px; vertical-align: middle; }
+.unv { font-size: .72rem; font-family: "Fredoka"; padding: 1px 7px; border-radius: 999px; background: var(--yellow); color: var(--ink); margin-left: 4px; vertical-align: middle; }
+.bar { height: 14px; border-radius: 999px; background: #3A2B78; overflow: hidden; margin: 4px 0 10px; }
+.bar i { display: block; height: 100%; border-radius: 999px; }
+.map { position: relative; aspect-ratio: 16 / 10; background: var(--panel); border-radius: 20px; overflow: hidden; }
+.map .ax { position: absolute; color: var(--muted); font-size: .8rem; font-family: "Fredoka"; }
+.map .dot { position: absolute; transform: translate(-50%, -50%); text-align: center; font-family: "Fredoka"; font-weight: 600; font-size: .82rem; white-space: nowrap; }
+.map .dot b { display: block; width: 18px; height: 18px; border-radius: 50%; margin: 0 auto 3px; border: 3px solid #fff; }
+.map .us b { width: 26px; height: 26px; background: var(--orange); box-shadow: 0 0 0 6px rgba(255, 107, 26, .25); }
+.map .line-x, .map .line-y { position: absolute; background: var(--line); }
+.map .line-x { left: 6%; right: 4%; top: 50%; height: 2px; } .map .line-y { top: 6%; bottom: 8%; left: 50%; width: 2px; }
+ol { margin: 0; padding-left: 22px; } ol li { margin: 8px 0; }
+footer { text-align: center; color: #8E80CC; font-size: .88rem; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ============ HEADER ============ -->
+  <section class="card">
+    <p class="muted" style="font-family:Fredoka;letter-spacing:2px;margin:0">MARKET RESEARCH · DECEMBER 2026</p>
+    <h1><span class="fx"><span>F</span><span>o</span><span>x</span><span>l</span><span>i</span><span>n</span><span>g</span><span>s</span></span> vs the top 5</h1>
+    <p class="muted" style="max-width:760px">Our plan for a toddler app (ages 1 to 4) covering letters, phonics, numbers, songs, stories and an optional faith corner, compared with the five biggest early-learning apps: <b style="color:#fff">Lingokids, Khan Academy Kids, ABCmouse, Kiddopia and Duolingo ABC</b>.</p>
+    <div class="tile" style="margin-top:14px">
+      <h3>How this was researched</h3>
+      <p class="note" style="margin:0">Web search was unavailable here, so facts come from each company's own website or App Store page, fetched on 8 Dec 2026. Facts marked <span class="ver">checked</span> came from those pages. Facts marked <span class="unv">to confirm</span> could not be fetched and are based on my general knowledge. Prices change often, so check the stores before you set prices. Download and rating numbers are what each company says about itself.</p>
+    </div>
+  </section>
+
+  <!-- ============ VERDICT ============ -->
+  <section class="card">
+    <h2>The short answer</h2>
+    <p class="sub">Our plan is a good fit for a gap the big apps leave. Our main weakness is how much content we have.</p>
+    <div class="grid g3">
+      <div class="tile hl"><h3 style="color:var(--teal)">Where we win</h3>
+        <ul>
+          <li><b>Truly ages 1 to 4.</b> All five competitors start at age 2 (or 3) and run to 7 or 8, so toddlers get a "preschool" app that's too hard for them.</li>
+          <li><b>Music built into learning</b> ("learn to the beat"). Competitors treat songs as a separate tab.</li>
+          <li><b>Parent's own voice</b> recordings. None of the five offer this.</li>
+          <li><b>Faith corner (Little Lights).</b> No top-5 app has one.</li>
+          <li><b>Private by design:</b> no account, no tracking, works offline.</li>
+        </ul></div>
+      <div class="tile bad"><h3 style="color:var(--coral)">Where we lose</h3>
+        <ul>
+          <li><b>Volume:</b> about 20 activities against 700 to 5,000+.</li>
+          <li><b>Brand pull:</b> Lingokids has Disney, Sonic and Blippi. Khan has a nonprofit name and is free.</li>
+          <li><b>Free competition:</b> Khan Kids and Duolingo ABC are free, high quality and ad-free.</li>
+          <li><b>Not in the app stores yet</b> (web app only), with a test voice.</li>
+        </ul></div>
+      <div class="tile"><h3 style="color:var(--yellow)">What to do</h3>
+        <ul>
+          <li>Own the <b>"first app for 1-year-olds"</b> space. Don't try to beat them on volume.</li>
+          <li>Make music the core loop: <b>every letter gets a phonics song.</b></li>
+          <li>Charge a fair <b>one-time price</b> or a low subscription, below Kiddopia and ABCmouse.</li>
+          <li>Ship to the stores with a licensed voice before adding more topics.</li>
+        </ul></div>
+    </div>
+  </section>
+
+  <!-- ============ COMPETITOR PROFILES ============ -->
+  <section class="card">
+    <h2>The top 5 at a glance</h2>
+    <p class="sub">Chosen by size and reputation in English early learning. Endless Alphabet (Originator) is a close sixth for phonics.</p>
+    <div class="grid g5">
+      <div class="tile"><span class="tag t-violet">BIGGEST</span><h3>Lingokids</h3>
+        <p class="kpi" style="color:var(--violet)">200M</p><p class="note">downloads · 4.3★ from 2M+ ratings · 20M kids a month <span class="ver">checked</span></p>
+        <p class="note">Ages 2 to 8. Games, shows, songs, podcasts. Licensed Disney Pixar, Star Wars, Sonic, Blippi, Pocoyo. No ads, kidSAFE COPPA+. Free to download, then a subscription.</p></div>
+      <div class="tile"><span class="tag t-teal">BEST RATED</span><h3>Khan Academy Kids</h3>
+        <p class="kpi" style="color:var(--teal)">4.8★</p><p class="note">134K ratings · Editors' Choice · free <span class="ver">checked</span></p>
+        <p class="note">Ages 2 to 8. 5,000+ games, books and videos. Kodi the Bear plus animal friends. Offline downloads. Stanford-designed. No ads, no subscription.</p></div>
+      <div class="tile"><span class="tag t-coral">VETERAN</span><h3>ABCmouse</h3>
+        <p class="kpi" style="color:var(--coral)">10,000+</p><p class="note">activities, full curriculum <span class="unv">to confirm</span></p>
+        <p class="note">Ages 2 to 8. Step-by-step "learning path", reading, maths, science, art. Subscription, roughly $13 a month or less yearly.</p></div>
+      <div class="tile"><span class="tag t-yellow">PLAY-LED</span><h3>Kiddopia</h3>
+        <p class="kpi" style="color:var(--yellow)">$79.99</p><p class="note">a year, or $12.99 a month · 7-day trial · 20M+ families <span class="ver">checked</span></p>
+        <p class="note">Ages 2 to 7. 1,000+ games: phonics, maths, role-play, art, music. 3 child profiles, offline, no ads, no in-app purchases.</p></div>
+      <div class="tile"><span class="tag t-line">PHONICS</span><h3>Duolingo ABC</h3>
+        <p class="kpi">700+</p><p class="note">lessons · free · Editors' Choice · works offline <span class="ver">checked</span></p>
+        <p class="note">Ages 3 to 6. Alphabet, phonics, sight words, tracing, read-along stories. No ads, no purchases. Reviewers ask for parent progress tracking.</p></div>
+    </div>
+  </section>
+
+  <!-- ============ POSITIONING MAP ============ -->
+  <section class="card">
+    <h2>Where Foxlings sits</h2>
+    <p class="sub">Who the app is for (younger to older), and how broad it is (focused to everything).</p>
+    <div class="map">
+      <div class="line-x"></div><div class="line-y"></div>
+      <span class="ax" style="left:2%;top:47%;transform:rotate(-90deg) translateX(-30%)">BREADTH</span>
+      <span class="ax" style="left:7%;bottom:2%">Youngest (1+)</span>
+      <span class="ax" style="right:4%;bottom:2%">Oldest (to 8)</span>
+      <span class="ax" style="left:52%;top:4%">Everything (huge library)</span>
+      <span class="ax" style="left:52%;bottom:2%">Focused</span>
+      <div class="dot" style="left:72%;top:18%"><b style="background:var(--violet)"></b>Lingokids</div>
+      <div class="dot" style="left:66%;top:28%"><b style="background:var(--teal)"></b>Khan Kids</div>
+      <div class="dot" style="left:80%;top:30%"><b style="background:var(--coral)"></b>ABCmouse</div>
+      <div class="dot" style="left:62%;top:40%"><b style="background:var(--yellow)"></b>Kiddopia</div>
+      <div class="dot" style="left:64%;top:76%"><b style="background:#fff"></b>Duolingo ABC</div>
+      <div class="dot us" style="left:22%;top:62%"><b></b>Foxlings</div>
+      <div class="dot" style="left:22%;top:22%;color:var(--muted);font-weight:500"><b style="background:transparent;border-style:dashed;border-color:var(--muted)"></b>Empty space:<br>broad + under 2</div>
+    </div>
+    <p class="note" style="margin-top:10px">This shows positioning by judgement, not measured data. The whole left half of the map is empty: no top app is designed first for 1- and 2-year-olds.</p>
+  </section>
+
+  <!-- ============ FEATURE MATRIX ============ -->
+  <section class="card">
+    <h2>Feature by feature</h2>
+    <p class="sub"><span class="y">✔</span> yes &nbsp; <span class="p">◐</span> partly &nbsp; <span class="n">○</span> no &nbsp;·&nbsp; Foxlings shows what's built today, then what's planned.</p>
+    <div class="scroll">
+    <table>
+      <thead><tr><th>Feature</th><th class="us">Foxlings</th><th>Lingokids</th><th>Khan Kids</th><th>ABCmouse</th><th>Kiddopia</th><th>Duolingo ABC</th></tr></thead>
+      <tbody>
+        <tr><td>Designed for ages 1 to 2</td><td class="us"><span class="y">✔</span> core audience</td><td><span class="n">○</span> 2+</td><td><span class="n">○</span> 2+</td><td><span class="n">○</span> 2+</td><td><span class="n">○</span> 2+</td><td><span class="n">○</span> 3+</td></tr>
+        <tr><td>Letters and phonics</td><td class="us"><span class="y">✔</span> tracing, find, match, puzzle, balloons</td><td><span class="y">✔</span></td><td><span class="y">✔</span></td><td><span class="y">✔</span></td><td><span class="y">✔</span></td><td><span class="y">✔</span> strongest</td></tr>
+        <tr><td>Numbers and counting</td><td class="us"><span class="y">✔</span> count, how many, big/small</td><td><span class="y">✔</span></td><td><span class="y">✔</span></td><td><span class="y">✔</span></td><td><span class="y">✔</span></td><td><span class="n">○</span></td></tr>
+        <tr><td>Phonics songs and rhythm</td><td class="us"><span class="p">◐</span> instruments and 1 song now; a song per letter planned</td><td><span class="y">✔</span> sing-alongs</td><td><span class="p">◐</span> Super Simple Songs videos</td><td><span class="y">✔</span> songs</td><td><span class="p">◐</span> music games</td><td><span class="n">○</span></td></tr>
+        <tr><td>Read-along stories</td><td class="us"><span class="p">◐</span> 4 Bible stories; Story Beats planned</td><td><span class="y">✔</span></td><td><span class="y">✔</span> large library</td><td><span class="y">✔</span></td><td><span class="p">◐</span></td><td><span class="y">✔</span></td></tr>
+        <tr><td>Feelings and kindness</td><td class="us"><span class="y">✔</span> feelings, breathing</td><td><span class="y">✔</span></td><td><span class="y">✔</span></td><td><span class="p">◐</span></td><td><span class="y">✔</span> role-play</td><td><span class="n">○</span></td></tr>
+        <tr><td>Faith content (prayers, Bible stories)</td><td class="us"><span class="y">✔</span> Little Lights, optional</td><td><span class="n">○</span></td><td><span class="n">○</span></td><td><span class="n">○</span></td><td><span class="n">○</span></td><td><span class="n">○</span></td></tr>
+        <tr><td>Parent's own voice</td><td class="us"><span class="y">✔</span> record any line</td><td><span class="n">○</span></td><td><span class="n">○</span></td><td><span class="n">○</span></td><td><span class="n">○</span></td><td><span class="n">○</span></td></tr>
+        <tr><td>Bedtime / session wind-down</td><td class="us"><span class="y">✔</span> timer, goodbye, bedtime</td><td><span class="p">◐</span></td><td><span class="p">◐</span></td><td><span class="n">○</span></td><td><span class="p">◐</span></td><td><span class="n">○</span></td></tr>
+        <tr><td>Adaptive difficulty</td><td class="us"><span class="y">✔</span> on device</td><td><span class="y">✔</span></td><td><span class="y">✔</span></td><td><span class="y">✔</span> learning path</td><td><span class="p">◐</span></td><td><span class="y">✔</span></td></tr>
+        <tr><td>Parent progress view</td><td class="us"><span class="y">✔</span> "This week"</td><td><span class="y">✔</span></td><td><span class="y">✔</span></td><td><span class="y">✔</span></td><td><span class="p">◐</span></td><td><span class="n">○</span> users ask for it</td></tr>
+        <tr><td>Works offline</td><td class="us"><span class="y">✔</span> fully</td><td><span class="p">◐</span></td><td><span class="y">✔</span> downloads</td><td><span class="p">◐</span></td><td><span class="y">✔</span></td><td><span class="y">✔</span></td></tr>
+        <tr><td>No ads</td><td class="us"><span class="y">✔</span></td><td><span class="y">✔</span></td><td><span class="y">✔</span></td><td><span class="y">✔</span></td><td><span class="y">✔</span></td><td><span class="y">✔</span></td></tr>
+        <tr><td>No account, no tracking</td><td class="us"><span class="y">✔</span></td><td><span class="n">○</span> account</td><td><span class="n">○</span> account</td><td><span class="n">○</span> account</td><td><span class="p">◐</span></td><td><span class="p">◐</span></td></tr>
+        <tr><td>Several child profiles</td><td class="us"><span class="n">○</span> gap</td><td><span class="y">✔</span></td><td><span class="y">✔</span></td><td><span class="y">✔</span></td><td><span class="y">✔</span> up to 3</td><td><span class="p">◐</span></td></tr>
+        <tr><td>Content library size</td><td class="us"><span class="n">○</span> about 20 activities</td><td><span class="y">✔</span> very large</td><td><span class="y">✔</span> 5,000+</td><td><span class="y">✔</span> 10,000+</td><td><span class="y">✔</span> 1,000+</td><td><span class="y">✔</span> 700+</td></tr>
+        <tr><td>Famous licensed characters</td><td class="us"><span class="n">○</span> original cast</td><td><span class="y">✔</span> Disney, Sonic, Blippi</td><td><span class="n">○</span></td><td><span class="n">○</span></td><td><span class="n">○</span></td><td><span class="n">○</span></td></tr>
+        <tr><td>Other languages</td><td class="us"><span class="n">○</span> English</td><td><span class="y">✔</span> EN/ES/PT</td><td><span class="y">✔</span> EN/ES</td><td><span class="p">◐</span></td><td><span class="p">◐</span></td><td><span class="n">○</span></td></tr>
+        <tr><td>In the App Store and Google Play</td><td class="us"><span class="n">○</span> web app only</td><td><span class="y">✔</span></td><td><span class="y">✔</span></td><td><span class="y">✔</span></td><td><span class="y">✔</span></td><td><span class="y">✔</span></td></tr>
+        <tr><td>Price</td><td class="us">to decide</td><td>Subscription <span class="unv">to confirm</span></td><td>Free</td><td>About $13/mo <span class="unv">to confirm</span></td><td>$12.99/mo · $79.99/yr</td><td>Free</td></tr>
+      </tbody>
+    </table>
+    </div>
+  </section>
+
+  <!-- ============ SCORECARD ============ -->
+  <section class="card">
+    <h2>Scorecard: our plan against the market</h2>
+    <p class="sub">My judgement, 1 to 10, comparing Foxlings today with the best of the five on each point.</p>
+    <div class="grid g2">
+      <div class="tile">
+        <h3>Foxlings today</h3>
+        <p class="note">Fit for ages 1 to 2 · 9</p><div class="bar"><i style="width:90%;background:var(--teal)"></i></div>
+        <p class="note">Privacy and trust · 9</p><div class="bar"><i style="width:90%;background:var(--teal)"></i></div>
+        <p class="note">Unique features (voice, faith, music) · 8</p><div class="bar"><i style="width:80%;background:var(--teal)"></i></div>
+        <p class="note">Brand and character · 7 (new fox brand, not yet in the app)</p><div class="bar"><i style="width:70%;background:var(--yellow)"></i></div>
+        <p class="note">Content volume · 2</p><div class="bar"><i style="width:20%;background:var(--coral)"></i></div>
+        <p class="note">Ready for launch (stores, voice, profiles) · 3</p><div class="bar"><i style="width:30%;background:var(--coral)"></i></div>
+      </div>
+      <div class="tile">
+        <h3>Best of the five</h3>
+        <p class="note">Fit for ages 1 to 2 · 4</p><div class="bar"><i style="width:40%;background:var(--line)"></i></div>
+        <p class="note">Privacy and trust · 8 (Khan Kids)</p><div class="bar"><i style="width:80%;background:var(--line)"></i></div>
+        <p class="note">Unique features · 6</p><div class="bar"><i style="width:60%;background:var(--line)"></i></div>
+        <p class="note">Brand and character · 10 (Lingokids, licensed IP)</p><div class="bar"><i style="width:100%;background:var(--line)"></i></div>
+        <p class="note">Content volume · 10 (ABCmouse, Khan Kids)</p><div class="bar"><i style="width:100%;background:var(--line)"></i></div>
+        <p class="note">Ready for launch · 10</p><div class="bar"><i style="width:100%;background:var(--line)"></i></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PRICING ============ -->
+  <section class="card">
+    <h2>Pricing</h2>
+    <p class="sub">Two of the five are free. We have to give parents a clear reason to pay.</p>
+    <div class="grid g3">
+      <div class="tile"><h3>The market</h3>
+        <ul><li>Free and excellent: Khan Kids, Duolingo ABC.</li><li>Paid: $12.99 a month is the usual price (Kiddopia; ABCmouse is about the same). Yearly plans run about $60 to $80.</li><li>Parents often complain about auto-renewing subscriptions.</li></ul></div>
+      <div class="tile hl"><h3 style="color:var(--teal)">Recommended</h3>
+        <p><b>Free starter</b> (letters A to E, counting 1 to 5, one song), then:</p>
+        <ul><li><b>Foxlings Full: $19.99 one-time</b>, or</li><li><b>Foxlings Plus: $3.99/month or $29.99/year</b></li></ul>
+        <p class="note">Test both. "Pay once, no subscription" is a strong message next to $79.99/year rivals.</p></div>
+      <div class="tile"><h3>Why parents would pay</h3>
+        <ul><li>Made for their 1- or 2-year-old, not a 6-year-old.</li><li>Their own voice in the app.</li><li>No account, no data collected.</li><li>Faith corner for Christian families: no top app serves them.</li></ul></div>
+    </div>
+  </section>
+
+  <!-- ============ PLAN CHECK ============ -->
+  <section class="card">
+    <h2>Checking our plan</h2>
+    <p class="sub">Each part of the brand plan, held up against what the market shows.</p>
+    <div class="grid g2">
+      <div class="tile"><span class="tag t-teal">KEEP</span><h3>Ages 1 to 4</h3><p class="note">The clearest gap. Say it in the store title and the first screenshot: "made for 1-year-olds".</p></div>
+      <div class="tile"><span class="tag t-teal">KEEP</span><h3>One fox mascot</h3><p class="note">Khan's Kodi the Bear shows one friendly guide works. We can't compete with Lingokids' licensed stars, so Kit has to be well loved and appear on every screen.</p></div>
+      <div class="tile"><span class="tag t-teal">KEEP</span><h3>No ads, no tracking, no "wrong" sound</h3><p class="note">Every top app is ad-free now, so that alone isn't special. "No account, all data stays on the device" is special: lead with that.</p></div>
+      <div class="tile"><span class="tag t-yellow">STRENGTHEN</span><h3>"Learn to the beat"</h3><p class="note">The brand promises music, but the app has one song today. Make a short phonics song per letter (26) and a counting song per number (1 to 10). That gives a clear store story.</p></div>
+      <div class="tile"><span class="tag t-yellow">STRENGTHEN</span><h3>Story Beats</h3><p class="note">Every competitor has read-along stories. We need about 10 short, original stories that highlight each word as it's read, to be in the same game.</p></div>
+      <div class="tile"><span class="tag t-yellow">STRENGTHEN</span><h3>Little Lights faith corner</h3><p class="note">A real gap, but it splits the audience. Keep it optional and off by default, or sell it as a "Little Lights pack", so mainstream parents aren't put off.</p></div>
+      <div class="tile"><span class="tag t-coral">ADD</span><h3>Child profiles</h3><p class="note">Families with two small children expect this. Two or three local profiles, still with no account.</p></div>
+      <div class="tile"><span class="tag t-coral">ADD</span><h3>Store apps and a licensed voice</h3><p class="note">Wrap the web app for iOS and Android, and replace the test voice. Nothing else matters until we're in the stores.</p></div>
+      <div class="tile"><span class="tag t-line">RECONSIDER</span><h3>Bright neon on dark indigo</h3><p class="note">It stands out from the pastel competitors, which is good. But parents of 1-year-olds look for "calm". Keep the calm rules in the brand guide, and test the store screenshots with parents.</p></div>
+      <div class="tile"><span class="tag t-line">RECONSIDER</span><h3>Planets and space topics</h3><p class="note">These are fun but less useful for ages 1 to 2. Spend the next content effort on letters, numbers, songs and words first.</p></div>
+    </div>
+  </section>
+
+  <!-- ============ ROADMAP ============ -->
+  <section class="card">
+    <h2>Recommended next steps</h2>
+    <p class="sub">In order: ship first, then go deep on music.</p>
+    <ol>
+      <li><b>Apply the Foxlings brand to the app:</b> name, colours, Kit on home, icon set, bottom nav.</li>
+      <li><b>Licensed voice</b>, keeping parent recordings as the feature that sets us apart.</li>
+      <li><b>Phonics songs A to Z and counting songs 1 to 10</b>: the core of "learn to the beat".</li>
+      <li><b>Child profiles</b> (2 or 3, stored on the device).</li>
+      <li><b>iOS and Android release</b> with the free starter plus a one-time unlock. Check that the name "Foxlings" is free first.</li>
+      <li><b>Story Beats:</b> 10 short read-along stories.</li>
+      <li><b>Later:</b> Spanish, Little Lights extra packs, printable colouring pages of Kit.</li>
+    </ol>
+  </section>
+
+  <section class="card">
+    <h2>Sources</h2>
+    <ul class="note">
+      <li>Lingokids website, lingokids.com (ages, content, 200M downloads, 2M+ ratings, no ads) <span class="ver">checked</span></li>
+      <li>Khan Academy Kids, Apple App Store listing (4.8★, 134K ratings, free, 5,000+ activities, offline) <span class="ver">checked</span></li>
+      <li>Duolingo ABC, Apple App Store listing (free, 700+ lessons, offline, no purchases) <span class="ver">checked</span></li>
+      <li>Kiddopia website, kiddopia.com (ages 2 to 7, $12.99/mo, $79.99/yr, 7-day trial, 1,000+ games) <span class="ver">checked</span></li>
+      <li>Originator Kids website, originatorkids.com (Endless apps line-up) <span class="ver">checked</span></li>
+      <li>ABCmouse: the site and store pages could not be loaded. Figures shown are from general knowledge <span class="unv">to confirm</span></li>
+    </ul>
+  </section>
+
+  <footer>Foxlings market research · prepared 8 Dec 2026 · see also <code>foxlings-brand.html</code> and <code>BRAND-FOX.md</code></footer>
+</div>
+</body>
+</html>

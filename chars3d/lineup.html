@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Foxlings – 3D cast</title>
+<style>
+  body { margin: 0; min-height: 100vh; background: radial-gradient(circle at 50% 30%, #6b4fc4, #2a1b5e); font-family: system-ui, sans-serif; color: #fff; }
+  h1 { text-align: center; margin: 18px 0 4px; font-size: 26px; }
+  p.sub { text-align: center; margin: 0 0 12px; opacity: .75; font-size: 14px; }
+  .bar { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-bottom: 8px; }
+  .bar button { border: 0; border-radius: 99px; padding: 8px 16px; font-size: 15px; font-weight: 600; background: #ffffff22; color: #fff; cursor: pointer; }
+  .bar button.on { background: #ffd123; color: #1a1240; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; padding: 12px 18px 30px; max-width: 1200px; margin: 0 auto; }
+  .card { background: #ffffff12; border-radius: 22px; overflow: hidden; }
+  .stage { height: 260px; }
+  .name { text-align: center; padding: 6px 0 12px; font-weight: 700; }
+</style>
+</head>
+<body>
+<h1>Foxlings 3D cast</h1>
+<p class="sub">Tap a character to make it hop and dance</p>
+<div class="bar" id="bar"></div>
+<div class="grid" id="grid"></div>
+<script type="module">
+import { mount } from './kit3d.js';
+import { create, NAMES } from './cast.js';
+
+const grid = document.getElementById('grid'), bar = document.getElementById('bar');
+const stages = [];
+for (const name of Object.keys(NAMES)) {
+  const card = document.createElement('div'); card.className = 'card';
+  const stage = document.createElement('div'); stage.className = 'stage';
+  card.append(stage, Object.assign(document.createElement('div'), { className: 'name', textContent: NAMES[name] }));
+  grid.append(card);
+  try { stages.push(mount(stage, create(name), { mood: 'idle' })); }
+  catch (e) { console.error(name, e); stage.textContent = 'error: ' + e.message; }
+}
+for (const m of ['idle', 'wave', 'dance', 'cheer', 'sleep']) {
+  const b = document.createElement('button'); b.textContent = m; if (m === 'idle') b.className = 'on';
+  b.onclick = () => { bar.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); stages.forEach(s => s && s.play(m)); };
+  bar.append(b);
+}
+</script>
+</body>
+</html>

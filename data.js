@@ -1,7 +1,8 @@
 // All learning content lives here so it is easy to edit.
 // i = picture in brand/kit/items/, w = the word, f = a short spoken fact, s = sound file in sounds/.
-// Brand palette (Little Lights Brand Kit p.6). Ink text on every colour.
-const COLORS = ['#FFC93C', '#5EC8F2', '#6CC04A', '#FF7A59', '#FF8FB1', '#A98BEA', '#FFC93C', '#5EC8F2', '#6CC04A', '#FF7A59'];
+// "Backyard Buddies" pastel palette (story-guide/visual-direction-prompt.md): mint, bubblegum pink, sky blue,
+// warm orange, cream, sunshine yellow. Gentle, low contrast, never neon. Ink text on every colour.
+const COLORS = ['#FF6B1A', '#FFD123', '#00E5C8', '#FF407D', '#8A3FFC', '#FF8A3D', '#FFE14D', '#2EF0D6', '#FF6F9C', '#A574FF'];   // Foxlings palette
 const NUM_WORDS = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'];
 
 // ---------------- LEARN topics. Every topic runs Meet -> Play -> Sticker. ----------------
@@ -71,6 +72,37 @@ const LETTERS = [
   { w: 'Umbrella', e: '☂️' }, { w: 'Van', e: '🚐' }, { w: 'Watermelon', i: 'watermelon' }, { w: 'Xylophone', i: 'xylophone' }, { w: 'Yellow', i: 'banana' }, { w: 'Zebra', e: '🦓' },
 ];
 
+// How to write each capital letter, one SVG path per stroke, in school order (top to bottom, left to right).
+// Drawn on a 100 x 100 grid. Used by Trace (follow each stroke) and Letter Puzzle (strokes become pieces).
+const LETTER_STROKES = {
+  A: ['M50 10 L18 90', 'M50 10 L82 90', 'M31 62 H69'],
+  B: ['M26 10 V90', 'M26 10 H50 C76 10 76 48 50 48 H26', 'M26 48 H54 C84 48 84 90 54 90 H26'],
+  C: ['M78 26 A32 40 0 1 0 78 74'],
+  D: ['M26 10 V90', 'M26 10 H44 C88 10 88 90 44 90 H26'],
+  E: ['M30 10 V90', 'M30 10 H72', 'M30 50 H64', 'M30 90 H72'],
+  F: ['M30 10 V90', 'M30 10 H72', 'M30 50 H64'],
+  G: ['M78 26 A32 40 0 1 0 82 58', 'M56 58 H82'],
+  H: ['M26 10 V90', 'M74 10 V90', 'M26 50 H74'],
+  I: ['M50 10 V90', 'M32 10 H68', 'M32 90 H68'],
+  J: ['M66 10 V64 C66 98 24 98 24 68'],
+  K: ['M30 10 V90', 'M74 10 L30 56', 'M44 42 L76 90'],
+  L: ['M32 10 V90 H72'],
+  M: ['M20 90 V10 L50 60 L80 10 V90'],
+  N: ['M24 90 V10 L76 90 V10'],
+  O: ['M50 10 A30 40 0 0 0 50 90 A30 40 0 0 0 50 10'],
+  P: ['M28 10 V90', 'M28 10 H52 C82 10 82 54 52 54 H28'],
+  Q: ['M50 10 A30 40 0 0 0 50 90 A30 40 0 0 0 50 10', 'M58 68 L82 94'],
+  R: ['M28 10 V90', 'M28 10 H52 C82 10 82 54 52 54 H28', 'M50 54 L76 90'],
+  S: ['M75 23 C66 6 26 6 26 30 C26 52 74 46 74 70 C74 95 30 96 22 77'],
+  T: ['M20 10 H80', 'M50 10 V90'],
+  U: ['M24 10 V58 C24 98 76 98 76 58 V10'],
+  V: ['M20 10 L50 90 L80 10'],
+  W: ['M12 10 L31 90 L50 32 L69 90 L88 10'],
+  X: ['M24 10 L76 90', 'M76 10 L24 90'],
+  Y: ['M22 10 L50 50', 'M78 10 L50 50', 'M50 50 V90'],
+  Z: ['M24 10 H76 L24 90 H76'],
+};
+
 // ---------------- PLAY ----------------
 const COUNT_THINGS = [
   { i: 'apple', w: 'apples' }, { i: 'star', w: 'stars' }, { i: 'duck', w: 'ducks' }, { i: 'balloon', w: 'balloons' },
@@ -128,11 +160,11 @@ const STORIES = [
 
 // Every fixed line the app speaks (Brand Kit voice: short, warm, "we" and "let's", never "wrong").
 const LINES = {
-  hello: "Hi! I'm Pip. Let's find out together!",
+  hello: "Hi! I'm Kit the fox. Let's learn to the beat!",
   learn: "Let's learn!", play: "Let's play!", pray: "Let's talk to God.",
   tryAnother: "Let's try another!", together: "Uh-oh! Let's try that one together.",
   noah: 'Noah took the animals on the ark.',
-  snuggle: 'Time to snuggle in!', goodbye: 'Time to rest. See you tomorrow, little light!',
+  snuggle: 'Time to snuggle in!', goodbye: 'Time to rest. See you tomorrow, little fox!',
   stars: 'You got three stars! Yay!', sticker: 'You got a sticker!', meetDone: "Now let's play!",
   bigger: 'Which one is big?', smaller: 'Which one is small?',
   shapes: 'Put the shape in its home.', music: 'Tap to make music!', songTime: "Let's sing!",
@@ -143,9 +175,11 @@ const LINES = {
   pip: "Let's find out together!", ellie: "I'll never forget!", leo: 'God is with me. ROAR!',
   dovey: "Let's talk to God.", hoot: 'Gather round, little listeners.', hettie: 'Time to snuggle in!',
   dusty: "Slow and steady, I'm ready!",
+  letterGames: "Let's play with letters!", traceHow: 'Follow the dots with your finger!',
+  puzzleHow: 'Drag the pieces to make the letter!', matchLetters: 'Find the big letter and the little letter!',
 };
 const PRAISE = ['Great job!', 'Yay!', 'Wonderful!', 'You did it!', 'Hooray!'];
 
-// Pip's Sticker Book: one sticker per finished activity (collect only, never lose).
+// Kit's Sticker Book: one sticker per finished activity (collect only, never lose).
 const STICKERS = ['star', 'heart-item', 'rainbow', 'sun', 'moon', 'flower', 'balloon', 'apple', 'rocket', 'saturn', 'earth', 'bee',
   'duck', 'lion', 'cow', 'fish', 'boat', 'candle', 'strawberry', 'bell', 'drum', 'cloud', 'train', 'owl'];

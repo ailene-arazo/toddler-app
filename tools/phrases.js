@@ -15,7 +15,7 @@ LET.forEach((w, i) => add(String.fromCharCode(65 + i), 'ellie', w));
 D.PRAISE.forEach(p => add(p));
 const HOST_LINE = { pip: 'pip', ellie: 'ellie', leo: 'leo', dovey: 'dovey', hoot: 'hoot', hettie: 'hettie', dusty: 'dusty',
   snuggle: 'hettie', goodbye: 'hettie', breathe: 'dovey', in: 'dovey', out: 'dovey', pray: 'dovey',
-  planetsOrder: 'hoot', matchTwo: 'ellie', sunFirst: 'hoot', skyFact: 'hoot', shapes: 'dusty', music: 'leo', songTime: 'leo', bigger: 'leo', smaller: 'leo', noah: 'ellie' };
+  planetsOrder: 'hoot', matchTwo: 'ellie', letterGames: 'ellie', traceHow: 'ellie', puzzleHow: 'dusty', matchLetters: 'ellie', sunFirst: 'hoot', skyFact: 'hoot', shapes: 'dusty', music: 'leo', songTime: 'leo', bigger: 'leo', smaller: 'leo', noah: 'ellie' };
 Object.entries(D.LINES).forEach(([k, v]) => add(v, HOST_LINE[k] || 'pip'));
 
 // Animals (Pip meets, Ellie plays)
@@ -35,6 +35,15 @@ D.SHAPE_ITEMS.forEach(s => { add(s.w, 'dusty'); add(`Where does the ${s.w} go?`,
 D.WORD_SETS.forEach(set => set.items.forEach(i => { add(i.w); add(`Where is the ${i.w}?`, 'ellie'); add(`Yes! ${i.w}!`, 'ellie'); if (i.f) add(i.f); }));
 // Letters (Ellie)
 [...D.LETTERS, ...D.FAITH_ABC].forEach(i => add(i.w, 'ellie'));
+// Letter games (Ellie; Leo hosts the balloons, Dusty the puzzle). The letter name is spelled out so the voice says "ay", not "a".
+LET.forEach((w, i) => {
+  const L = String.fromCharCode(65 + i), item = D.LETTERS[i].w;
+  add(`Let's trace ${L}!`, 'ellie', `Let's trace ${w}!`); add(`You wrote ${L}!`, 'ellie', `You wrote ${w}!`);
+  add(`Pop the balloons with ${L}!`, 'leo', `Pop the balloons with ${w}!`);
+  add(`Let's build ${L}!`, 'dusty', `Let's build ${w}!`); add(`You built ${L}!`, 'dusty', `You built ${w}!`);
+  add(`Find the letter ${L}!`, 'ellie', `Find the letter ${w}!`); add(`Yes! ${L} is for ${item}!`, 'ellie', `Yes! ${w} is for ${item}!`);
+  add(`big ${L}`, 'ellie', `big ${w}`); add(`little ${L}`, 'ellie', `little ${w}`);
+});
 // Counting (Pip)
 D.COUNT_THINGS.forEach(t => {
   add(`How many ${t.w}?`);

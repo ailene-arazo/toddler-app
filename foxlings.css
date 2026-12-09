@@ -1,0 +1,138 @@
+/* =====================================================================================================
+   FOXLINGS look (brand/BRAND-FOX.md, brand/foxlings-brand.html). Loaded after style.css, so it wins.
+   Studio Indigo world, Fox Orange hero, soft rounded type (Fredoka), Baloo 2 for the "Foxlings" logo only,
+   Andika for the letters we teach. Calm rules: one bright colour per big area, nothing flashes.
+   ===================================================================================================== */
+@font-face { font-family: "Baloo 2"; src: url("fonts/Baloo2.ttf") format("truetype"); font-weight: 400 800; font-display: swap; }
+@font-face { font-family: "Nunito"; src: url("fonts/Nunito.ttf") format("truetype"); font-weight: 200 1000; font-display: swap; }
+:root {
+  --orange: #FF6B1A; --yellow: #FFD123; --teal: #00E5C8; --coral: #FF407D; --violet: #8A3FFC;
+  --indigo: #2A1B5E; --ink: #1A1240; --panel: #33236E; --line: #4B3A93; --cream: #FFF8EC;
+  /* old names from style.css, remapped so every older rule picks up the new palette */
+  --sun: var(--yellow); --sky: var(--teal); --meadow: var(--orange); --mint: var(--teal); --blossom: var(--coral); --lav: #A574FF;
+  --deep-meadow: #00A58F;
+}
+body { font-family: "Fredoka", system-ui, sans-serif; font-weight: 500; color: #fff;
+  background: var(--indigo) radial-gradient(rgba(255, 255, 255, .07) 1.6px, transparent 1.7px) 0 0 / 34px 34px fixed; }
+body[data-theme="pray"] { background: radial-gradient(ellipse at 50% 0%, rgba(255, 209, 35, .2), transparent 60%), #241752; }
+body[data-theme="night"] { background: radial-gradient(ellipse at 50% 100%, rgba(255, 209, 35, .16), transparent 60%), var(--ink); color: #fff; }
+body[data-theme="space"] { background: radial-gradient(circle at 20% 10%, #3A2B86 0, #23175A 55%, var(--ink) 100%); color: #fff; }
+body[data-theme="grown"] { background: var(--cream); color: var(--ink); font-family: "Nunito", "Fredoka", sans-serif; }
+button, .tapme { color: var(--ink); }
+
+/* titles: white, soft violet outline, a gentle drop */
+.title { font-family: "Fredoka", sans-serif; font-weight: 700; color: #fff; -webkit-text-stroke: 9px var(--line); text-shadow: 0 5px 0 rgba(10, 5, 30, .45); }
+body[data-theme="night"] .title, body[data-theme="space"] .title { color: #fff; }
+body[data-theme="grown"] .title { color: var(--ink); -webkit-text-stroke: 9px #fff; text-shadow: 0 4px 0 rgba(26, 18, 64, .12); }
+.ibtn { background: #fff; box-shadow: 0 6px 0 #B9AEE6; }
+.ibtn.sun { background: var(--yellow); box-shadow: 0 6px 0 #C99C00; }
+
+/* tiles: bright section colour, a darker 3D edge, white label pill */
+.tile { box-shadow: 0 8px 0 rgba(10, 5, 30, .45), inset 0 -6px 0 rgba(0, 0, 0, .12); }
+.tlab { background: #fff; color: var(--ink); }
+.tile.num, .tile.letter { color: var(--ink); }
+.card, .choice, .obj, .ans, .slot, .instr, .stk.got, .storyscene, .tracepic, .traceboard, .pboard, .scene, .qpill, .stickercard { box-shadow: 0 7px 0 rgba(10, 5, 30, .4); }
+.qpill { background: #fff; color: var(--ink); }
+.word, .bignum, .bigletter, .verse, .ref, .score, .holdhint, .starrow { color: #fff; }
+.bignum, .bigletter { text-shadow: 0 6px 0 rgba(10, 5, 30, .45); }
+.speaking { background: var(--yellow); color: var(--ink); }
+.st { color: rgba(255, 255, 255, .25); text-shadow: none; } .st.on { color: var(--yellow); text-shadow: 0 3px 0 #C99C00; }
+.tray { background: rgba(255, 255, 255, .1); }
+.stk { background: rgba(255, 255, 255, .06); border-color: var(--line); } .qmark { color: var(--line); }
+.choice.right, .slot.filled, .mcard.done .mfront { background: #D8FFF7; box-shadow: 0 6px 0 #00A58F, 0 0 0 6px var(--teal); }
+.ans.right { background: var(--teal); }
+.traceboard.traced, .pboard.done { box-shadow: 0 8px 0 #00A58F, 0 0 0 8px var(--teal); }
+.mback { background: var(--violet); }
+.ptray { background: rgba(255, 255, 255, .1); }
+.host { filter: drop-shadow(0 8px 6px rgba(10, 5, 30, .35)); }
+body[data-theme="space"] .choice, body[data-theme="space"] .card, .pbig { background: #3A2B86; }
+
+/* action buttons: Fox Orange with a deep edge; the glow is slow and soft */
+.playnow, .startbtn { background: var(--orange); color: var(--ink); box-shadow: 0 7px 0 #C24A05; }
+.playnow .ico, .startbtn .ico { fill: var(--ink); }
+.rbtn { background: var(--orange); box-shadow: 0 7px 0 #C24A05; }
+.key { box-shadow: inset 0 6px 0 rgba(255, 255, 255, .3), 0 6px 0 rgba(10, 5, 30, .45); }
+@keyframes glow { 50% { box-shadow: 0 7px 0 #C24A05, 0 0 0 12px rgba(255, 107, 26, .3); } }
+.playbig { background: var(--yellow); border-color: #fff; }
+.lgame { border-color: #fff; box-shadow: 0 6px 0 rgba(10, 5, 30, .45); }
+
+/* grown-ups: calm cream, Nunito */
+.overlay { background: rgba(10, 5, 30, .7); }
+.gatebox { background: var(--indigo); border: 2px solid var(--line); }
+.gopt { background: var(--yellow); color: var(--ink); box-shadow: 0 5px 0 #C99C00; }
+.pbtn { box-shadow: 0 5px 0 rgba(26, 18, 64, .12); font-family: "Fredoka", sans-serif; }
+.pbtn.gold { background: var(--yellow); }
+body[data-theme="night"] .pbtn { background: #fff; }
+.pnote.ok { color: #00876F; }
+.pbar { background: var(--orange); }
+
+/* ---------- the "Foxlings" wordmark (Baloo 2, one colour, letters bouncing) ---------- */
+.wordmark { font-family: "Baloo 2", "Fredoka", sans-serif; font-weight: 800; line-height: 1; letter-spacing: -.01em; margin: 0; color: var(--orange);
+  display: inline-flex; paint-order: stroke fill; -webkit-text-stroke: .14em #fff;
+  filter: drop-shadow(0 .07em 0 #C24A05) drop-shadow(0 .03em 0 var(--ink)) drop-shadow(.03em 0 0 var(--ink)) drop-shadow(-.03em 0 0 var(--ink)) drop-shadow(0 .12em .08em rgba(0, 0, 0, .3)); }
+.wordmark span { display: inline-block; }
+.wordmark span:nth-child(odd) { transform: translateY(.03em) rotate(-3deg); }
+.wordmark span:nth-child(even) { transform: translateY(-.03em) rotate(3deg); }
+.wordmark span:nth-child(-n+3) { font-size: 1.06em; }
+.tagline { font-family: "Fredoka", sans-serif; font-weight: 600; letter-spacing: 2px; font-size: clamp(.75rem, 2.2vw, 1rem); color: #fff; margin: 0; text-align: center; }
+.tagline b { color: var(--teal); margin: 0 6px; }
+
+/* ---------- home: Kit, the logo, section buttons, bottom nav ---------- */
+.foxhome { flex: 1; min-height: 0; display: flex; flex-direction: column; align-items: center; gap: clamp(8px, 1.6vh, 16px);
+  padding: clamp(10px, 2vh, 22px) 18px 0; position: relative; overflow: hidden; }
+.foxhero { display: flex; align-items: center; justify-content: center; gap: clamp(8px, 2vw, 24px); flex: 0 1 auto; min-height: 0; }
+.foxhero .kit { width: clamp(120px, min(30vw, 28vh), 260px); flex: none; animation: kitfloat 3.2s ease-in-out infinite; }
+.foxhero .brand { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.foxhero .wordmark { font-size: clamp(2.8rem, min(11vw, 10vh), 6rem); }
+@keyframes kitfloat { 50% { transform: translateY(-6px); } }
+.kit.hop { animation: hop .5s cubic-bezier(.3, 1.6, .5, 1); }
+.sections { width: min(760px, 100%); display: grid; grid-template-columns: 1fr 1fr; gap: clamp(12px, 2vh, 18px); flex: 1 1 auto; align-content: center; padding-bottom: 6px; }
+.pill { display: flex; align-items: center; gap: 14px; border: 0; border-radius: 22px; padding: 0 18px; min-height: clamp(76px, 12vh, 110px);
+  font-family: "Fredoka", sans-serif; font-weight: 700; font-size: clamp(1.15rem, 3.2vw, 1.7rem); letter-spacing: .5px; text-transform: uppercase; text-align: left; line-height: 1.1; }
+.pill:active { transform: translateY(4px) scale(.98); }
+.pill .pic { width: clamp(46px, 8vw, 62px); aspect-ratio: 1; border-radius: 14px; background: rgba(255, 255, 255, .92); display: grid; place-items: center; flex: none;
+  font-family: "Andika", "Fredoka", sans-serif; font-weight: 700; font-size: clamp(.9rem, 2.4vw, 1.25rem); color: var(--ink); line-height: 1; text-transform: none; }
+.pill .pic .ico { width: 62%; height: 62%; fill: var(--ink); color: var(--ink); }
+.p-violet { background: var(--violet); color: #fff; box-shadow: 0 7px 0 #5B23B8; }
+.p-coral { background: var(--coral); color: #fff; box-shadow: 0 7px 0 #C21F55; }
+.p-teal { background: var(--teal); color: var(--ink); box-shadow: 0 7px 0 #00A58F; }
+.p-yellow { background: var(--yellow); color: var(--ink); box-shadow: 0 7px 0 #C99C00; }
+.p-light { background: #3A2885; color: var(--yellow); box-shadow: 0 7px 0 var(--ink); border: 2px solid rgba(255, 209, 35, .5); }
+.p-light .pic { background: rgba(255, 209, 35, .18); } .p-light .pic .ico { fill: var(--yellow); }
+.tabbar { width: min(760px, calc(100% - 24px)); display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 4px auto 12px; padding: 7px;
+  background: var(--panel); border: 2px solid var(--line); border-radius: 24px; flex: none; }
+.tab { border: 0; background: none; border-radius: 16px; padding: 8px 4px 6px; display: flex; flex-direction: column; align-items: center; gap: 2px;
+  font-family: "Fredoka", sans-serif; font-weight: 600; font-size: clamp(.75rem, 2vw, .95rem); letter-spacing: .5px; color: #B7AAE8; min-height: 64px; }
+.tab .ico { width: 34px; height: 34px; fill: #B7AAE8; color: #B7AAE8; }
+.tab.on { background: var(--line); color: #fff; } .tab.on .ico { fill: var(--yellow); color: var(--yellow); }
+.tab.holding { background: var(--yellow); color: var(--ink); transform: scale(1.06); transition: transform 3s linear, background .2s; }
+.tab.holding .ico { fill: var(--ink); }
+.doodle { position: absolute; font-family: "Fredoka", sans-serif; font-weight: 600; color: rgba(255, 255, 255, .12); pointer-events: none; font-size: clamp(1rem, 3vw, 1.6rem); }
+
+/* ---------- start screen ---------- */
+.foxstart { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: clamp(12px, 3vh, 28px); padding: 20px; position: relative; overflow: hidden; }
+.foxstart .kit { width: clamp(150px, min(42vw, 36vh), 320px); animation: kitfloat 3.2s ease-in-out infinite; }
+.foxstart .wordmark { font-size: clamp(3rem, min(13vw, 11vh), 6.6rem); }
+.foxstart .startbtn { position: static; transform: none; border-color: #fff; }
+.foxstart .startbtn:active { transform: scale(.95); }
+@media (orientation: landscape) and (max-height: 600px) {
+  .foxhero .kit { width: min(22vh, 160px); } .foxhero .wordmark { font-size: min(11vh, 4rem); } .foxhero .tagline { display: none; }
+  .pill { min-height: 56px; } .tab { min-height: 50px; } .tab .ico { width: 26px; height: 26px; }
+  .foxstart .kit { width: min(34vh, 200px); }
+}
+@media (max-width: 520px) { .sections { grid-template-columns: 1fr; } .pill { min-height: 64px; } }
+@media (prefers-reduced-motion: reduce) { .foxhero .kit, .foxstart .kit { animation: none; } }
+
+/* Little Lights (faith corner) and bedtime: calm. Section colours are muted into the indigo, with a soft gold edge. */
+body[data-theme="pray"] .tile, body[data-theme="night"] .tile { background: color-mix(in srgb, var(--c) 30%, #2A1B5E);
+  box-shadow: 0 8px 0 rgba(10, 5, 30, .45), inset 0 0 0 2px rgba(255, 209, 35, .35); }
+body[data-theme="pray"] .tile.letter, body[data-theme="pray"] .tile.num { color: #FFE680; }
+body[data-theme="pray"] .title { -webkit-text-stroke-color: #5A4A1F; color: #FFE680; }
+@media (max-width: 520px) { .foxhero .tagline { font-size: .62rem; letter-spacing: 1px; white-space: nowrap; } .foxhero .tagline b { margin: 0 3px; } }
+
+/* 3D Kit (chars3d/): same box as the flat SVG it replaces; the 3D fox bobs on its own, so no CSS float */
+.buddy3d { position: relative; }
+.tile .buddy3d.tart { height: auto; }
+.buddy3d .flat { width: 100%; height: 100%; display: block; }
+.buddy3d.live3d { animation: none; }
+.buddy3d.live3d canvas { position: absolute; inset: -6% -10% 0; width: 120% !important; height: 106% !important; }

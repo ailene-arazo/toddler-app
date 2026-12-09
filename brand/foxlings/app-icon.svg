@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" role="img" aria-label="Foxlings app icon">
+<defs>
+  <linearGradient id="fur" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF8A3A"/><stop offset="1" stop-color="#E85A06"/></linearGradient>
+  <filter id="sticker" x="-15%" y="-15%" width="130%" height="130%">
+    <feMorphology in="SourceAlpha" operator="dilate" radius="7" result="w"/>
+    <feGaussianBlur in="w" stdDeviation="1"/><feComponentTransfer result="ws"><feFuncA type="linear" slope="3"/></feComponentTransfer>
+    <feFlood flood-color="#ffffff"/><feComposite in2="ws" operator="in" result="white"/>
+    <feMerge><feMergeNode in="white"/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+
+  <radialGradient id="bg" cx="50%" cy="38%" r="75%"><stop offset="0" stop-color="#6B3FE0"/><stop offset=".6" stop-color="#4A27B0"/><stop offset="1" stop-color="#2E1878"/></radialGradient>
+  <clipPath id="sq"><rect width="1024" height="1024" rx="230"/></clipPath>
+</defs>
+<g clip-path="url(#sq)">
+  <rect width="1024" height="1024" fill="url(#bg)"/>
+  <path transform="translate(290 70) scale(2.8)" fill="#fff" d="M10 0 C11 7 13 9 20 10 C13 11 11 13 10 20 C9 13 7 11 0 10 C7 9 9 7 10 0Z"/><path transform="translate(840 110) scale(2.9)" fill="#fff" d="M10 0 C11 7 13 9 20 10 C13 11 11 13 10 20 C9 13 7 11 0 10 C7 9 9 7 10 0Z"/><path transform="translate(70 620) scale(2.1)" fill="#fff" d="M10 0 C11 7 13 9 20 10 C13 11 11 13 10 20 C9 13 7 11 0 10 C7 9 9 7 10 0Z"/>
+  <circle cx="150" cy="150" r="9" fill="#FFD9A0"/><circle cx="590" cy="60" r="9" fill="#FFD9A0"/><circle cx="930" cy="380" r="9" fill="#9EC8FF"/>
+  <g transform="translate(55 260) scale(3.0)" fill="#FF4F8B"><ellipse cx="10" cy="34" rx="10" ry="8" transform="rotate(-20 10 34)"/><rect x="16" y="2" width="5" height="32" rx="2.5"/><path d="M19 2 C28 6 34 12 32 24 C30 16 26 12 19 12 Z"/></g><g transform="translate(650 55) scale(2.75)" fill="#2BD6C3"><ellipse cx="10" cy="34" rx="10" ry="8" transform="rotate(-20 10 34)"/><rect x="16" y="2" width="5" height="32" rx="2.5"/><path d="M19 2 C28 6 34 12 32 24 C30 16 26 12 19 12 Z"/></g><g transform="translate(870 210) scale(2.75)" fill="#FFD123"><ellipse cx="10" cy="34" rx="10" ry="8" transform="rotate(-20 10 34)"/><rect x="16" y="2" width="5" height="32" rx="2.5"/><path d="M19 2 C28 6 34 12 32 24 C30 16 26 12 19 12 Z"/></g>
+  <g transform="translate(83 128) scale(3.3)"><g filter="url(#sticker)"><g stroke="#2A1430" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+  <!-- tail -->
+  <path d="M168 252 C214 256 242 228 240 188 C239 178 233 170 226 166 C224 196 208 214 176 222 Z" fill="url(#fur)"/>
+  <path d="M240 188 C239 178 233 170 226 166 C225 178 222 188 217 197 L224 193 L225 203 L232 194 L238 200 C240 196 240 192 240 188 Z" fill="#FFF6EA"/>
+  <!-- body -->
+  <path d="M78 266 C74 226 96 202 130 202 C164 202 186 226 182 266 Z" fill="url(#fur)"/>
+  <path d="M104 266 C104 234 114 216 130 216 C146 216 156 234 156 266 Z" fill="#FFE6C4"/>
+  <!-- ears -->
+  <path d="M58 122 C44 86 40 50 46 20 C48 11 56 9 63 14 C86 32 106 56 118 86 Z" fill="url(#fur)"/><path d="M66 104 C58 80 55 56 57 34 C74 48 90 66 100 86 Z" fill="#FFE6C4" stroke="none"/>
+  <path d="M 202 122 C 216 86 220 50 214 20 C 212 11 204 9 197 14 C 174 32 154 56 142 86 Z" fill="url(#fur)"/><path d="M 194 104 C 202 80 205 56 203 34 C 186 48 170 66 160 86 Z" fill="#FFE6C4" stroke="none"/>
+  <!-- head -->
+  <path d="M130 70 C182 70 212 96 216 134 C218 150 226 158 222 168 C208 194 176 206 130 206 C84 206 52 194 38 168 C34 158 42 150 44 134 C48 96 78 70 130 70 Z" fill="url(#fur)"/>
+  <path d="M39 170 C52 154 80 150 100 156 C114 160 120 158 130 158 C140 158 146 160 160 156 C180 150 208 154 221 170 C206 196 174 206 130 206 C86 206 54 196 39 170 Z" fill="#FFE6C4" stroke="none"/>
+  <path d="M130 70 C182 70 212 96 216 134 C218 150 226 158 222 168 C208 194 176 206 130 206 C84 206 52 194 38 168 C34 158 42 150 44 134 C48 96 78 70 130 70 Z" fill="none"/>
+  <!-- face -->
+  <path d="M84 146 Q98 130 112 146 M148 146 Q162 130 176 146" fill="none" stroke-width="7"/>
+  <path d="M120 157 Q130 152 140 157 Q138 167 130 169 Q122 167 120 157 Z" fill="#2A1430"/>
+  <path d="M130 169 L130 174" fill="none" stroke-width="3.5"/>
+  <path d="M109 174 Q130 170 151 174 Q149 199 130 199 Q111 199 109 174 Z" fill="#6E1F2E"/>
+  <path d="M117 191 Q130 181 143 191 Q138 199 130 199 Q122 199 117 191 Z" fill="#FF7A93" stroke="none"/>
+  <!-- headphones: band, inner strap, cups with pink pads -->
+  <path d="M40 136 C34 72 74 40 130 40 C186 40 226 72 220 136" fill="none" stroke-width="19"/>
+  <path d="M40 136 C34 72 74 40 130 40 C186 40 226 72 220 136" fill="none" stroke="#2BD6C3" stroke-width="12"/>
+  <path d="M90 78 C98 64 112 59 130 59 C148 59 162 64 170 78" fill="none" stroke-width="14"/>
+  <path d="M90 78 C98 64 112 59 130 59 C148 59 162 64 170 78" fill="none" stroke="#2BD6C3" stroke-width="7"/>
+  <rect x="20" y="112" width="42" height="70" rx="21" fill="#2BD6C3"/>
+  <rect x="44" y="119" width="19" height="56" rx="9.5" fill="#FF4F8B"/>
+  <rect x="198" y="112" width="42" height="70" rx="21" fill="#2BD6C3"/>
+  <rect x="197" y="119" width="19" height="56" rx="9.5" fill="#FF4F8B"/>
+  <path d="M28 128 Q31 121 38 119" fill="none" stroke="#fff" stroke-width="4" opacity=".7"/>
+</g></g></g>
+  <path transform="translate(40 640) scale(1.3)" fill="#FFD123" stroke="#2A1430" stroke-width="5" stroke-linejoin="round" d="M50 4 C55 4 57 30 64 34 C71 38 96 34 97 40 C98 46 76 58 74 66 C72 74 84 96 79 99 C74 102 56 84 50 84 C44 84 26 102 21 99 C16 96 28 74 26 66 C24 58 2 46 3 40 C4 34 29 38 36 34 C43 30 45 4 50 4 Z"/>
+</g>
+</svg>

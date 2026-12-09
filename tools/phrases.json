@@ -205,9 +205,9 @@
   "text": "Hooray!"
  },
  {
-  "key": "Hi! I'm Pip. Let's find out together!",
+  "key": "Hi! I'm Kit the fox. Let's learn to the beat!",
   "voice": "pip",
-  "text": "Hi! I'm Pip. Let's find out together!"
+  "text": "Hi! I'm Kit the fox. Let's learn to the beat!"
  },
  {
   "key": "Let's learn!",
@@ -245,9 +245,9 @@
   "text": "Time to snuggle in!"
  },
  {
-  "key": "Time to rest. See you tomorrow, little light!",
+  "key": "Time to rest. See you tomorrow, little fox!",
   "voice": "hettie",
-  "text": "Time to rest. See you tomorrow, little light!"
+  "text": "Time to rest. See you tomorrow, little fox!"
  },
  {
   "key": "You got three stars! Yay!",
@@ -348,6 +348,26 @@
   "key": "Slow and steady, I'm ready!",
   "voice": "dusty",
   "text": "Slow and steady, I'm ready!"
+ },
+ {
+  "key": "Let's play with letters!",
+  "voice": "ellie",
+  "text": "Let's play with letters!"
+ },
+ {
+  "key": "Follow the dots with your finger!",
+  "voice": "ellie",
+  "text": "Follow the dots with your finger!"
+ },
+ {
+  "key": "Drag the pieces to make the letter!",
+  "voice": "dusty",
+  "text": "Drag the pieces to make the letter!"
+ },
+ {
+  "key": "Find the big letter and the little letter!",
+  "voice": "ellie",
+  "text": "Find the big letter and the little letter!"
  },
  {
   "key": "cow",
@@ -2063,6 +2083,1176 @@
   "key": "Zacchaeus",
   "voice": "ellie",
   "text": "Zacchaeus"
+ },
+ {
+  "key": "Let's trace A!",
+  "voice": "ellie",
+  "text": "Let's trace ay!"
+ },
+ {
+  "key": "You wrote A!",
+  "voice": "ellie",
+  "text": "You wrote ay!"
+ },
+ {
+  "key": "Pop the balloons with A!",
+  "voice": "leo",
+  "text": "Pop the balloons with ay!"
+ },
+ {
+  "key": "Let's build A!",
+  "voice": "dusty",
+  "text": "Let's build ay!"
+ },
+ {
+  "key": "You built A!",
+  "voice": "dusty",
+  "text": "You built ay!"
+ },
+ {
+  "key": "Find the letter A!",
+  "voice": "ellie",
+  "text": "Find the letter ay!"
+ },
+ {
+  "key": "Yes! A is for Apple!",
+  "voice": "ellie",
+  "text": "Yes! ay is for Apple!"
+ },
+ {
+  "key": "big A",
+  "voice": "ellie",
+  "text": "big ay"
+ },
+ {
+  "key": "little A",
+  "voice": "ellie",
+  "text": "little ay"
+ },
+ {
+  "key": "Let's trace B!",
+  "voice": "ellie",
+  "text": "Let's trace bee!"
+ },
+ {
+  "key": "You wrote B!",
+  "voice": "ellie",
+  "text": "You wrote bee!"
+ },
+ {
+  "key": "Pop the balloons with B!",
+  "voice": "leo",
+  "text": "Pop the balloons with bee!"
+ },
+ {
+  "key": "Let's build B!",
+  "voice": "dusty",
+  "text": "Let's build bee!"
+ },
+ {
+  "key": "You built B!",
+  "voice": "dusty",
+  "text": "You built bee!"
+ },
+ {
+  "key": "Find the letter B!",
+  "voice": "ellie",
+  "text": "Find the letter bee!"
+ },
+ {
+  "key": "Yes! B is for Ball!",
+  "voice": "ellie",
+  "text": "Yes! bee is for Ball!"
+ },
+ {
+  "key": "big B",
+  "voice": "ellie",
+  "text": "big bee"
+ },
+ {
+  "key": "little B",
+  "voice": "ellie",
+  "text": "little bee"
+ },
+ {
+  "key": "Let's trace C!",
+  "voice": "ellie",
+  "text": "Let's trace see!"
+ },
+ {
+  "key": "You wrote C!",
+  "voice": "ellie",
+  "text": "You wrote see!"
+ },
+ {
+  "key": "Pop the balloons with C!",
+  "voice": "leo",
+  "text": "Pop the balloons with see!"
+ },
+ {
+  "key": "Let's build C!",
+  "voice": "dusty",
+  "text": "Let's build see!"
+ },
+ {
+  "key": "You built C!",
+  "voice": "dusty",
+  "text": "You built see!"
+ },
+ {
+  "key": "Find the letter C!",
+  "voice": "ellie",
+  "text": "Find the letter see!"
+ },
+ {
+  "key": "Yes! C is for Cat!",
+  "voice": "ellie",
+  "text": "Yes! see is for Cat!"
+ },
+ {
+  "key": "big C",
+  "voice": "ellie",
+  "text": "big see"
+ },
+ {
+  "key": "little C",
+  "voice": "ellie",
+  "text": "little see"
+ },
+ {
+  "key": "Let's trace D!",
+  "voice": "ellie",
+  "text": "Let's trace dee!"
+ },
+ {
+  "key": "You wrote D!",
+  "voice": "ellie",
+  "text": "You wrote dee!"
+ },
+ {
+  "key": "Pop the balloons with D!",
+  "voice": "leo",
+  "text": "Pop the balloons with dee!"
+ },
+ {
+  "key": "Let's build D!",
+  "voice": "dusty",
+  "text": "Let's build dee!"
+ },
+ {
+  "key": "You built D!",
+  "voice": "dusty",
+  "text": "You built dee!"
+ },
+ {
+  "key": "Find the letter D!",
+  "voice": "ellie",
+  "text": "Find the letter dee!"
+ },
+ {
+  "key": "Yes! D is for Dog!",
+  "voice": "ellie",
+  "text": "Yes! dee is for Dog!"
+ },
+ {
+  "key": "big D",
+  "voice": "ellie",
+  "text": "big dee"
+ },
+ {
+  "key": "little D",
+  "voice": "ellie",
+  "text": "little dee"
+ },
+ {
+  "key": "Let's trace E!",
+  "voice": "ellie",
+  "text": "Let's trace ee!"
+ },
+ {
+  "key": "You wrote E!",
+  "voice": "ellie",
+  "text": "You wrote ee!"
+ },
+ {
+  "key": "Pop the balloons with E!",
+  "voice": "leo",
+  "text": "Pop the balloons with ee!"
+ },
+ {
+  "key": "Let's build E!",
+  "voice": "dusty",
+  "text": "Let's build ee!"
+ },
+ {
+  "key": "You built E!",
+  "voice": "dusty",
+  "text": "You built ee!"
+ },
+ {
+  "key": "Find the letter E!",
+  "voice": "ellie",
+  "text": "Find the letter ee!"
+ },
+ {
+  "key": "Yes! E is for Elephant!",
+  "voice": "ellie",
+  "text": "Yes! ee is for Elephant!"
+ },
+ {
+  "key": "big E",
+  "voice": "ellie",
+  "text": "big ee"
+ },
+ {
+  "key": "little E",
+  "voice": "ellie",
+  "text": "little ee"
+ },
+ {
+  "key": "Let's trace F!",
+  "voice": "ellie",
+  "text": "Let's trace eff!"
+ },
+ {
+  "key": "You wrote F!",
+  "voice": "ellie",
+  "text": "You wrote eff!"
+ },
+ {
+  "key": "Pop the balloons with F!",
+  "voice": "leo",
+  "text": "Pop the balloons with eff!"
+ },
+ {
+  "key": "Let's build F!",
+  "voice": "dusty",
+  "text": "Let's build eff!"
+ },
+ {
+  "key": "You built F!",
+  "voice": "dusty",
+  "text": "You built eff!"
+ },
+ {
+  "key": "Find the letter F!",
+  "voice": "ellie",
+  "text": "Find the letter eff!"
+ },
+ {
+  "key": "Yes! F is for Fish!",
+  "voice": "ellie",
+  "text": "Yes! eff is for Fish!"
+ },
+ {
+  "key": "big F",
+  "voice": "ellie",
+  "text": "big eff"
+ },
+ {
+  "key": "little F",
+  "voice": "ellie",
+  "text": "little eff"
+ },
+ {
+  "key": "Let's trace G!",
+  "voice": "ellie",
+  "text": "Let's trace gee!"
+ },
+ {
+  "key": "You wrote G!",
+  "voice": "ellie",
+  "text": "You wrote gee!"
+ },
+ {
+  "key": "Pop the balloons with G!",
+  "voice": "leo",
+  "text": "Pop the balloons with gee!"
+ },
+ {
+  "key": "Let's build G!",
+  "voice": "dusty",
+  "text": "Let's build gee!"
+ },
+ {
+  "key": "You built G!",
+  "voice": "dusty",
+  "text": "You built gee!"
+ },
+ {
+  "key": "Find the letter G!",
+  "voice": "ellie",
+  "text": "Find the letter gee!"
+ },
+ {
+  "key": "Yes! G is for Grapes!",
+  "voice": "ellie",
+  "text": "Yes! gee is for Grapes!"
+ },
+ {
+  "key": "big G",
+  "voice": "ellie",
+  "text": "big gee"
+ },
+ {
+  "key": "little G",
+  "voice": "ellie",
+  "text": "little gee"
+ },
+ {
+  "key": "Let's trace H!",
+  "voice": "ellie",
+  "text": "Let's trace aitch!"
+ },
+ {
+  "key": "You wrote H!",
+  "voice": "ellie",
+  "text": "You wrote aitch!"
+ },
+ {
+  "key": "Pop the balloons with H!",
+  "voice": "leo",
+  "text": "Pop the balloons with aitch!"
+ },
+ {
+  "key": "Let's build H!",
+  "voice": "dusty",
+  "text": "Let's build aitch!"
+ },
+ {
+  "key": "You built H!",
+  "voice": "dusty",
+  "text": "You built aitch!"
+ },
+ {
+  "key": "Find the letter H!",
+  "voice": "ellie",
+  "text": "Find the letter aitch!"
+ },
+ {
+  "key": "Yes! H is for Horse!",
+  "voice": "ellie",
+  "text": "Yes! aitch is for Horse!"
+ },
+ {
+  "key": "big H",
+  "voice": "ellie",
+  "text": "big aitch"
+ },
+ {
+  "key": "little H",
+  "voice": "ellie",
+  "text": "little aitch"
+ },
+ {
+  "key": "Let's trace I!",
+  "voice": "ellie",
+  "text": "Let's trace eye!"
+ },
+ {
+  "key": "You wrote I!",
+  "voice": "ellie",
+  "text": "You wrote eye!"
+ },
+ {
+  "key": "Pop the balloons with I!",
+  "voice": "leo",
+  "text": "Pop the balloons with eye!"
+ },
+ {
+  "key": "Let's build I!",
+  "voice": "dusty",
+  "text": "Let's build eye!"
+ },
+ {
+  "key": "You built I!",
+  "voice": "dusty",
+  "text": "You built eye!"
+ },
+ {
+  "key": "Find the letter I!",
+  "voice": "ellie",
+  "text": "Find the letter eye!"
+ },
+ {
+  "key": "Yes! I is for Ice cream!",
+  "voice": "ellie",
+  "text": "Yes! eye is for Ice cream!"
+ },
+ {
+  "key": "big I",
+  "voice": "ellie",
+  "text": "big eye"
+ },
+ {
+  "key": "little I",
+  "voice": "ellie",
+  "text": "little eye"
+ },
+ {
+  "key": "Let's trace J!",
+  "voice": "ellie",
+  "text": "Let's trace jay!"
+ },
+ {
+  "key": "You wrote J!",
+  "voice": "ellie",
+  "text": "You wrote jay!"
+ },
+ {
+  "key": "Pop the balloons with J!",
+  "voice": "leo",
+  "text": "Pop the balloons with jay!"
+ },
+ {
+  "key": "Let's build J!",
+  "voice": "dusty",
+  "text": "Let's build jay!"
+ },
+ {
+  "key": "You built J!",
+  "voice": "dusty",
+  "text": "You built jay!"
+ },
+ {
+  "key": "Find the letter J!",
+  "voice": "ellie",
+  "text": "Find the letter jay!"
+ },
+ {
+  "key": "Yes! J is for Juice!",
+  "voice": "ellie",
+  "text": "Yes! jay is for Juice!"
+ },
+ {
+  "key": "big J",
+  "voice": "ellie",
+  "text": "big jay"
+ },
+ {
+  "key": "little J",
+  "voice": "ellie",
+  "text": "little jay"
+ },
+ {
+  "key": "Let's trace K!",
+  "voice": "ellie",
+  "text": "Let's trace kay!"
+ },
+ {
+  "key": "You wrote K!",
+  "voice": "ellie",
+  "text": "You wrote kay!"
+ },
+ {
+  "key": "Pop the balloons with K!",
+  "voice": "leo",
+  "text": "Pop the balloons with kay!"
+ },
+ {
+  "key": "Let's build K!",
+  "voice": "dusty",
+  "text": "Let's build kay!"
+ },
+ {
+  "key": "You built K!",
+  "voice": "dusty",
+  "text": "You built kay!"
+ },
+ {
+  "key": "Find the letter K!",
+  "voice": "ellie",
+  "text": "Find the letter kay!"
+ },
+ {
+  "key": "Yes! K is for Kite!",
+  "voice": "ellie",
+  "text": "Yes! kay is for Kite!"
+ },
+ {
+  "key": "big K",
+  "voice": "ellie",
+  "text": "big kay"
+ },
+ {
+  "key": "little K",
+  "voice": "ellie",
+  "text": "little kay"
+ },
+ {
+  "key": "Let's trace L!",
+  "voice": "ellie",
+  "text": "Let's trace ell!"
+ },
+ {
+  "key": "You wrote L!",
+  "voice": "ellie",
+  "text": "You wrote ell!"
+ },
+ {
+  "key": "Pop the balloons with L!",
+  "voice": "leo",
+  "text": "Pop the balloons with ell!"
+ },
+ {
+  "key": "Let's build L!",
+  "voice": "dusty",
+  "text": "Let's build ell!"
+ },
+ {
+  "key": "You built L!",
+  "voice": "dusty",
+  "text": "You built ell!"
+ },
+ {
+  "key": "Find the letter L!",
+  "voice": "ellie",
+  "text": "Find the letter ell!"
+ },
+ {
+  "key": "Yes! L is for Lion!",
+  "voice": "ellie",
+  "text": "Yes! ell is for Lion!"
+ },
+ {
+  "key": "big L",
+  "voice": "ellie",
+  "text": "big ell"
+ },
+ {
+  "key": "little L",
+  "voice": "ellie",
+  "text": "little ell"
+ },
+ {
+  "key": "Let's trace M!",
+  "voice": "ellie",
+  "text": "Let's trace em!"
+ },
+ {
+  "key": "You wrote M!",
+  "voice": "ellie",
+  "text": "You wrote em!"
+ },
+ {
+  "key": "Pop the balloons with M!",
+  "voice": "leo",
+  "text": "Pop the balloons with em!"
+ },
+ {
+  "key": "Let's build M!",
+  "voice": "dusty",
+  "text": "Let's build em!"
+ },
+ {
+  "key": "You built M!",
+  "voice": "dusty",
+  "text": "You built em!"
+ },
+ {
+  "key": "Find the letter M!",
+  "voice": "ellie",
+  "text": "Find the letter em!"
+ },
+ {
+  "key": "Yes! M is for Moon!",
+  "voice": "ellie",
+  "text": "Yes! em is for Moon!"
+ },
+ {
+  "key": "big M",
+  "voice": "ellie",
+  "text": "big em"
+ },
+ {
+  "key": "little M",
+  "voice": "ellie",
+  "text": "little em"
+ },
+ {
+  "key": "Let's trace N!",
+  "voice": "ellie",
+  "text": "Let's trace en!"
+ },
+ {
+  "key": "You wrote N!",
+  "voice": "ellie",
+  "text": "You wrote en!"
+ },
+ {
+  "key": "Pop the balloons with N!",
+  "voice": "leo",
+  "text": "Pop the balloons with en!"
+ },
+ {
+  "key": "Let's build N!",
+  "voice": "dusty",
+  "text": "Let's build en!"
+ },
+ {
+  "key": "You built N!",
+  "voice": "dusty",
+  "text": "You built en!"
+ },
+ {
+  "key": "Find the letter N!",
+  "voice": "ellie",
+  "text": "Find the letter en!"
+ },
+ {
+  "key": "Yes! N is for Nose!",
+  "voice": "ellie",
+  "text": "Yes! en is for Nose!"
+ },
+ {
+  "key": "big N",
+  "voice": "ellie",
+  "text": "big en"
+ },
+ {
+  "key": "little N",
+  "voice": "ellie",
+  "text": "little en"
+ },
+ {
+  "key": "Let's trace O!",
+  "voice": "ellie",
+  "text": "Let's trace oh!"
+ },
+ {
+  "key": "You wrote O!",
+  "voice": "ellie",
+  "text": "You wrote oh!"
+ },
+ {
+  "key": "Pop the balloons with O!",
+  "voice": "leo",
+  "text": "Pop the balloons with oh!"
+ },
+ {
+  "key": "Let's build O!",
+  "voice": "dusty",
+  "text": "Let's build oh!"
+ },
+ {
+  "key": "You built O!",
+  "voice": "dusty",
+  "text": "You built oh!"
+ },
+ {
+  "key": "Find the letter O!",
+  "voice": "ellie",
+  "text": "Find the letter oh!"
+ },
+ {
+  "key": "Yes! O is for Orange!",
+  "voice": "ellie",
+  "text": "Yes! oh is for Orange!"
+ },
+ {
+  "key": "big O",
+  "voice": "ellie",
+  "text": "big oh"
+ },
+ {
+  "key": "little O",
+  "voice": "ellie",
+  "text": "little oh"
+ },
+ {
+  "key": "Let's trace P!",
+  "voice": "ellie",
+  "text": "Let's trace pee!"
+ },
+ {
+  "key": "You wrote P!",
+  "voice": "ellie",
+  "text": "You wrote pee!"
+ },
+ {
+  "key": "Pop the balloons with P!",
+  "voice": "leo",
+  "text": "Pop the balloons with pee!"
+ },
+ {
+  "key": "Let's build P!",
+  "voice": "dusty",
+  "text": "Let's build pee!"
+ },
+ {
+  "key": "You built P!",
+  "voice": "dusty",
+  "text": "You built pee!"
+ },
+ {
+  "key": "Find the letter P!",
+  "voice": "ellie",
+  "text": "Find the letter pee!"
+ },
+ {
+  "key": "Yes! P is for Pig!",
+  "voice": "ellie",
+  "text": "Yes! pee is for Pig!"
+ },
+ {
+  "key": "big P",
+  "voice": "ellie",
+  "text": "big pee"
+ },
+ {
+  "key": "little P",
+  "voice": "ellie",
+  "text": "little pee"
+ },
+ {
+  "key": "Let's trace Q!",
+  "voice": "ellie",
+  "text": "Let's trace cue!"
+ },
+ {
+  "key": "You wrote Q!",
+  "voice": "ellie",
+  "text": "You wrote cue!"
+ },
+ {
+  "key": "Pop the balloons with Q!",
+  "voice": "leo",
+  "text": "Pop the balloons with cue!"
+ },
+ {
+  "key": "Let's build Q!",
+  "voice": "dusty",
+  "text": "Let's build cue!"
+ },
+ {
+  "key": "You built Q!",
+  "voice": "dusty",
+  "text": "You built cue!"
+ },
+ {
+  "key": "Find the letter Q!",
+  "voice": "ellie",
+  "text": "Find the letter cue!"
+ },
+ {
+  "key": "Yes! Q is for Queen!",
+  "voice": "ellie",
+  "text": "Yes! cue is for Queen!"
+ },
+ {
+  "key": "big Q",
+  "voice": "ellie",
+  "text": "big cue"
+ },
+ {
+  "key": "little Q",
+  "voice": "ellie",
+  "text": "little cue"
+ },
+ {
+  "key": "Let's trace R!",
+  "voice": "ellie",
+  "text": "Let's trace are!"
+ },
+ {
+  "key": "You wrote R!",
+  "voice": "ellie",
+  "text": "You wrote are!"
+ },
+ {
+  "key": "Pop the balloons with R!",
+  "voice": "leo",
+  "text": "Pop the balloons with are!"
+ },
+ {
+  "key": "Let's build R!",
+  "voice": "dusty",
+  "text": "Let's build are!"
+ },
+ {
+  "key": "You built R!",
+  "voice": "dusty",
+  "text": "You built are!"
+ },
+ {
+  "key": "Find the letter R!",
+  "voice": "ellie",
+  "text": "Find the letter are!"
+ },
+ {
+  "key": "Yes! R is for Rocket!",
+  "voice": "ellie",
+  "text": "Yes! are is for Rocket!"
+ },
+ {
+  "key": "big R",
+  "voice": "ellie",
+  "text": "big are"
+ },
+ {
+  "key": "little R",
+  "voice": "ellie",
+  "text": "little are"
+ },
+ {
+  "key": "Let's trace S!",
+  "voice": "ellie",
+  "text": "Let's trace ess!"
+ },
+ {
+  "key": "You wrote S!",
+  "voice": "ellie",
+  "text": "You wrote ess!"
+ },
+ {
+  "key": "Pop the balloons with S!",
+  "voice": "leo",
+  "text": "Pop the balloons with ess!"
+ },
+ {
+  "key": "Let's build S!",
+  "voice": "dusty",
+  "text": "Let's build ess!"
+ },
+ {
+  "key": "You built S!",
+  "voice": "dusty",
+  "text": "You built ess!"
+ },
+ {
+  "key": "Find the letter S!",
+  "voice": "ellie",
+  "text": "Find the letter ess!"
+ },
+ {
+  "key": "Yes! S is for Sun!",
+  "voice": "ellie",
+  "text": "Yes! ess is for Sun!"
+ },
+ {
+  "key": "big S",
+  "voice": "ellie",
+  "text": "big ess"
+ },
+ {
+  "key": "little S",
+  "voice": "ellie",
+  "text": "little ess"
+ },
+ {
+  "key": "Let's trace T!",
+  "voice": "ellie",
+  "text": "Let's trace tee!"
+ },
+ {
+  "key": "You wrote T!",
+  "voice": "ellie",
+  "text": "You wrote tee!"
+ },
+ {
+  "key": "Pop the balloons with T!",
+  "voice": "leo",
+  "text": "Pop the balloons with tee!"
+ },
+ {
+  "key": "Let's build T!",
+  "voice": "dusty",
+  "text": "Let's build tee!"
+ },
+ {
+  "key": "You built T!",
+  "voice": "dusty",
+  "text": "You built tee!"
+ },
+ {
+  "key": "Find the letter T!",
+  "voice": "ellie",
+  "text": "Find the letter tee!"
+ },
+ {
+  "key": "Yes! T is for Train!",
+  "voice": "ellie",
+  "text": "Yes! tee is for Train!"
+ },
+ {
+  "key": "big T",
+  "voice": "ellie",
+  "text": "big tee"
+ },
+ {
+  "key": "little T",
+  "voice": "ellie",
+  "text": "little tee"
+ },
+ {
+  "key": "Let's trace U!",
+  "voice": "ellie",
+  "text": "Let's trace you!"
+ },
+ {
+  "key": "You wrote U!",
+  "voice": "ellie",
+  "text": "You wrote you!"
+ },
+ {
+  "key": "Pop the balloons with U!",
+  "voice": "leo",
+  "text": "Pop the balloons with you!"
+ },
+ {
+  "key": "Let's build U!",
+  "voice": "dusty",
+  "text": "Let's build you!"
+ },
+ {
+  "key": "You built U!",
+  "voice": "dusty",
+  "text": "You built you!"
+ },
+ {
+  "key": "Find the letter U!",
+  "voice": "ellie",
+  "text": "Find the letter you!"
+ },
+ {
+  "key": "Yes! U is for Umbrella!",
+  "voice": "ellie",
+  "text": "Yes! you is for Umbrella!"
+ },
+ {
+  "key": "big U",
+  "voice": "ellie",
+  "text": "big you"
+ },
+ {
+  "key": "little U",
+  "voice": "ellie",
+  "text": "little you"
+ },
+ {
+  "key": "Let's trace V!",
+  "voice": "ellie",
+  "text": "Let's trace vee!"
+ },
+ {
+  "key": "You wrote V!",
+  "voice": "ellie",
+  "text": "You wrote vee!"
+ },
+ {
+  "key": "Pop the balloons with V!",
+  "voice": "leo",
+  "text": "Pop the balloons with vee!"
+ },
+ {
+  "key": "Let's build V!",
+  "voice": "dusty",
+  "text": "Let's build vee!"
+ },
+ {
+  "key": "You built V!",
+  "voice": "dusty",
+  "text": "You built vee!"
+ },
+ {
+  "key": "Find the letter V!",
+  "voice": "ellie",
+  "text": "Find the letter vee!"
+ },
+ {
+  "key": "Yes! V is for Van!",
+  "voice": "ellie",
+  "text": "Yes! vee is for Van!"
+ },
+ {
+  "key": "big V",
+  "voice": "ellie",
+  "text": "big vee"
+ },
+ {
+  "key": "little V",
+  "voice": "ellie",
+  "text": "little vee"
+ },
+ {
+  "key": "Let's trace W!",
+  "voice": "ellie",
+  "text": "Let's trace double you!"
+ },
+ {
+  "key": "You wrote W!",
+  "voice": "ellie",
+  "text": "You wrote double you!"
+ },
+ {
+  "key": "Pop the balloons with W!",
+  "voice": "leo",
+  "text": "Pop the balloons with double you!"
+ },
+ {
+  "key": "Let's build W!",
+  "voice": "dusty",
+  "text": "Let's build double you!"
+ },
+ {
+  "key": "You built W!",
+  "voice": "dusty",
+  "text": "You built double you!"
+ },
+ {
+  "key": "Find the letter W!",
+  "voice": "ellie",
+  "text": "Find the letter double you!"
+ },
+ {
+  "key": "Yes! W is for Watermelon!",
+  "voice": "ellie",
+  "text": "Yes! double you is for Watermelon!"
+ },
+ {
+  "key": "big W",
+  "voice": "ellie",
+  "text": "big double you"
+ },
+ {
+  "key": "little W",
+  "voice": "ellie",
+  "text": "little double you"
+ },
+ {
+  "key": "Let's trace X!",
+  "voice": "ellie",
+  "text": "Let's trace ex!"
+ },
+ {
+  "key": "You wrote X!",
+  "voice": "ellie",
+  "text": "You wrote ex!"
+ },
+ {
+  "key": "Pop the balloons with X!",
+  "voice": "leo",
+  "text": "Pop the balloons with ex!"
+ },
+ {
+  "key": "Let's build X!",
+  "voice": "dusty",
+  "text": "Let's build ex!"
+ },
+ {
+  "key": "You built X!",
+  "voice": "dusty",
+  "text": "You built ex!"
+ },
+ {
+  "key": "Find the letter X!",
+  "voice": "ellie",
+  "text": "Find the letter ex!"
+ },
+ {
+  "key": "Yes! X is for Xylophone!",
+  "voice": "ellie",
+  "text": "Yes! ex is for Xylophone!"
+ },
+ {
+  "key": "big X",
+  "voice": "ellie",
+  "text": "big ex"
+ },
+ {
+  "key": "little X",
+  "voice": "ellie",
+  "text": "little ex"
+ },
+ {
+  "key": "Let's trace Y!",
+  "voice": "ellie",
+  "text": "Let's trace why!"
+ },
+ {
+  "key": "You wrote Y!",
+  "voice": "ellie",
+  "text": "You wrote why!"
+ },
+ {
+  "key": "Pop the balloons with Y!",
+  "voice": "leo",
+  "text": "Pop the balloons with why!"
+ },
+ {
+  "key": "Let's build Y!",
+  "voice": "dusty",
+  "text": "Let's build why!"
+ },
+ {
+  "key": "You built Y!",
+  "voice": "dusty",
+  "text": "You built why!"
+ },
+ {
+  "key": "Find the letter Y!",
+  "voice": "ellie",
+  "text": "Find the letter why!"
+ },
+ {
+  "key": "Yes! Y is for Yellow!",
+  "voice": "ellie",
+  "text": "Yes! why is for Yellow!"
+ },
+ {
+  "key": "big Y",
+  "voice": "ellie",
+  "text": "big why"
+ },
+ {
+  "key": "little Y",
+  "voice": "ellie",
+  "text": "little why"
+ },
+ {
+  "key": "Let's trace Z!",
+  "voice": "ellie",
+  "text": "Let's trace zee!"
+ },
+ {
+  "key": "You wrote Z!",
+  "voice": "ellie",
+  "text": "You wrote zee!"
+ },
+ {
+  "key": "Pop the balloons with Z!",
+  "voice": "leo",
+  "text": "Pop the balloons with zee!"
+ },
+ {
+  "key": "Let's build Z!",
+  "voice": "dusty",
+  "text": "Let's build zee!"
+ },
+ {
+  "key": "You built Z!",
+  "voice": "dusty",
+  "text": "You built zee!"
+ },
+ {
+  "key": "Find the letter Z!",
+  "voice": "ellie",
+  "text": "Find the letter zee!"
+ },
+ {
+  "key": "Yes! Z is for Zebra!",
+  "voice": "ellie",
+  "text": "Yes! zee is for Zebra!"
+ },
+ {
+  "key": "big Z",
+  "voice": "ellie",
+  "text": "big zee"
+ },
+ {
+  "key": "little Z",
+  "voice": "ellie",
+  "text": "little zee"
  },
  {
   "key": "How many apples?",

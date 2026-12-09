@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Foxlings · Brand Guide</title>
+<style>
+@font-face { font-family: "Baloo 2"; src: url("../fonts/Baloo2.ttf") format("truetype"); font-weight: 400 800; }
+@font-face { font-family: "Fredoka"; src: url("../fonts/Fredoka.ttf") format("truetype"); font-weight: 300 700; }
+@font-face { font-family: "Andika"; src: url("../fonts/Andika-Bold.ttf") format("truetype"); font-weight: 700; }
+@font-face { font-family: "Nunito"; src: url("fonts/Nunito[wght].ttf") format("truetype"); font-weight: 200 1000; }
+:root {
+  --orange: #FF6B1A; --yellow: #FFD123; --teal: #00E5C8; --coral: #FF407D; --violet: #8A3FFC;
+  --indigo: #2A1B5E; --ink: #1A1240; --cream: #FFF8EC; --panel: #33236E; --line: #4B3A93;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--ink); color: #fff; font-family: "Nunito", system-ui, sans-serif; line-height: 1.55; }
+body::before { content: ""; position: fixed; inset: 0; pointer-events: none; opacity: .07;
+  background-image: radial-gradient(#fff 1.5px, transparent 1.5px); background-size: 34px 34px; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 32px 20px 80px; position: relative; }
+.card { background: var(--indigo); border: 2px solid var(--line); border-radius: 28px; padding: 32px; margin-bottom: 26px; }
+h2 { font-family: "Fredoka"; font-weight: 700; letter-spacing: .5px; font-size: 1.35rem; margin: 0 0 6px; text-align: center; }
+h2 + .sub { text-align: center; color: #C9BEF5; margin: 0 0 26px; }
+h3 { font-family: "Fredoka"; font-weight: 600; margin: 0 0 6px; font-size: 1.15rem; }
+p { margin: 0 0 10px; }
+.muted { color: #C9BEF5; }
+.grid { display: grid; gap: 18px; }
+.g2 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); }
+.g3 { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+.g4 { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+.tile { background: var(--panel); border-radius: 20px; padding: 20px; }
+code { font-family: "Nunito", sans-serif; font-weight: 700; font-size: .92em; }
+table { width: 100%; border-collapse: collapse; font-size: .95rem; }
+th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-family: "Fredoka"; font-weight: 600; color: var(--yellow); }
+
+/* ---------- wordmark: one colour, chunky, bouncing letters ---------- */
+.wordmark { font-family: "Baloo 2"; font-weight: 800; line-height: 1; letter-spacing: -.01em; margin: 0; color: var(--orange); display: inline-flex;
+  paint-order: stroke fill; -webkit-text-stroke: .14em #fff;
+  filter: drop-shadow(0 .07em 0 #C24A05) drop-shadow(0 .03em 0 var(--ink)) drop-shadow(.03em 0 0 var(--ink)) drop-shadow(-.03em 0 0 var(--ink)) drop-shadow(0 .12em .08em rgba(0,0,0,.3)); }
+.wordmark span { display: inline-block; }
+.wordmark span:nth-child(odd) { transform: translateY(.03em) rotate(-3deg); }
+.wordmark span:nth-child(even) { transform: translateY(-.03em) rotate(3deg); }
+.wordmark span:nth-child(-n+3) { font-size: 1.06em; }
+.on-cream .wordmark { -webkit-text-stroke: .14em #fff; }
+.wordmark.mono { color: #fff; -webkit-text-stroke: 0; filter: drop-shadow(0 .06em 0 rgba(26,18,64,.35)); }
+.wordmark.ink { color: var(--ink); -webkit-text-stroke: 0; filter: none; }
+.tagline { font-family: "Fredoka"; font-weight: 600; letter-spacing: 2px; font-size: clamp(.8rem, 1.8vw, 1rem); }
+.tagline b { color: var(--teal); font-weight: 500; margin: 0 6px; }
+
+/* ---------- hero ---------- */
+.hero { display: grid; grid-template-columns: minmax(220px, 360px) 1fr; align-items: center; gap: 20px; position: relative; overflow: hidden; }
+.hero .wordmark { font-size: clamp(3.6rem, 11vw, 8rem); }
+.hero .kit { width: 100%; max-width: 330px; }
+.doodle { position: absolute; font-family: "Fredoka"; font-weight: 600; color: #6E5CC0; opacity: .7; }
+@media (max-width: 700px) { .hero { grid-template-columns: 1fr; text-align: center; } .hero .kit { max-width: 260px; margin: 0 auto; } }
+
+/* ---------- palette ---------- */
+.swatch { border-radius: 16px; padding: 14px 16px 12px; font-family: "Fredoka"; font-weight: 600; min-height: 86px; display: flex; flex-direction: column; justify-content: space-between; }
+.swatch small { font-family: "Nunito", sans-serif; font-weight: 700; letter-spacing: .5px; font-size: .85rem; opacity: .85; }
+.swatch-role { font-size: .9rem; color: #C9BEF5; margin: 6px 4px 0; }
+.dark-t { color: var(--ink); } .light-t { color: #fff; }
+.pass { color: var(--teal); font-weight: 700; } .warn { color: var(--yellow); font-weight: 700; } .fail { color: var(--coral); font-weight: 700; }
+
+/* ---------- type ---------- */
+.big-abc { font-family: "Fredoka"; font-weight: 700; font-size: clamp(3rem, 8vw, 5.2rem); line-height: 1; text-align: center; letter-spacing: 1px; }
+.big-abc .l { color: var(--yellow); } .big-abc .n { color: var(--teal); }
+.andika { font-family: "Andika"; font-size: 3.4rem; line-height: 1.1; color: var(--yellow); }
+
+/* ---------- buttons + nav ---------- */
+.pill { display: flex; align-items: center; gap: 12px; border: 0; border-radius: 18px; padding: 0 22px; min-height: 80px; width: 100%;
+  font-family: "Fredoka"; font-weight: 700; font-size: 1.3rem; letter-spacing: .5px; text-transform: uppercase; cursor: pointer; transition: transform .1s; }
+.pill:active { transform: translateY(4px) scale(.98); }
+.pill .ic { width: 40px; height: 40px; border-radius: 10px; background: rgba(255,255,255,.9); display: grid; place-items: center; font-size: 1rem; color: var(--ink); flex: none; }
+.p-violet { background: var(--violet); color: #fff; box-shadow: 0 6px 0 #5B23B8; }
+.p-coral { background: var(--coral); color: #fff; box-shadow: 0 6px 0 #C21F55; }
+.p-teal { background: var(--teal); color: var(--ink); box-shadow: 0 6px 0 #00A58F; }
+.p-yellow { background: var(--yellow); color: var(--ink); box-shadow: 0 6px 0 #C99C00; }
+.p-orange { background: var(--orange); color: var(--ink); box-shadow: 0 6px 0 #C24A05; }
+.nav { display: grid; grid-template-columns: repeat(4, 1fr); background: var(--panel); border: 2px solid var(--line); border-radius: 22px; padding: 8px; gap: 6px; }
+.nav div { text-align: center; padding: 10px 4px 8px; border-radius: 14px; font-family: "Fredoka"; font-weight: 600; font-size: .85rem; letter-spacing: .5px; color: #B7AAE8; }
+.nav div.on { background: #4B3A93; color: #fff; }
+.nav svg { width: 30px; height: 30px; display: block; margin: 0 auto 4px; }
+
+/* ---------- phone mock ---------- */
+.phone { width: 300px; max-width: 100%; margin: 0 auto; aspect-ratio: 9 / 19; border-radius: 42px; background: var(--indigo); border: 10px solid #0E0A26;
+  box-shadow: 0 30px 60px rgba(0,0,0,.45); padding: 18px 14px 12px; display: flex; flex-direction: column; gap: 10px; overflow: hidden; position: relative; }
+.phone .hi { font-family: "Fredoka"; font-weight: 700; font-size: 1.3rem; text-align: center; margin-top: 4px; }
+.phone .kit { width: 58%; margin: 0 auto; }
+.phone .pill { min-height: 54px; font-size: .92rem; padding: 0 12px; border-radius: 14px; }
+.phone .pill .ic { width: 28px; height: 28px; font-size: .75rem; border-radius: 8px; }
+.phone .nav { margin-top: auto; padding: 4px; border-radius: 16px; }
+.phone .nav div { font-size: .62rem; padding: 6px 2px 4px; }
+.phone .nav svg { width: 20px; height: 20px; }
+
+/* ---------- icon ---------- */
+.appicon { border-radius: 22.5%; background: linear-gradient(150deg, #9B55FF 0%, #5B2CC9 55%, var(--indigo) 100%); display: grid; place-items: center; overflow: hidden; position: relative;
+  box-shadow: 0 10px 24px rgba(0,0,0,.35); }
+.appicon { display: block; background: none; }
+.icons { display: flex; align-items: flex-end; justify-content: center; gap: 26px; flex-wrap: wrap; }
+.icons figure { margin: 0; text-align: center; color: #C9BEF5; font-size: .85rem; }
+
+/* ---------- logo boards ---------- */
+.board { border-radius: 20px; padding: 26px 16px; display: flex; align-items: center; justify-content: center; gap: 14px; min-height: 170px; }
+.board .wordmark { font-size: clamp(2.2rem, 5vw, 3rem); }
+.board svg, .board .lockup-kit { width: 104px; flex: none; }
+.on-indigo { background: var(--indigo); border: 2px solid var(--line); }
+.on-cream { background: var(--cream); }
+.on-violet { background: var(--violet); }
+
+/* ---------- do / don't ---------- */
+.do, .dont { border-radius: 18px; padding: 18px 20px; }
+.do { background: rgba(0, 229, 200, .12); border: 2px solid var(--teal); }
+.dont { background: rgba(255, 64, 125, .12); border: 2px solid var(--coral); }
+.do h3 { color: var(--teal); } .dont h3 { color: var(--coral); }
+ul { margin: 0; padding-left: 20px; } li { margin: 4px 0; }
+
+.say { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.bubble { background: #fff; color: var(--ink); font-family: "Fredoka"; font-weight: 600; border-radius: 22px 22px 22px 6px; padding: 12px 18px; display: inline-block; margin: 4px 0; }
+.bubble.no { background: #3A2B78; color: #8E80CC; text-decoration: line-through; border-radius: 22px 22px 6px 22px; }
+
+.float { animation: float 3.2s ease-in-out infinite; transform-origin: 50% 100%; }
+@keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+@media (prefers-reduced-motion: reduce) { .float { animation: none; } }
+footer { text-align: center; color: #8E80CC; font-size: .9rem; }
+</style>
+</head>
+<body>
+
+<!-- ============ shared drawings (original art, drawn for Foxlings) ============ -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <filter id="sticker" x="-20%" y="-20%" width="140%" height="140%">
+      <feMorphology in="SourceAlpha" operator="dilate" radius="7" result="o"/>
+      <feFlood flood-color="#1A1240"/><feComposite in2="o" operator="in" result="ink"/>
+      <feMorphology in="SourceAlpha" operator="dilate" radius="5" result="w"/>
+      <feFlood flood-color="#ffffff"/><feComposite in2="w" operator="in" result="white"/>
+      <feMerge><feMergeNode in="ink"/><feMergeNode in="white"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <linearGradient id="fur" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF8A3D"/><stop offset="1" stop-color="#F25A0C"/></linearGradient>
+
+    <symbol id="note" viewBox="0 0 24 30"><path d="M8 24a5 4 0 1 1 0-.1V4l14-3v19a5 4 0 1 1 0-.1V7L8 10z" fill="currentColor"/></symbol>
+    <symbol id="spark" viewBox="0 0 20 20"><path d="M10 0 C11 7 13 9 20 10 C13 11 11 13 10 20 C9 13 7 11 0 10 C7 9 9 7 10 0Z" fill="currentColor"/></symbol>
+
+    <!-- buddies -->
+    <symbol id="booky" viewBox="0 0 120 140">
+      <g stroke="#1A1240" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M30 120 l-6 14 M86 120 l6 14" fill="none"/>
+        <rect x="16" y="14" width="88" height="110" rx="12" fill="#FF407D"/>
+        <rect x="16" y="14" width="18" height="110" rx="8" fill="#D92A63"/>
+        <rect x="44" y="26" width="48" height="24" rx="6" fill="#FFF8EC"/>
+        <path d="M16 70 l-14 -12 M104 70 l14 -12" fill="none"/>
+        <path d="M56 80 q5 -6 10 0 M78 80 q5 -6 10 0" fill="none"/>
+        <path d="M62 92 q10 12 20 0 z" fill="#7A1E2C"/>
+      </g>
+      <text x="68" y="45" font-family="Fredoka" font-weight="700" font-size="17" fill="#2A1B5E" text-anchor="middle">ABC</text>
+    </symbol>
+    <symbol id="twinkle" viewBox="0 0 140 140">
+      <g stroke="#1A1240" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M70 8 C76 30 82 44 98 48 L132 52 C116 66 104 76 108 94 L114 130 C96 118 84 110 70 110 C56 110 44 118 26 130 L32 94 C36 76 24 66 8 52 L42 48 C58 44 64 30 70 8 Z" fill="#FFD123"/>
+        <path d="M54 66 q5 -6 10 0 M76 66 q5 -6 10 0" fill="none"/>
+        <path d="M60 78 q10 14 20 0 z" fill="#7A1E2C"/>
+      </g>
+      <circle cx="48" cy="80" r="6" fill="#FF7FA0" opacity=".6"/><circle cx="92" cy="80" r="6" fill="#FF7FA0" opacity=".6"/>
+    </symbol>
+    <symbol id="penny" viewBox="0 0 130 150">
+      <g stroke="#1A1240" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M30 14 h40 v22 h-40z" fill="#FF7FA0"/>
+        <rect x="30" y="34" width="40" height="8" fill="#C8C2E8"/>
+        <path d="M30 42 h40 v66 l-20 34 l-20 -34 z" fill="#FFD123"/>
+        <path d="M40 125 l10 17 l10 -17 z" fill="#FFE3B8"/>
+        <path d="M46 135 l4 7 l4 -7 z" fill="#2A1B5E"/>
+        <path d="M38 66 q4 -5 8 0 M54 66 q4 -5 8 0" fill="none"/>
+        <path d="M42 78 q8 10 16 0 z" fill="#7A1E2C"/>
+        <rect x="80" y="92" width="38" height="38" rx="8" fill="#8A3FFC"/>
+      </g>
+      <text x="99" y="121" font-family="Fredoka" font-weight="700" font-size="26" fill="#fff" text-anchor="middle">1</text>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="wrap">
+
+  <!-- ============ HERO ============ -->
+  <section class="card hero">
+    <span class="doodle" style="top:18px;left:46%;font-size:1.6rem">1 2 3</span>
+    <span class="doodle" style="top:30px;right:30px;font-size:1.4rem">a b c</span>
+    <span class="doodle" style="bottom:20px;left:24px;font-size:1.3rem">A B</span>
+    <img class="kit float" src="foxlings/kit.svg" alt="Kit the Fox with headphones, holding a book">
+    <div>
+      <h1 class="wordmark"><span>F</span><span>o</span><span>x</span><span>l</span><span>i</span><span>n</span><span>g</span><span>s</span></h1>
+      <p class="tagline" style="margin-top:34px">LETTERS <b>•</b> NUMBERS <b>•</b> BEATS <b>•</b> AGES 1 TO 4</p>
+      <p class="muted" style="max-width:520px;margin-top:14px">Brand guide v3 · <b style="color:#fff">"Learn to the beat."</b> A happy little fox in headphones turns every letter and number into a sound, a song and a dance.</p>
+    </div>
+  </section>
+
+  <!-- ============ IDEA + NAME ============ -->
+  <section class="card">
+    <h2>Brand idea</h2><p class="sub">Joyful for the child. Calm, safe and worth paying for, for the parent.</p>
+    <div class="grid g3">
+      <div class="tile"><h3 style="color:var(--orange)">The name</h3>
+        <p><b>Foxlings</b> = <i>fox</i> + <i>-lings</i> (little ones). It means "little foxes": the child is a Foxling, learning alongside Kit.</p>
+        <p class="muted">One made-up word, easy to remember after hearing it once.</p></div>
+      <div class="tile"><h3 style="color:var(--teal)">For the toddler</h3>
+        <ul><li>One fox face to point at and name</li><li>Big, chunky letters and numbers</li><li>A musical note on every tap</li></ul></div>
+      <div class="tile"><h3 style="color:var(--yellow)">For the parent</h3>
+        <ul><li>Phonics-first: real early-reading value</li><li>No ads, no tracking, works offline</li><li>No scores, no timers, no "wrong" sound</li></ul></div>
+    </div>
+    <div class="grid g3" style="margin-top:18px">
+      <div class="tile"><h3>Store title</h3><p>Foxlings: ABC, 123 &amp; Songs</p></div>
+      <div class="tile"><h3>Subtitle</h3><p>Phonics and numbers for ages 1 to 4</p></div>
+      <div class="tile"><h3>Faith corner</h3><p><b>Little Lights</b>: prayers and Bible stories, in calm indigo and gold.</p></div>
+    </div>
+  </section>
+
+  <!-- ============ LOGO ============ -->
+  <section class="card">
+    <h2>Logo</h2><p class="sub">One colour: Fox Orange in Baloo 2 ExtraBold, a thick white outline, a deep-orange 3D edge, and letters that bounce a little, like they are dancing to the beat.</p>
+    <div class="grid g2">
+      <div>
+        <div class="board on-indigo"><img src="foxlings/kit.svg" alt="" class="lockup-kit">
+          <div class="wordmark"><span>F</span><span>o</span><span>x</span><span>l</span><span>i</span><span>n</span><span>g</span><span>s</span></div></div>
+        <p class="swatch-role">Primary lockup, on Studio Indigo</p>
+      </div>
+      <div>
+        <div class="board on-cream"><img src="foxlings/kit.svg" alt="" class="lockup-kit">
+          <div class="wordmark"><span>F</span><span>o</span><span>x</span><span>l</span><span>i</span><span>n</span><span>g</span><span>s</span></div></div>
+        <p class="swatch-role">On Cream (parent area, store, website)</p>
+      </div>
+      <div>
+        <div class="board on-violet" style="flex-direction:column;gap:6px">
+          <div class="wordmark mono" style="font-size:3rem"><span>F</span><span>o</span><span>x</span><span>l</span><span>i</span><span>n</span><span>g</span><span>s</span></div>
+          <span class="tagline">LEARN TO THE BEAT</span></div>
+        <p class="swatch-role">One-colour version: print, stamps, merch</p>
+      </div>
+      <div>
+        <div class="board on-indigo" style="flex-direction:column;gap:10px">
+          <div class="wordmark" style="font-size:2.4rem"><span>F</span><span>o</span><span>x</span><span>l</span><span>i</span><span>n</span><span>g</span><span>s</span></div>
+          <span class="tagline">LETTERS <b>•</b> NUMBERS <b>•</b> BEATS</span></div>
+        <p class="swatch-role">Wordmark with tagline (no mascot)</p>
+      </div>
+    </div>
+    <div class="grid g2" style="margin-top:18px">
+      <div class="do"><h3>Do</h3><ul><li>Keep clear space equal to the height of the "F" on every side.</li><li>Keep the white outline on dark backgrounds.</li><li>Use the mark alone below 120 px wide.</li></ul></div>
+      <div class="dont"><h3>Don't</h3><ul><li>Make the letters multicolour, stretch them, or recolour outside the palette.</li><li>Put the logo on photos or busy patterns.</li><li>Teach letters in the logo style (use Andika for lessons).</li></ul></div>
+    </div>
+  </section>
+
+  <!-- ============ APP ICON ============ -->
+  <section class="card">
+    <h2>App icon</h2><p class="sub">Copied from the original: Kit in headphones on a glowing violet square, with sparkles, music notes and a gold star.</p>
+    <div class="icons">
+      <figure><img class="appicon" style="width:180px;height:180px" src="foxlings/app-icon.svg" alt="Foxlings app icon"><figcaption>1024 · store</figcaption></figure>
+      <figure><img class="appicon" style="width:96px;height:96px" src="foxlings/app-icon.svg" alt="Foxlings app icon"><figcaption>96 · home screen</figcaption></figure>
+      <figure><img class="appicon" style="width:60px;height:60px" src="foxlings/app-icon.svg" alt="Foxlings app icon"><figcaption>60</figcaption></figure>
+      <figure><img class="appicon" style="width:32px;height:32px;border-radius:8px" src="foxlings/app-icon.svg" alt="Foxlings app icon"><figcaption>32 · favicon</figcaption></figure>
+    </div>
+  </section>
+
+  <!-- ============ PALETTE ============ -->
+  <section class="card">
+    <h2>Colour palette</h2><p class="sub">Each section owns one colour, so a child learns "teal = songs".</p>
+    <div class="grid g3">
+      <div><div class="swatch dark-t" style="background:var(--orange)">FOX ORANGE<small>#FF6B1A</small></div><p class="swatch-role">Hero, energy, primary buttons</p></div>
+      <div><div class="swatch dark-t" style="background:var(--yellow)">ABC YELLOW<small>#FFD123</small></div><p class="swatch-role">Story Beats, rewards, joy</p></div>
+      <div><div class="swatch dark-t" style="background:var(--teal)">TEAL TUNE<small>#00E5C8</small></div><p class="swatch-role">Phonics Songs, headphones</p></div>
+      <div><div class="swatch light-t" style="background:var(--coral)">POP CORAL<small>#FF407D</small></div><p class="swatch-role">123 &amp; Counting, accents</p></div>
+      <div><div class="swatch light-t" style="background:var(--violet)">PLAY VIOLET<small>#8A3FFC</small></div><p class="swatch-role">ABC &amp; Letters, rhythm, play</p></div>
+      <div><div class="swatch light-t" style="background:var(--indigo);border:2px solid var(--line)">STUDIO INDIGO<small>#2A1B5E</small></div><p class="swatch-role">Main background</p></div>
+      <div><div class="swatch light-t" style="background:var(--ink);border:2px solid var(--line)">NIGHT INK<small>#1A1240</small></div><p class="swatch-role">Deepest background, text on bright colours</p></div>
+      <div><div class="swatch dark-t" style="background:var(--cream)">CREAM<small>#FFF8EC</small></div><p class="swatch-role">Parent area, light surfaces</p></div>
+    </div>
+
+    <h3 style="margin-top:28px">Readability (WCAG contrast, measured)</h3>
+    <table>
+      <tr><th>Pair</th><th>Ratio</th><th>Use</th></tr>
+      <tr><td>White on Studio Indigo</td><td>14.8 : 1</td><td class="pass">All body text</td></tr>
+      <tr><td>Yellow / Teal / Orange on Indigo</td><td>10.2 / 9.2 / 5.2</td><td class="pass">Headlines</td></tr>
+      <tr><td>Coral / Violet on Indigo</td><td>4.4 / 3.0</td><td class="warn">Large text only</td></tr>
+      <tr><td>Night Ink on Yellow / Teal / Orange</td><td>12.0 / 10.8 / 6.1</td><td class="pass">Button labels</td></tr>
+      <tr><td>White on Violet / Coral</td><td>5.0 / 3.3</td><td class="pass">Button labels (Coral: large only)</td></tr>
+      <tr><td>White on Yellow / Teal</td><td>1.5 / 1.6</td><td class="fail">Never: the brand board did this, fixed here</td></tr>
+    </table>
+  </section>
+
+  <!-- ============ TYPE ============ -->
+  <section class="card">
+    <h2>Typography</h2><p class="sub">Soft and rounded everywhere. All four fonts are free for commercial use (SIL OFL) and bundled, so nothing loads online.</p>
+    <div class="big-abc"><span class="l">ABCDEF</span> <span class="n">123</span></div>
+    <p class="muted" style="text-align:center">Fredoka Bold · fully rounded corners, nothing pointy. One colour per word.</p>
+    <div class="grid g3" style="margin-top:22px">
+      <div class="tile"><h3>Fredoka Bold</h3><p style="font-family:Fredoka;font-weight:700;font-size:2rem;margin:6px 0;line-height:1.1">Let's sing!</p><p class="muted">Titles, buttons, big numbers, labels. Every corner is rounded, so nothing looks sharp. One colour per word, never a rainbow.</p></div>
+      <div class="tile"><h3>Baloo 2 ExtraBold</h3><p class="wordmark" style="font-size:2.2rem">Foxlings</p><p class="muted">The "Foxlings" logo only. Never for other text.</p></div>
+      <div class="tile"><h3>Andika Bold</h3><p class="andika">a g b d</p><p class="muted">Every letter we teach. Single-storey <b>a</b> and <b>g</b>, the shapes a child will write.</p></div>
+      <div class="tile"><h3>Nunito</h3><p style="font-size:1.1rem;margin:6px 0">This week: 12 letters, 3 songs.</p><p class="muted">Parent area and settings. At least 16 px.</p></div>
+    </div>
+  </section>
+
+  <!-- ============ MASCOT + BUDDIES ============ -->
+  <section class="card">
+    <h2>Kit &amp; the sound buddies</h2><p class="sub">Kit is redrawn from the original brand board: thick white sticker outline, teal headphones with pink pads, closed happy eyes, cream face.</p>
+    <div class="grid g4" style="align-items:end;text-align:center">
+      <div><img src="foxlings/kit.svg" alt="Kit the Fox" style="width:170px"><h3 style="color:var(--orange)">Kit the Fox</h3><p class="muted">The lead Foxling. Home, guide, Phonics Songs.</p></div>
+      <div><svg viewBox="0 0 120 140" style="width:110px" filter="url(#sticker)"><use href="#booky"/></svg><h3 style="color:var(--coral)">Booky</h3><p class="muted">ABC &amp; Letters, Story Beats.</p></div>
+      <div><svg viewBox="0 0 140 140" style="width:120px" filter="url(#sticker)"><use href="#twinkle"/></svg><h3 style="color:var(--yellow)">Twinkle</h3><p class="muted">Rewards and Awards.</p></div>
+      <div><svg viewBox="0 0 130 150" style="width:110px" filter="url(#sticker)"><use href="#penny"/></svg><h3 style="color:var(--violet)">Penny</h3><p class="muted">123 &amp; Counting, tracing.</p></div>
+    </div>
+    <div class="tile" style="margin-top:20px">
+      <h3>Kit's character rules</h3>
+      <ul>
+        <li><b>Signature:</b> teal headphones with pink pads and a second inner strap, on every screen and the icon.</li>
+        <li><b>Face recipe:</b> closed "happy" eyes, open smile, pink tongue, pink cheeks. Always smiling or curious, never cross.</li>
+        <li><b>Poses to draw next:</b> wave · read · sing (mic) · dance · count · cheer · sleep · pray (Little Lights only, headphones around the neck).</li>
+        <li><b>Files:</b> <code>foxlings/kit.svg</code> (with book) and <code>foxlings/app-icon.svg</code> (1024 px master), rebuilt by <code>foxlings/build_kit.py</code>. The original board is in <code>reference/</code>.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ UI ============ -->
+  <section class="card">
+    <h2>App UI &amp; learning system</h2><p class="sub">Tap targets at least 80 px tall. Press: squish down 4 px. Correct: bounce on the beat.</p>
+    <div class="grid g2" style="align-items:center">
+      <div class="phone">
+        <div class="hi">Hi, Foxling!</div>
+        <img class="kit float" src="foxlings/kit.svg" alt="Kit the Fox">
+        <button class="pill p-violet"><span class="ic">ABC</span>ABC &amp; Letters</button>
+        <button class="pill p-coral"><span class="ic">123</span>123 &amp; Counting</button>
+        <button class="pill p-teal"><span class="ic">♪</span>Phonics Songs</button>
+        <button class="pill p-yellow"><span class="ic">📖</span>Story Beats</button>
+        <div class="nav">
+          <div class="on"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3" fill="#FFD123"/><text x="12" y="16" font-size="9" font-family="Fredoka" font-weight="700" text-anchor="middle" fill="#1A1240">AC</text></svg>STUDY</div>
+          <div><svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="11" rx="5.5" fill="#8E80CC"/><circle cx="16" cy="11" r="1.4" fill="#2A1B5E"/><circle cx="18.5" cy="13.5" r="1.4" fill="#2A1B5E"/><path d="M6 12.5h4M8 10.5v4" stroke="#2A1B5E" stroke-width="1.6"/></svg>PLAY</div>
+          <div><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5" fill="#8E80CC"/><circle cx="16.5" cy="9.5" r="2.8" fill="#8E80CC"/><path d="M2.5 20c0-4 3-6.5 6.5-6.5s6.5 2.5 6.5 6.5zM14 20c.3-3 1.5-5 3.5-5s3.6 2 4 5z" fill="#8E80CC"/></svg>PARENTS</div>
+          <div><svg viewBox="0 0 24 24"><path d="M8 14l-2 8 6-3 6 3-2-8z" fill="#FF407D"/><circle cx="12" cy="9" r="7" fill="#FFD123"/><circle cx="12" cy="9" r="4" fill="#FFB800"/></svg>AWARDS</div>
+        </div>
+      </div>
+      <div>
+        <div class="grid" style="gap:16px">
+          <button class="pill p-violet"><span class="ic">ABC</span>ABC &amp; Letters</button>
+          <button class="pill p-coral"><span class="ic">123</span>123 &amp; Counting</button>
+          <button class="pill p-teal"><span class="ic">♪</span>Phonics Songs</button>
+          <button class="pill p-yellow"><span class="ic">📖</span>Story Beats</button>
+        </div>
+        <div class="tile" style="margin-top:18px">
+          <ul>
+            <li><b>Background:</b> Studio Indigo, faint doodles (letters, notes, stars) at about 8%.</li>
+            <li><b>Cards:</b> 24 px radius, 2 px violet-tinted border.</li>
+            <li><b>Buttons:</b> pill, 6 px darker bottom edge, block icon left, ALL-CAPS label.</li>
+            <li><b>Bottom nav:</b> STUDY · PLAY · PARENTS · AWARDS. PARENTS stays behind the hold-to-open grown-up gate.</li>
+            <li><b>Sound:</b> taps play notes from a pentatonic scale, so random tapping always sounds nice. Correct = short jingle. Miss = soft "hmm?", never a buzzer.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CALM + VOICE ============ -->
+  <section class="card">
+    <h2>Calm rules &amp; voice</h2><p class="sub">The board is bright neon on dark. These rules keep it toddler-safe.</p>
+    <div class="grid g2">
+      <div class="tile"><h3>Calm rules</h3>
+        <ul>
+          <li>Only one bright colour fills a large area per screen.</li>
+          <li>Nothing flashes. Glows pulse no faster than once a second.</li>
+          <li>Bedtime and Little Lights screens: indigo and soft gold only.</li>
+          <li>Parent area: Cream background, Night Ink text, Nunito.</li>
+          <li>Respect "reduce motion" on the device.</li>
+        </ul></div>
+      <div class="tile"><h3>Voice &amp; tone</h3>
+        <div class="say">
+          <div><span class="bubble">Yay! You found B!</span><span class="bubble">B says "buh"!</span><span class="bubble">Clap with me!</span><span class="bubble">Try again with Kit.</span></div>
+          <div style="text-align:right"><span class="bubble no">Wrong!</span><span class="bubble no">Hurry up!</span><span class="bubble no">Time's up</span><span class="bubble no">Score: 3/10</span></div>
+        </div>
+        <p class="muted" style="margin-top:10px">Sentences of 4 to 8 words. Phonics sound first, then the letter name.</p></div>
+    </div>
+  </section>
+
+  <footer>Foxlings brand guide v3 · details in <code>BRAND-FOX.md</code> · before launch, search the app stores, domains and trademarks for "Foxlings" and "Kit the Fox".</footer>
+</div>
+</body>
+</html>
