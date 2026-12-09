@@ -25,7 +25,7 @@
 <script type="module">
 import { mount } from './kit3d.js';
 import { create, NAMES } from './cast.js';
-import { createThing, THING_FOR } from './things.js';
+import { createThing, THING_FOR, createAnimal } from './things.js';
 
 const grid = document.getElementById('grid'), bar = document.getElementById('bar');
 const stages = [];
@@ -38,7 +38,8 @@ const add = (label, make) => {
   catch (e) { console.error(label, e); stage.textContent = 'error: ' + e.message; }
 };
 const things = location.hash === '#things';
-if (things) Object.entries(THING_FOR).forEach(([w, k], i) => add(String.fromCharCode(65 + i) + ' · ' + w, () => createThing(k)));
+if (location.hash === '#animals') ['cow', 'dog', 'cat', 'duck', 'sheep', 'pig', 'horse', 'chicken', 'rooster', 'lion', 'elephant', 'owl', 'frog', 'bird', 'bee', 'donkey', 'monkey', 'goat'].forEach(k => add(k, () => createAnimal(k)));
+else if (things) Object.entries(THING_FOR).forEach(([w, k], i) => add(String.fromCharCode(65 + i) + ' · ' + w, () => createThing(k)));
 else for (const name of Object.keys(NAMES)) add(NAMES[name], () => create(name));
 const moods = things ? [] : ['idle', 'wave', 'dance', 'cheer', 'sleep'];
 for (const m of moods) {

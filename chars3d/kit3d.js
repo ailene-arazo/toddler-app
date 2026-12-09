@@ -338,6 +338,14 @@ function sharedRenderer() {
 // Transparent, taps only (no drag/zoom for little hands), pauses when the tab is hidden or the stage is off screen.
 // still: true draws a few frames and then holds the pose (wakes for a moment when tapped or resized). Menu tiles use
 // it: every live stage costs a GPU render plus a GPU-to-2D copy each frame, and 4+ live stages froze low-end tablets.
+const probe = document.createElement('canvas'); probe.width = probe.height = 16;
+const probeCtx = probe.getContext('2d', { willReadFrequently: true });
+function hasPixels(c) {
+  probeCtx.clearRect(0, 0, 16, 16); probeCtx.drawImage(c, 0, 0, 16, 16);
+  const d = probeCtx.getImageData(0, 0, 16, 16).data;
+  for (let i = 3; i < d.length; i += 4) if (d[i] > 8) return true;
+  return false;
+}
 export function mount(container, char, { mood = 'idle', onTap, tappable = true, still = false } = {}) {
   if (!webglOK()) return null;
   const { renderer, stages } = sharedRenderer();
@@ -355,8 +363,8 @@ export function mount(container, char, { mood = 'idle', onTap, tappable = true, 
     const dist = Math.max(H / 2 / Math.tan(half), W / 2 / (Math.tan(half) * camera.aspect));
     camera.position.set(0, aimY + 0.15, dist); camera.lookAt(0, aimY, 0); camera.updateProjectionMatrix();
   };
-  let awakeUntil = 0;
-  function wake(ms) { awakeUntil = Math.max(awakeUntil, performance.now() + ms); }
+  let awakeUntil = 0, framesLeft = 0;
+  function wake(ms) { awakeUntil = Math.max(awakeUntil, performance.now() + ms); framesLeft = Math.max(framesLeft, Math.ceil(ms / 50)); }
   const ro = new ResizeObserver(fit); ro.observe(container); fit();
   let visible = true;
   const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) wake(400); }); io.observe(container);   // a still tile scrolled into view draws again
@@ -367,7 +375,10 @@ export function mount(container, char, { mood = 'idle', onTap, tappable = true, 
   let shown, drawn = false; const ready = new Promise(r => (shown = r));
   const stage = {
     frame(dt) {
-      if (still && drawn && performance.now() > awakeUntil) return;   // always draw the first frame: shader compile can outlast the wake window
+      // A still stage keeps drawing until it has shown a real frame and its wake time AND a few frames have passed
+      // (counting frames too, so a slow or throttled device still gets to draw the pose).
+      if (still && drawn && performance.now() > awakeUntil && framesLeft <= 0) return;
+      framesLeft--;
       char.update(dt);
       if (!visible || !canvas.width) return;
       const sz = renderer.getSize(new THREE.Vector2());
@@ -375,7 +386,9 @@ export function mount(container, char, { mood = 'idle', onTap, tappable = true, 
       renderer.render(scene, camera);
       ctx2d.clearRect(0, 0, canvas.width, canvas.height);
       ctx2d.drawImage(renderer.domElement, 0, 0);
-      if (!drawn) { drawn = true; canvas.style.opacity = '1'; shown(); wake(700); }
+      // The first frames after loading can come out empty while the GPU finishes its shaders. Count a frame as drawn only
+      // once a 16x16 probe of it has visible pixels, so a still stage never freezes on an empty frame.
+      if (!drawn && hasPixels(canvas)) { drawn = true; canvas.style.opacity = '1'; shown(); wake(700); }
     },
   };
   let gone = false;

@@ -4,6 +4,7 @@
 import {
   THREE, fur, gloss, matte, furVC, ball, mesh, lathe, tube, plump, gradeY, stick, face, body, feet, arms,
 } from './kit3d.js';
+import { create as createCast } from './cast.js';
 
 const G = () => new THREE.Group();
 const cyl = (r1, r2, h, seg = 40) => new THREE.CylinderGeometry(r1, r2, h, seg);
@@ -472,6 +473,122 @@ THINGS.xylophone = () => {
   g.rotation.x = 0.55; g.position.y = 0.5;
   return g;
 };
+
+// ---------- Animals topic: farm & garden animals, same seated plush body as Kit, each with the features a toddler knows it by ----------
+// A bird on the cast body: wing arms, bird feet, its own head colour.
+function birdie({ coat, head: headCoat = coat, belly, legs, wing = coat, headY = 1.75, bw = 1, bh = 0.95, headScale = [1.1, 1, 1], build }) {
+  const g = G(), b = body(coat, { tummy: belly, w: bw, h: bh }); b.add(feet(legs, { bird: true, spread: 0.28 }));
+  for (const a of arms(wing, { wing: true, x: 0.56 * bw, y: 0.76 * bh })) b.add(a);
+  const head = G(), skull = ball(fur(headCoat), [0, 0, 0], headScale), parts = [skull]; head.add(skull);
+  const add = (m, onFace = true) => { head.add(m); if (onFace) parts.push(m); return m; };
+  build({ head, parts, add, body: b });
+  head.position.y = headY; g.add(b, head); g.scale.setScalar(0.8);
+  return g;
+}
+const roundHorn = (hex, pos, rot, s = 1) => mesh(lathe([[0, 0], [0.11 * s, 0.02], [0.1 * s, 0.16 * s], [0.06 * s, 0.28 * s], [0, 0.32 * s]], 24), gloss(hex), pos, 1, rot);
+
+// Cow: white with black patches, big pink muzzle with nostrils, little horns, floppy side ears, bell, tufted tail.
+THINGS.cow = () => critter({ coat: 0xffffff, belly: 0xffe3ea, paw: 0x3a3340, bw: 1.1, bh: 0.9, headY: 1.68, headScale: [1.15, 1, 1], footSpread: 0.36, build: ({ head, parts, add, body: b }) => {
+  const K = fur(0x2e2a36);
+  for (const [x, y, z, r] of [[0.48, 0.62, 0.22, 0.24], [-0.5, 0.78, 0.05, 0.2], [-0.25, 0.38, -0.42, 0.26], [0.3, 0.92, -0.35, 0.18]]) b.add(ball(K, [x, y, z], [r, r * 0.8, r]));
+  b.add(mesh(new THREE.TorusGeometry(0.42, 0.06, 12, 40), gloss(0xf0393f), [0, 0.98, 0.02], 1, [Math.PI / 2 - 0.15, 0, 0]));
+  b.add(ball(gloss(0xffc93a), [0, 0.82, 0.5], [0.15, 0.17, 0.15]), ball(gloss(0x8a6a1a), [0, 0.68, 0.55], [0.05, 0.04, 0.05]));
+  b.add(mesh(tube([[0, 0.5, -0.52], [0.25, 0.45, -0.72], [0.38, 0.18, -0.74]], () => 0.045), fur(0xffffff)), ball(K, [0.38, 0.12, -0.74], [0.1, 0.15, 0.1]));
+  add(ball(fur(0xffb3c6), [0, -0.38, 0.62], [0.66, 0.42, 0.44]));
+  add(ball(K, [-0.5, 0.52, 0.55], [0.36, 0.3, 0.2], [0, 0, 0.4]), false);
+  for (const s of [-1, 1]) {
+    head.add(roundHorn(0xe8b468, [s * 0.5, 0.78, 0.05], [0, 0, -s * 0.7], 1.6));
+    head.add(ball(fur(0xffffff), [s * 1.12, 0.22, 0], [0.34, 0.14, 0.2], [0, 0, s * 0.3]), ball(fur(0xffb3c6), [s * 1.16, 0.21, 0.07], [0.22, 0.08, 0.1], [0, 0, s * 0.3]));
+  }
+  face(head, parts, { eyeX: 0.38, eyeY: 0.24, blushX: 0.72, blushY: -0.02, mouth: -0.66, mouthSize: 0.8 });
+  for (const s of [-1, 1]) stick(head, parts, ball(matte(0xc75a7c), [0, 0, 0], [0.07, 0.1, 0.03]), s * 0.2, -0.32, 0);
+} });
+
+// Duck: yellow, a wide flat orange bill, orange webbed feet, a little tail flick and head curl.
+THINGS.duck = () => birdie({ coat: 0xffd84a, belly: 0xfff1b0, legs: 0xff9a1f, wing: 0xffc72e, bw: 1.12, bh: 0.85, headY: 1.62, build: ({ head, parts, add, body: b }) => {
+  b.add(ball(fur(0xffc72e), [0, 0.7, -0.6], [0.22, 0.16, 0.32], [-0.7, 0, 0]));
+  add(ball(fur(0xffd84a), [0.05, 0.98, 0.05], [0.12, 0.2, 0.12], [0, 0, -0.4]), false);
+  face(head, parts, { eyeX: 0.36, eyeY: 0.26, blushX: 0.68, blushY: -0.08 });
+  const bill = G(); bill.position.set(0, -0.2, 0.86); head.add(bill);
+  bill.add(ball(gloss(0xff9a1f), [0, 0.04, 0.22], [0.46, 0.11, 0.36]), ball(gloss(0xf07f12), [0, -0.08, 0.16], [0.38, 0.08, 0.28]));
+  for (const s of [-1, 1]) bill.add(ball(matte(0xc25a08), [s * 0.11, 0.14, 0.36], [0.035, 0.015, 0.05]));
+} });
+
+// Rooster: tall red comb and wattle, golden neck, red body and a big arched tail of green and blue feathers.
+THINGS.rooster = () => { const g = birdie({ coat: 0xd9472b, head: 0xffb43a, belly: 0xffc24a, legs: 0xffb21e, wing: 0xb8361f, bw: 1.05, headY: 1.82, build: ({ head, parts, add, body: b }) => {
+  [[-1.1, 0x1f9a62, 0.9], [-0.7, 0x2a5fd6, 1.05], [-0.3, 0x1f9a62, 1.2], [0.3, 0x2a5fd6, 1.2], [0.7, 0x1f9a62, 1.05], [1.1, 0x2a5fd6, 0.9]].forEach(([a, c, l]) =>
+    b.add(mesh(tube([[Math.sin(a) * 0.25, 0.6, -0.4], [Math.sin(a) * 0.75, 1.0 * l, -0.6], [Math.sin(a) * 1.0, 1.45 * l, -0.45], [Math.sin(a) * 0.95, 1.6 * l, -0.2]], plump(0.13, 0.1, 0.8)), fur(c))));
+  b.add(mesh(new THREE.TorusGeometry(0.44, 0.13, 14, 40), fur(0xffb43a), [0, 1.02, 0], 1, [Math.PI / 2, 0, 0]));
+  for (const [z, y, r] of [[0.42, 0.96, 0.24], [0.14, 1.2, 0.3], [-0.18, 1.18, 0.28], [-0.46, 0.98, 0.22]]) add(ball(gloss(0xff2f45), [0, y, z], [0.22, r * 1.5, r]), false);
+  face(head, parts, { eyeX: 0.38, eyeY: 0.16, blushX: 0.66, blushY: -0.12, beak: -0.12, beakColor: 0xffc21e, beakSize: 1.1 });
+  for (const s of [-1, 1]) stick(head, parts, ball(gloss(0xff2f45), [0, 0, 0], [0.11, 0.2, 0.09]), s * 0.09, -0.55, 0.03);
+} }); g.rotation.y = 0.45; return g; };
+
+// Frog: squat and green, a wide flat head with eyes on top bumps, a big wide smile, folded legs and webbed feet.
+THINGS.frog = () => {
+  const g = G(), GR = 0x5ccf5a, GD = 0x3fae48;
+  const b = body(GR, { tummy: 0xdff7b0, w: 1.15, h: 0.72 }); g.add(b);
+  for (const s of [-1, 1]) {
+    b.add(ball(fur(GR), [s * 0.66, 0.3, -0.05], [0.32, 0.28, 0.44]));
+    for (const a of [-0.45, 0, 0.45]) b.add(ball(fur(GD), [s * 0.58 + Math.sin(a) * 0.18, 0.04, 0.44 + Math.cos(a) * 0.12], [0.08, 0.05, 0.17], [0, a, 0]));
+  }
+  for (const a of arms(GR, { paw: GD, len: 0.18, x: 0.52, y: 0.58 })) b.add(a);
+  const head = G(); head.position.y = 1.1; g.add(head);
+  const skull = ball(fur(GR), [0, 0, 0], [1.28, 0.72, 0.95]), parts = [skull]; head.add(skull);
+  for (const s of [-1, 1]) { const bump = ball(fur(GR), [s * 0.5, 0.58, 0.3], [0.38, 0.36, 0.34]); head.add(bump); parts.push(bump); }
+  face(head, parts, { eyeX: 0.5, eyeY: 0.62, eyeSize: 1.15, blushX: 0.85, blushY: -0.05, mouth: -0.16, mouthSize: 1.5 });
+  g.scale.setScalar(0.9);
+  return g;
+};
+
+// Bird: a little bluebird with an orange tummy, a crest, a fan tail and a small yellow beak.
+THINGS.bird = () => birdie({ coat: 0x4fa8f7, belly: 0xff9b5c, legs: 0xff9a1f, wing: 0x2f7fd8, bw: 0.9, headY: 1.72, build: ({ head, parts, add, body: b }) => {
+  for (const a of [-0.4, 0, 0.4]) b.add(ball(fur(0x2f7fd8), [Math.sin(a) * 0.22, 0.42, -0.62], [0.13, 0.08, 0.42], [0.45, a, 0]));
+  for (const [x, rz] of [[-0.06, 0.35], [0.1, -0.2]]) add(ball(fur(0x2f7fd8), [x, 0.95, 0.05], [0.11, 0.22, 0.12], [0, 0, rz]), false);
+  face(head, parts, { eyeX: 0.36, eyeY: 0.14, blushX: 0.64, blushY: -0.12, beak: -0.16, beakColor: 0xffc21e, beakSize: 0.9 });
+} });
+
+// Bee: a round fuzzy yellow bee with black stripes, clear wings, two antennae with bobbles, tiny black feet.
+THINGS.bee = () => {
+  const g = G(), K = fur(0x2e2436), bee = G(); bee.position.y = 1.2; g.add(bee);
+  const bod = ball(fur(0xffd123), [0, 0, 0], [0.95, 1.0, 0.88]); bee.add(bod);
+  for (const y of [-0.2, -0.58]) { const r = 0.95 * Math.sqrt(1 - y * y); bee.add(mesh(new THREE.TorusGeometry(r, 0.1, 12, 48), K, [0, y, 0], [1, 1, 0.93], [Math.PI / 2, 0, 0])); }
+  const wingMat = new THREE.MeshPhysicalMaterial({ color: 0xffffff, transparent: true, opacity: 0.6, roughness: 0.15, clearcoat: 1 });
+  for (const s of [-1, 1]) {
+    bee.add(ball(wingMat, [s * 0.62, 0.72, -0.42], [0.55, 0.32, 0.06], [0.35, s * 0.55, s * 0.55]));
+    bee.add(mesh(tube([[s * 0.2, 0.9, 0.2], [s * 0.3, 1.25, 0.3], [s * 0.5, 1.4, 0.25]], () => 0.03), K), ball(K, [s * 0.52, 1.42, 0.25], 0.1));
+    g.add(ball(K, [s * 0.3, 0.12, 0.2], [0.14, 0.1, 0.18]));
+  }
+  face(bee, [bod], { eyeX: 0.32, eyeY: 0.3, eyeSize: 0.95, blushX: 0.6, blushY: 0.06, mouth: 0.04, mouthSize: 0.85 });
+  return g;
+};
+
+// Monkey: brown, a big cream face and muzzle, round ears, a hair tuft and a long curly tail.
+THINGS.monkey = () => critter({ coat: 0x9a6236, belly: 0xf3d2a8, paw: 0xf3d2a8, bw: 0.85, bh: 0.95, headY: 1.75, headScale: [1.08, 1, 0.98], footSpread: 0.26, build: ({ head, parts, add, body: b }) => {
+  const curl = []; for (let i = 0; i <= 24; i++) { const t = i / 24, a = t * Math.PI * 2.6; curl.push([0.25 + t * 0.4 + Math.cos(a) * 0.16 * t, 0.3 + t * 1.0 + Math.sin(a) * 0.16 * t, -0.55 - t * 0.1]); }
+  b.add(mesh(tube(curl, () => 0.065), fur(0x9a6236)));
+  add(ball(fur(0xf3d2a8), [0, -0.32, 0.58], [0.66, 0.46, 0.46]));
+  for (const s of [-1, 1]) add(ball(fur(0xf3d2a8), [s * 0.3, 0.14, 0.62], [0.36, 0.38, 0.32]));
+  for (const s of [-1, 1]) head.add(ball(fur(0x9a6236), [s * 1.08, 0.08, -0.05], [0.34, 0.34, 0.14]), ball(fur(0xf3d2a8), [s * 1.12, 0.08, 0.04], [0.22, 0.22, 0.08]));
+  for (const [x, rz] of [[-0.12, 0.4], [0.08, -0.2], [0.24, -0.6]]) add(ball(fur(0x7a4a26), [x, 0.95, 0.1], [0.1, 0.22, 0.1], [0, 0, rz]), false);
+  face(head, parts, { eyeX: 0.3, eyeY: 0.16, blushX: 0.6, blushY: -0.2, nose: -0.16, noseColor: 0x6b3f1f, noseSize: 0.7, mouth: -0.42 });
+} });
+
+// Goat: creamy white, curved horns swept back, droopy side ears, a pink-grey muzzle and a little beard.
+THINGS.goat = () => critter({ coat: 0xf6f1e8, belly: 0xffffff, paw: 0x7a6a5a, bw: 0.95, headY: 1.75, headScale: [1.0, 1.05, 1.0], build: ({ head, parts, add }) => {
+  add(ball(fur(0xf0d8d0), [0, -0.42, 0.52], [0.5, 0.42, 0.48]));
+  for (const s of [-1, 1]) {
+    head.add(mesh(tube([[s * 0.3, 0.7, 0.2], [s * 0.42, 1.18, 0.12], [s * 0.62, 1.42, -0.12], [s * 0.78, 1.38, -0.42]], t => 0.15 - 0.09 * t), gloss(0x8a6a48)));
+    head.add(ball(fur(0xf6f1e8), [s * 0.98, 0.05, 0], [0.38, 0.13, 0.2], [0, 0, -s * 0.45]), ball(fur(0xf7b6c8), [s * 1.0, 0.04, 0.08], [0.25, 0.07, 0.1], [0, 0, -s * 0.45]));
+  }
+  add(mesh(lathe([[0, 0], [0.16, 0.06], [0.13, 0.3], [0.05, 0.52], [0, 0.56]], 24), fur(0x8a7a66), [0, -0.78, 0.6], 1, [Math.PI, 0, 0]), false);
+  face(head, parts, { eyeX: 0.36, eyeY: 0.22, blushX: 0.64, blushY: -0.06, mouth: -0.66, mouthSize: 0.75 });
+  for (const s of [-1, 1]) stick(head, parts, ball(matte(0x8a5a5a), [0, 0, 0], [0.05, 0.04, 0.03]), s * 0.14, -0.36, 0);
+} });
+
+// Animals topic key (data.js ANIMALS[].i) → model. Animals that are members of the cast use the cast character itself.
+const CAST_ANIMAL = { sheep: 'pip', chicken: 'hettie', owl: 'hoot', donkey: 'dusty', elephant: 'ellie', lion: 'leo' };
+export const createAnimal = key => CAST_ANIMAL[key] ? createCast(CAST_ANIMAL[key]) : THINGS[key] ? createThing(key) : null;
 
 // LETTERS item → builder key
 export const THING_FOR = {

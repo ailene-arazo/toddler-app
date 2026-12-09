@@ -15,4 +15,6 @@ Rules for toddlers:
 - One consistent style, palette and outline treatment across every asset. Reuse Lumi's face language (round eyes with a white highlight, pink cheeks, small smile).
 - Palette comes from `brand/BRAND.md`. Never use a colour that is not in it without proposing it first.
 
+**Style rule (overrides anything above):** every character, animal and object is a live 3D three.js model in the style of Kit the Fox, built in `chars3d/` from the shared parts in `kit3d.js`. No new flat SVG or emoji pictures of animals, characters or things. Each model must clearly look like the real animal or thing. See `CLAUDE.md`.
+
 When you deliver, always say which files you created and how you checked them (render with headless Chrome and look at the PNG).

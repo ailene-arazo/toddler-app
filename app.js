@@ -202,6 +202,14 @@ const wobble = n => { n.classList.remove('wobble'); void n.offsetWidth; n.classL
 const hop = n => { n.classList.remove('hop'); void n.offsetWidth; n.classList.add('hop'); };
 
 // 3D picture of a letter word (chars3d/things.js), e.g. thing3d({ w: 'Apple', i: 'apple' }). Falls back to pic().
+// 3D animal for the Animals topic and its games (chars3d/things.js createAnimal). Many sit on one screen, so they hold still
+// until tapped (see mount's `still`). The flat picture shows only while 3D loads or without WebGL.
+function animal3d(a, cls = 'art') {
+  const box = el('div', cls + ' thing3d animal3d'), flat = pic(a); box.append(flat);
+  box.live = live3d(box, flat, lib => lib.createAnimal && lib.createAnimal(a.i), 'idle', true);
+  box.tap = () => { if (box.live.stage) box.live.stage.char.tap(); };
+  return box;
+}
 function thing3d(item, cls = 'art') {
   const box = el('div', cls + ' thing3d'), flat = pic(item); box.append(flat);
   box.live = live3d(box, flat, lib => lib.THING_FOR[item.w] && lib.createThing(lib.THING_FOR[item.w]));
@@ -214,14 +222,14 @@ function thing3d(item, cls = 'art') {
 // The SVG name picks the 3D species and its mood: -sleepy → sleep, -giggle → dance, -brave → wave, others → idle.
 let cast3d = null;
 const loadCast3d = () => (cast3d = cast3d || Promise.all([import('./chars3d/kit3d.js'), import('./chars3d/cast.js'), import('./chars3d/things.js')])
-  .then(([kit, cast, things]) => ({ mount: kit.mount, create: cast.create, createThing: things.createThing, THING_FOR: things.THING_FOR }))
+  .then(([kit, cast, things]) => ({ mount: kit.mount, create: cast.create, createThing: things.createThing, THING_FOR: things.THING_FOR, createAnimal: things.createAnimal }))
   .catch(e => { console.warn('3D cast unavailable', e); return null; }));
 // Live 3D stage inside `box`, built by make(lib) once the 3D code has loaded; `fallback` stays if it can't.
 // Returns a handle whose .stage appears later (null until then, or forever without WebGL).
 function live3d(box, fallback, make, mood = 'idle', still = false) {
-  const h = { stage: null }, myRun = run;
+  const h = { stage: null }, myScreen = screenNo;
   loadCast3d().then(lib => {
-    if (!lib || myRun !== run || !box.isConnected) return;
+    if (!lib || myScreen !== screenNo || !box.isConnected) return;
     const obj = make(lib); if (!obj) return;
     h.stage = lib.mount(box, obj, { mood, tappable: false, still });
     if (!h.stage) return;
@@ -257,10 +265,10 @@ document.addEventListener('pointerdown', e => {
 }, { passive: true });
 
 // ---------- Screen plumbing ----------
-let run = 0, cleanups = [];
+let run = 0, cleanups = [], screenNo = 0;   // run also bumps when speech restarts; screenNo only when the screen changes
 const onLeave = fn => cleanups.push(fn);
 function go(render, theme = 'day') {
-  run++; stopSpeech();
+  run++; screenNo++; stopSpeech();
   cleanups.forEach(f => f()); cleanups = [];
   document.querySelectorAll('.floaty, .spark, .overlay, .lltoast').forEach(n => n.remove());
   document.body.dataset.theme = theme;
@@ -492,8 +500,9 @@ function meet(titleText, items, { onTap, back, play, hostName, art = it => pic(i
     const playBtn = button('playnow', null, play); playBtn.append(icon('play'), el('span', null, "Let's play!"));
     items.forEach(it => {
       const lab = el('span', 'cardlab', label(it));
-      const card = button('card', null, async () => { hop(card); seen.add(it); await onTap(it, lab); if (seen.size >= Math.min(3, items.length)) playBtn.classList.add('ready'); });
-      card.append(art(it), lab); grid.append(card);
+      const pict = art(it);
+      const card = button('card', null, async () => { hop(card); pict.tap && pict.tap(); seen.add(it); await onTap(it, lab); if (seen.size >= Math.min(3, items.length)) playBtn.classList.add('ready'); });
+      card.append(pict, lab); grid.append(card);
     });
     screen(titleText, back, {}, grid, playBtn, host(hostName));
   }, theme);
@@ -502,7 +511,7 @@ function meet(titleText, items, { onTap, back, play, hostName, art = it => pic(i
 // ---------- Animals (Pip meets, Ellie plays) ----------
 function animalsMeet() {
   meet('Animals', ANIMALS, {
-    back: learnMenu, hostName: 'pip', play: whoSays,
+    back: learnMenu, hostName: 'pip', play: whoSays, art: a => animal3d(a),
     onTap: async (a, lab) => { await say(a.w, lab); await sound(a.s, .9); await say(`The ${a.w} says ${a.say}!`); },
   });
 }
@@ -510,7 +519,7 @@ function whoSays() {
   quiz({
     topic: 'animals', titleText: 'Who says that?', back: animalsMeet, hostName: 'ellie', pool: ANIMALS, keyOf: a => a.i,
     ask: async a => { await sound(a.s, .9); await say(`Who says ${a.say}?`); },
-    right: a => `Yes! The ${a.w}!`, draw: a => pic(a),
+    right: a => `Yes! The ${a.w}!`, draw: a => animal3d(a),
   });
 }
 
@@ -1564,6 +1573,7 @@ function memory({ topic, titleText, back, hostName, pool, draw, speak, onMatch, 
       const card = button('mcard', null, async () => {
         if (busy || card.classList.contains('up')) return;
         card.classList.add('up'); open.push([card, it]); say(speak(it, side));
+        const pict = card.querySelector('.mfront > *'); if (pict && pict.tap) pict.tap();   // a 3D animal hops as its card turns over
         if (open.length < 2) return;
         busy = true;
         const [[c1, a1], [c2, a2]] = open; open = [];
@@ -1586,7 +1596,7 @@ function memory({ topic, titleText, back, hostName, pool, draw, speak, onMatch, 
 function matchPairs() {
   memory({
     topic: 'match', titleText: 'Match Two', back: playMenu, hostName: 'ellie', pool: ANIMALS, intro: LINES.matchTwo, outro: LINES.ellie,
-    draw: a => img(I(a.i), 'art'), speak: a => a.w, onMatch: a => sound(a.s, .8),
+    draw: a => animal3d(a), speak: a => a.w, onMatch: a => sound(a.s, .8),
   });
 }
 
@@ -1717,7 +1727,7 @@ function noahCount(n) {
     for (let i = 0; i < n; i++) {
       const a = ANIMALS.find(x => x.i === NOAH[i]);
       const o = button('obj', null, () => { hop(o); sound(a.s, .8); say(String(i + 1)); });
-      o.append(img(I(NOAH[i]), 'art')); objs.push(o); stage.append(o);
+      o.append(animal3d(a)); objs.push(o); stage.append(o);
     }
     const tell = async () => {
       const mine = ++run; await say(LINES.noah);

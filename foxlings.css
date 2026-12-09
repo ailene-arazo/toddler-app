@@ -357,3 +357,9 @@ body[data-theme="pray"] .title { -webkit-text-stroke-color: #5A4A1F; color: #FFE
 .instr .art { width: auto; height: min(22vh, 170px); max-width: 90%; }
 .instr .cardlab { font-size: clamp(1.1rem, 3vw, 1.6rem); }
 @media (max-width: 640px) { .instruments { grid-template-columns: repeat(2, 1fr); padding-left: 18px; padding-bottom: 150px; } .instr .art { height: 16vh; } }
+
+/* 3D animals (animal3d in app.js): a square stage the size of the old picture; the canvas fills it */
+.animal3d { position: relative; width: 100%; max-width: 240px; aspect-ratio: 1; margin: -6% 0 -4%; overflow: hidden; border-radius: 18px; }
+.animal3d canvas { position: absolute; inset: 0; width: 100% !important; height: 100% !important; }
+.animal3d .art { width: 100%; height: 100%; object-fit: contain; }
+.mfront .animal3d, .obj .animal3d { width: 90%; max-width: none; }
