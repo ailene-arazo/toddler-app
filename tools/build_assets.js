@@ -28,7 +28,7 @@ walk([D.ANIMALS, D.SKY_ITEMS, D.PLANETS, D.COLOR_ITEMS, D.SHAPE_ITEMS, D.WORD_SE
 D.SHAPE_ITEMS.forEach(s => items.add(s.i + '-slot'));
 items.forEach(i => files.add(`brand/kit/items/${i}.svg`));
 // real sounds
-[...D.ANIMALS, ...D.INSTRUMENTS].forEach(a => files.add(`sounds/${a.s}.mp3`));
+[...D.ANIMALS, ...D.INSTRUMENTS].filter(a => a.s).forEach(a => files.add(`sounds/${a.s}.mp3`));   // piano has no clip: it is synthesised
 
 const list = [...files].sort();
 const missing = list.filter(f => !fs.existsSync(path.join(ROOT, f)));

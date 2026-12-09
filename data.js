@@ -111,6 +111,8 @@ const COUNT_THINGS = [
 const BIG_SMALL = ['elephant', 'ball', 'sun', 'apple', 'cow', 'star', 'car', 'balloon'];
 // Each card opens a playable instrument (kit = which screen; name = its title; line = what Leo says).
 const INSTRUMENTS = [
+  { i: 'piano', w: 'piano', s: null, kit: 'piano', name: 'Piano', line: 'Play the piano! Slide your finger along the keys!' },
+  { i: 'guitar', w: 'guitar', s: null, kit: 'guitar', name: 'Guitar', line: 'Swipe across the strings to strum the guitar!' },
   { i: 'drum', w: 'drum', s: 'drum', kit: 'drums', name: 'Drum kit', line: 'Bang the drums!' },
   { i: 'bell', w: 'bell', s: 'bell', kit: 'bells', name: 'Bells', line: 'Ring the bells!' },
   { i: 'xylophone', w: 'xylophone', s: 'xylophone', kit: 'xylophone', name: 'Xylophone', line: 'Tap the xylophone!' },

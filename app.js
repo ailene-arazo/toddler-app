@@ -1121,36 +1121,16 @@ function phonicsScreen() {
   });
 }
 
-// ---------- Music & Move (Leo): pick an instrument, then play it for real ----------
+// ---------- Music (Leo): pick an instrument card, then play it for real ----------
 function musicScreen() {
   go(() => {
     const row = el('div', 'instruments');
     INSTRUMENTS.forEach(ins => {
-      const b = button('instr', null, async () => { hop(b); sound(ins.s, .8); await sleep(250); instrumentScreen(ins); });
+      const b = button('instr', null, async () => { hop(b); if (ins.s) sound(ins.s, .8); else if (ins.kit === 'guitar') strum(GUITAR_CHORDS[0].notes, 1, .7); else [60, 64, 67].forEach(n => pianoNote(n, .7)); await sleep(250); instrumentScreen(ins); });
       b.append(img(I(ins.i), 'art'), el('span', 'cardlab', ins.w)); row.append(b);
     });
-    const keys = el('div', 'keys nopop');
-    const KEYC = ['#FF6B1A', '#FFD123', '#FFD123', '#FF6B1A', '#00E5C8', '#00E5C8', '#A574FF', '#FF407D'];
-    [60, 62, 64, 65, 67, 69, 71, 72].forEach((n, i) => {
-      const k = button('key', null, null);
-      k.addEventListener('pointerdown', () => { hop(k); tone(midi(n), .5, 'triangle', .16); });
-      k.style.setProperty('--c', KEYC[i]); k.style.height = (190 - i * 12) + 'px'; keys.append(k);
-    });
-    const sing = button('playnow ready', null, () => singAlong()); sing.append(icon('play'), el('span', null, "Let's sing!"));
-    const lyric = el('div', 'qpill lyric', 'This Little Light of Mine');
-    screen('Music', playMenu, {}, row, keys, lyric, sing, host('leo'));
+    screen('Music', playMenu, {}, row, host('leo'));
     say(LINES.music);
-    async function singAlong() {
-      const mine = ++run; await say(LINES.songTime);
-      for (let i = 0; i < SONG.lines.length; i++) {
-        if (mine !== run) return;
-        lyric.textContent = SONG.lines[i];
-        SONG.notes[i].forEach((n, j) => tone(midi(n), .3, 'triangle', .11, j * .34));
-        await say(SONG.lines[i], lyric);
-        await sleep(Math.max(0, SONG.notes[i].length * 340 - 600));
-      }
-      if (mine === run) { stars(10); await giveSticker('music'); }
-    }
   });
 }
 
@@ -1296,11 +1276,232 @@ function drumKitSvg(kit) {
   return svg;
 }
 
+// ---------- Piano: a warm synthesised piano (no recording needed) ----------
+// Each note = a few harmonics through a closing low-pass filter, with a fast hammer attack and a long fade,
+// so it sounds like a soft upright piano rather than a beep. Higher notes fade faster, like a real piano.
+function pianoNote(n, vel = 1) {
+  const c = inst.out(), t = c.currentTime, f = midi(n), dur = Math.max(1.2, 3.2 - (n - 48) * .05);
+  const lp = c.createBiquadFilter(); lp.type = 'lowpass'; lp.Q.value = .7;
+  lp.frequency.setValueAtTime(Math.min(f * 9, 9000), t); lp.frequency.exponentialRampToValueAtTime(Math.max(f * 2, 500), t + dur * .6);
+  const g = c.createGain(); g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.26 * vel, t + .006);
+  g.gain.exponentialRampToValueAtTime(.09 * vel, t + .35); g.gain.exponentialRampToValueAtTime(.0001, t + dur);
+  lp.connect(g); g.connect(c.destination);
+  [[1, 1, 'triangle'], [2, .45, 'sine'], [3, .2, 'sine'], [4, .1, 'sine']].forEach(([h, v, type], i) => {
+    const o = c.createOscillator(), og = c.createGain(); o.type = type;
+    o.frequency.value = f * h; o.detune.value = i ? (i % 2 ? 3 : -3) : 0;   // tiny detune = the slight shimmer of real strings
+    og.gain.value = v; o.connect(og); og.connect(lp); o.start(t); o.stop(t + dur + .05);
+  });
+  const k = inst.noise(c, .03), kf = c.createBiquadFilter(); kf.type = 'bandpass'; kf.frequency.value = 2500;   // the felt hammer "tok"
+  k.connect(kf); kf.connect(inst.env(c, t, .05 * vel, .03)); k.start(t);
+}
+// Two octaves, C to C. White keys show a colour dot and the note name; slide a finger to glide along the keys.
+const PIANO_WHITE = [48, 50, 52, 53, 55, 57, 59, 60, 62, 64, 65, 67, 69, 71, 72];
+const NOTE_NAMES = { 0: 'C', 2: 'D', 4: 'E', 5: 'F', 7: 'G', 9: 'A', 11: 'B' };
+const NOTE_COLORS = { 0: '#FF407D', 2: '#FF6B1A', 4: '#FFD123', 5: '#4FD86B', 7: '#00E5C8', 9: '#3D8BF2', 11: '#A574FF' };
+const PIANO_SONGS = [   // tap-along tunes: the next key to play glows
+  { name: 'Twinkle Twinkle', notes: [60, 60, 67, 67, 69, 69, 67, 65, 65, 64, 64, 62, 62, 60] },
+  { name: 'Mary Had a Little Lamb', notes: [64, 62, 60, 62, 64, 64, 64, 62, 62, 62, 64, 67, 67] },
+];
+function pianoBoard() {
+  const wrap = el('div', 'piano'), keys = el('div', 'pkeys');
+  const byNote = new Map();
+  const add = (n, black, left) => {
+    const k = el('div', black ? 'pkey black' : 'pkey white'); k.dataset.n = n;
+    if (black) k.style.left = left + '%';
+    else { const pc = n % 12; k.style.setProperty('--d', NOTE_COLORS[pc]); k.append(el('span', 'pdot'), el('span', 'pname', NOTE_NAMES[pc])); }
+    k.setAttribute('role', 'button'); k.setAttribute('aria-label', 'Note ' + (NOTE_NAMES[n % 12] || '') + (black ? ' sharp' : ''));
+    keys.append(k); byNote.set(n, k);
+  };
+  PIANO_WHITE.forEach(n => add(n, false));
+  const w = 100 / PIANO_WHITE.length;
+  PIANO_WHITE.forEach((n, i) => { if ([0, 2, 5, 7, 9].includes(n % 12) && i < PIANO_WHITE.length - 1) add(n + 1, true, (i + 1) * w - w * .3); });
+  // pointer handling: each finger plays the key under it, and plays again when it slides onto a new key
+  const fingers = new Map();
+  const press = k => { pianoNote(+k.dataset.n); k.classList.add('down'); onNote(+k.dataset.n); };
+  const keyAt = (x, y) => { const t = document.elementFromPoint(x, y); return t && t.closest && t.closest('.pkey'); };
+  keys.addEventListener('pointerdown', e => {
+    e.preventDefault(); const k = keyAt(e.clientX, e.clientY); if (!k) return;
+    try { keys.setPointerCapture(e.pointerId); } catch {}
+    fingers.set(e.pointerId, k); press(k);
+  });
+  keys.addEventListener('pointermove', e => {
+    if (!fingers.has(e.pointerId)) return;
+    const k = keyAt(e.clientX, e.clientY), was = fingers.get(e.pointerId);
+    if (k && k !== was) { was && was.classList.remove('down'); fingers.set(e.pointerId, k); press(k); }
+  });
+  const lift = e => { const k = fingers.get(e.pointerId); if (k) k.classList.remove('down'); fingers.delete(e.pointerId); };
+  ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(ev => keys.addEventListener(ev, lift));
+  // tap-along songs
+  let song = null, step = 0;
+  const glow = () => { byNote.forEach(k => k.classList.remove('next')); if (song) byNote.get(song.notes[step]).classList.add('next'); };
+  const onNote = n => {
+    if (!song || n !== song.notes[step]) return;
+    step++;
+    if (step >= song.notes.length) { song = null; glow(); stars(10); sfx.win(); say(rand(PRAISE)); songBtns.forEach(b => b.classList.remove('on')); return; }
+    glow();
+  };
+  const songBtns = PIANO_SONGS.map(s => {
+    const b = button('psong', null, () => {
+      const on = song !== s; song = on ? s : null; step = 0; glow();
+      songBtns.forEach(x => x.classList.toggle('on', x === b && on));
+      if (on) s.notes.slice(0, 4).forEach((n, i) => setTimeout(() => pianoNote(n, .6), i * 380));   // hum the start of the tune
+    });
+    b.append(icon('note'), el('span', null, s.name)); return b;
+  });
+  wrap.append(el('div', 'psongs', null, songBtns), el('div', 'pcase', null, [keys]));
+  return wrap;
+}
+
+// ---------- Guitar: plucked strings simulated with Karplus-Strong (a burst of noise fed round a tuned delay line) ----------
+// That is how a real string behaves: the pluck starts bright and noisy and settles into a warm, fading tone.
+const stringBufs = new Map();
+function stringBuf(n) {
+  if (stringBufs.has(n)) return stringBufs.get(n);
+  const c = ctx(), sr = c.sampleRate, len = Math.round(sr * 3.2), buf = c.createBuffer(1, len, sr), y = buf.getChannelData(0);
+  const D = sr / midi(n) - .5, decay = .996 - Math.max(0, n - 55) * .0004;   // higher strings ring a little shorter
+  const P = Math.ceil(D) + 2;
+  for (let i = 0; i < P; i++) y[i] = (Math.random() * 2 - 1) * (1 - i / P * .5);   // the pick: noise, softer at the end
+  for (let i = 1; i < P; i++) y[i] = .5 * (y[i] + y[i - 1]);                          // round off the pick (a felt pick, not a wire)
+  const at = x => { const a = Math.floor(x), f = x - a; return (y[a] || 0) * (1 - f) + (y[a + 1] || 0) * f; };
+  for (let i = P; i < len; i++) { const x = i - D; y[i] = decay * .5 * (at(x) + at(x - 1)); }
+  let peak = 0; for (let i = 0; i < len; i++) peak = Math.max(peak, Math.abs(y[i]));
+  const k = .9 / (peak || 1); for (let i = 0; i < len; i++) y[i] *= k;
+  stringBufs.set(n, buf); return buf;
+}
+const ringing = new Map();          // string index -> its current voice, so re-plucking a string stops the old note
+function pluck(n, s = 0, vel = 1, when = 0) {
+  const c = inst.out(), t = c.currentTime + when;
+  const old = ringing.get(s); if (old) { old.g.gain.setTargetAtTime(.0001, t, .015); old.src.stop(t + .1); }
+  const src = c.createBufferSource(), g = c.createGain(), body = c.createBiquadFilter();
+  body.type = 'peaking'; body.frequency.value = 180; body.gain.value = 6; body.Q.value = 1;   // the warm boom of a wooden body
+  src.buffer = stringBuf(n); g.gain.value = .3 * vel;
+  src.connect(body); body.connect(g); g.connect(c.destination); src.start(t);
+  ringing.set(s, { src, g });
+}
+// strum: every string in turn, 22 ms apart; dir 1 = down (low to high), -1 = up
+function strum(notes, dir = 1, vel = 1) {
+  const order = notes.map((n, s) => [n, s]); if (dir < 0) order.reverse();
+  order.forEach(([n, s], i) => pluck(n, s, vel * (1 - i * .04), i * .022));
+}
+// Easy open chords, low E string first (MIDI notes). Colours match the chord buttons and the strings light up in them.
+const GUITAR_CHORDS = [
+  { w: 'C', c: '#FF407D', notes: [43, 48, 52, 55, 60, 64] },
+  { w: 'G', c: '#00E5C8', notes: [43, 47, 50, 55, 59, 67] },
+  { w: 'D', c: '#FFD123', notes: [42, 45, 50, 57, 62, 66] },
+  { w: 'Am', c: '#A574FF', notes: [40, 45, 52, 57, 60, 64] },
+  { w: 'Em', c: '#FF6B1A', notes: [40, 47, 52, 55, 59, 64] },
+];
+// The guitar drawing: an acoustic guitar lying on its side (headstock left, body right), seen from the front.
+// Strings run from the nut to the bridge; low E is the top string, as a child holding it would see.
+const G_NUT = 132, G_BRIDGE = 884;
+function guitarSvg() {
+  const S = svgEl, svg = S('svg', { viewBox: '0 0 1000 380', class: 'gsvg', role: 'group', 'aria-label': 'Guitar strings' });
+  const defs = S('defs');
+  defs.innerHTML = `
+    <linearGradient id="gWood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F7C47A"/><stop offset=".45" stop-color="#EFA54E"/><stop offset="1" stop-color="#C9772C"/></linearGradient>
+    <linearGradient id="gNeck" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6B3F24"/><stop offset=".5" stop-color="#4E2C18"/><stop offset="1" stop-color="#3A2010"/></linearGradient>
+    <radialGradient id="gHole" cx="50%" cy="45%" r="55%"><stop offset="0" stop-color="#2A160A"/><stop offset="1" stop-color="#140A04"/></radialGradient>`;
+  svg.append(defs);
+  // body: upper bout near the neck, a waist, then the bigger lower bout
+  const bodyPath = 'M545 110 C565 74 590 66 618 66 C658 66 682 92 708 102 C736 112 752 24 848 24 C940 24 990 104 990 190 '
+    + 'C990 276 940 356 848 356 C752 356 736 268 708 278 C682 288 658 314 618 314 C590 314 565 306 545 270 Z';
+  svg.append(
+    S('path', { d: bodyPath, fill: '#7A3E16', transform: 'translate(0 7)' }),                     // edge / shadow
+    S('path', { d: bodyPath, fill: 'url(#gWood)', stroke: '#7A3E16', 'stroke-width': 7 }),
+    S('path', { d: bodyPath, fill: 'none', stroke: '#FFE3B0', 'stroke-width': 3, transform: 'translate(767 190) scale(.955) translate(-767 -190)', opacity: .7 }),   // binding
+    S('ellipse', { cx: 840, cy: 92, rx: 70, ry: 22, fill: '#fff', opacity: .18 }),                 // shine
+    // pickguard under the sound hole, then the hole and its rosette rings
+    S('path', { d: 'M640 236 C690 300 770 292 770 232 C770 214 752 204 732 212 Z', fill: '#5A2E12', opacity: .55 }),
+    S('circle', { cx: 668, cy: 190, r: 74, fill: 'none', stroke: '#FFD123', 'stroke-width': 9 }),
+    S('circle', { cx: 668, cy: 190, r: 64, fill: 'none', stroke: '#FF6B1A', 'stroke-width': 5 }),
+    S('circle', { cx: 668, cy: 190, r: 57, fill: 'url(#gHole)' }),
+  );
+  // neck + fretboard (frets get closer together up the neck, like a real one), fret dots at 3, 5, 7, 9 and 12
+  svg.append(S('rect', { x: 118, y: 158, width: 470, height: 64, rx: 6, fill: 'url(#gNeck)' }));
+  const fret = k => G_NUT + (G_BRIDGE - G_NUT) * (1 - Math.pow(2, -k / 12));
+  for (let k = 1; k <= 13; k++) svg.append(S('rect', { x: fret(k) - 2.5, y: 158, width: 5, height: 64, fill: '#DCE1EE' }));
+  [3, 5, 7, 9].forEach(k => svg.append(S('circle', { cx: (fret(k) + fret(k - 1)) / 2, cy: 190, r: 7, fill: '#FFF8EC' })));
+  [176, 204].forEach(cy => svg.append(S('circle', { cx: (fret(12) + fret(11)) / 2, cy, r: 6, fill: '#FFF8EC' })));
+  // headstock with six tuning pegs, and the nut
+  svg.append(
+    S('path', { d: 'M126 156 L40 128 C22 124 12 134 12 150 V230 C12 246 22 256 40 252 L126 224 Z', fill: '#7A3E16' }),
+    S('path', { d: 'M118 164 L46 142 C34 140 28 146 28 156 V224 C28 234 34 240 46 238 L118 216 Z', fill: '#5A2E12' }),
+  );
+  [[42, 128], [74, 138], [106, 148], [42, 252], [74, 242], [106, 232]].forEach(([x, y]) => {
+    const up = y < 190;
+    svg.append(S('rect', { x: x - 4, y: up ? y - 22 : y, width: 8, height: 22, fill: '#B9AEE6' }),
+      S('ellipse', { cx: x, cy: up ? y - 26 : y + 26, rx: 13, ry: 10, fill: '#FFF8EC', stroke: '#B9AEE6', 'stroke-width': 3 }),
+      S('circle', { cx: x, cy: up ? y + 14 : y - 14, r: 6, fill: '#DCE1EE' }));
+  });
+  svg.append(S('rect', { x: G_NUT - 6, y: 156, width: 10, height: 68, rx: 3, fill: '#FFF8EC' }));
+  // bridge with its six pins
+  svg.append(S('rect', { x: G_BRIDGE - 14, y: 128, width: 40, height: 124, rx: 12, fill: '#4E2C18' }),
+    S('rect', { x: G_BRIDGE - 4, y: 136, width: 6, height: 108, rx: 3, fill: '#FFF8EC' }));
+  // the six strings: low E on top. Bronze wound strings, silver plain ones; they fan out a little toward the bridge.
+  const strings = S('g', { class: 'gstrs' });
+  for (let s = 0; s < 6; s++) {
+    const y1 = 170 + s * 8, y2 = 158 + s * 12.8;
+    strings.append(S('line', { x1: G_NUT, y1, x2: G_BRIDGE, y2, class: 'gstr', 'data-s': s, stroke: s < 3 ? '#E9C27A' : '#EEF1F8', 'stroke-width': 5.5 - s * .7, 'stroke-linecap': 'round' }));
+    svg.append(S('circle', { cx: G_BRIDGE + 14, cy: y2, r: 4.5, fill: '#FFF8EC' }));
+  }
+  svg.append(strings);
+  return svg;
+}
+
+function guitarBoard() {
+  let chord = GUITAR_CHORDS[0];
+  const wrap = el('div', 'guitar');
+  // chord buttons
+  const chordRow = el('div', 'gchords');
+  const chordBtns = GUITAR_CHORDS.map(ch => {
+    const b = button('gchord', ch.w, () => { chord = ch; sync(); strum(ch.notes, 1, .8); });
+    b.style.setProperty('--c', ch.c); chordRow.append(b); return b;
+  });
+  // the guitar drawing; a finger anywhere on it plays the strings
+  const body = el('div', 'gbody'), svg = guitarSvg(); body.append(svg);
+  const strings = [...svg.querySelectorAll('.gstr')];
+  const sync = () => {
+    chordBtns.forEach((b, i) => b.classList.toggle('on', GUITAR_CHORDS[i] === chord));
+    body.style.setProperty('--chord', chord.c);
+  };
+  const ring = s => { const st = strings[s]; st.classList.remove('ring'); void st.getBoundingClientRect(); st.classList.add('ring'); };
+  const hitString = s => { pluck(chord.notes[s], s); ring(s); };
+  // a finger plucks every string it crosses; a tap plucks the nearest string
+  const centres = () => strings.map(st => { const r = st.getBoundingClientRect(); return r.top + r.height / 2; });
+  const fingers = new Map();
+  body.addEventListener('pointerdown', e => {
+    e.preventDefault(); try { body.setPointerCapture(e.pointerId); } catch {}
+    const cs = centres(); let best = 0;
+    cs.forEach((y, i) => { if (Math.abs(y - e.clientY) < Math.abs(cs[best] - e.clientY)) best = i; });
+    fingers.set(e.pointerId, { y: e.clientY, cs, moved: false });
+    hitString(best);
+    fingers.get(e.pointerId).last = best;
+  });
+  body.addEventListener('pointermove', e => {
+    const f = fingers.get(e.pointerId); if (!f) return;
+    const lo = Math.min(f.y, e.clientY), hi = Math.max(f.y, e.clientY), down = e.clientY > f.y;
+    const crossed = f.cs.map((y, i) => i).filter(i => f.cs[i] > lo && f.cs[i] <= hi && i !== f.last);
+    if (!down) crossed.reverse();
+    crossed.forEach((s, k) => { pluck(chord.notes[s], s, 1, k * .012); ring(s); f.last = s; });
+    f.y = e.clientY;
+  });
+  ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(ev => body.addEventListener(ev, e => fingers.delete(e.pointerId)));
+  // a big strum button for little ones who tap rather than swipe
+  const strumBtn = button('gstrum', null, () => { strum(chord.notes, 1); strings.forEach((_, s) => setTimeout(() => ring(s), s * 22)); });
+  strumBtn.append(icon('note'), el('span', null, 'Strum!'));
+  wrap.append(chordRow, body, strumBtn);
+  sync();
+  setTimeout(() => new Set(GUITAR_CHORDS.flatMap(c => c.notes)).forEach(stringBuf), 0);   // build every string sound up front
+  return wrap;
+}
+
 // One screen per instrument. Big pads shaped like the real thing; each pad flashes and bounces when hit.
 function instrumentScreen(ins) {
   go(() => {
     const pads = el('div', 'kit kit-' + ins.kit + ' nopop');
     if (ins.kit === 'drums') pads.append(drumKitSvg(KITS.drums));
+    else if (ins.kit === 'piano') pads.append(pianoBoard());
+    else if (ins.kit === 'guitar') pads.append(guitarBoard());
     else KITS[ins.kit].forEach((p, i) => {
       const b = button('pad pad-' + p.k, null, null);
       b.style.setProperty('--c', p.c);

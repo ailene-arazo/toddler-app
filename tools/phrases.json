@@ -3640,6 +3640,26 @@
   "text": "Yes! The small balloon!"
  },
  {
+  "key": "piano",
+  "voice": "leo",
+  "text": "piano"
+ },
+ {
+  "key": "Play the piano! Slide your finger along the keys!",
+  "voice": "leo",
+  "text": "Play the piano! Slide your finger along the keys!"
+ },
+ {
+  "key": "guitar",
+  "voice": "leo",
+  "text": "guitar"
+ },
+ {
+  "key": "Swipe across the strings to strum the guitar!",
+  "voice": "leo",
+  "text": "Swipe across the strings to strum the guitar!"
+ },
+ {
   "key": "drum",
   "voice": "leo",
   "text": "drum"

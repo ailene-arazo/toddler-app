@@ -228,7 +228,7 @@ body[data-theme="space"] .cardlab { color: #fff; } body[data-theme="space"] .spe
 .piece.lift { transition: none; z-index: 20; filter: drop-shadow(0 14px 14px rgba(74, 59, 59, .25)); }
 
 /* music */
-.instruments { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; padding: 10px 18px; }
+.instruments { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 14px; padding: 10px 18px; }
 .instr { border: 0; border-radius: 28px; background: #fff; padding: 10px; display: flex; flex-direction: column; align-items: center; box-shadow: 0 6px 0 rgba(74, 59, 59, .1); }
 .instr .art { width: 90%; }
 .keys { display: flex; justify-content: center; align-items: flex-end; gap: 8px; padding: 10px 18px; }
