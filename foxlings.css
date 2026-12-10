@@ -184,11 +184,16 @@ body[data-theme="pray"] .title { -webkit-text-stroke-color: #5A4A1F; color: #FFE
 
 /* drum kit: one drawing of a real kit; each drum and cymbal is its own tap target */
 .kit-drums { display: flex; align-items: center; justify-content: center; }
+/* the drum kit and the guitar are drawings: centre them on the screen (Leo is hidden on these screens) */
+.kit.kit-drums, .kit.kit-guitar { padding-left: clamp(14px, 4vw, 40px); padding-right: clamp(14px, 4vw, 40px); }
+.drumsvg, .guitar { margin: 0 auto; }
+.drumsvg { cursor: pointer; }
 .drumsvg { width: 100%; max-width: 1000px; max-height: calc(100vh - 130px); overflow: visible; touch-action: none; }
 .dpiece { cursor: pointer; outline: none; -webkit-tap-highlight-color: transparent; }
 .dpiece .dart { transform-box: fill-box; transform-origin: 50% 50%; }
 .dpiece.hit .dart { animation: drumhit .22s ease-out; }
 .dpiece.hit .dhead { filter: brightness(1.12) drop-shadow(0 0 14px rgba(255, 209, 35, .9)); }
+.dpiece.hit .dart { filter: drop-shadow(0 0 16px rgba(255, 209, 35, .85)); }
 .dp-crash.hit .dart, .dp-ride.hit .dart, .dp-hat.hit .dart { animation: cymswing .6s ease-out; transform-origin: 50% 0; }
 .dpiece:focus-visible .dart { filter: drop-shadow(0 0 0 4px #fff); }
 .dlab rect { filter: drop-shadow(0 3px 0 rgba(10, 5, 30, .4)); }
@@ -243,7 +248,7 @@ body[data-theme="pray"] .title { -webkit-text-stroke-color: #5A4A1F; color: #FFE
 .kit-xylophone .padlab { font-size: clamp(.8rem, 2vw, 1.05rem); padding: 3px 8px; }
 
 /* bells: bell shapes, biggest (lowest) on the left */
-.kit-bells { grid-template-columns: repeat(6, 1fr); align-items: end; max-width: 900px; margin: 0 auto; width: 100%; }
+.kit-bells { grid-template-columns: repeat(6, 1fr); align-content: center; align-items: end; max-width: 900px; margin: 0 auto; width: 100%; padding-left: clamp(14px, 4vw, 40px); padding-right: clamp(14px, 4vw, 40px); }
 .kit-bells .pad { width: calc(100% * var(--s)); max-width: min(170px, 40vh); aspect-ratio: .85; }
 .kit-bells .padart { border-radius: 50% 50% 18% 18% / 60% 60% 18% 18%; }
 .kit-bells .padart::after { content: ""; position: absolute; left: 50%; bottom: -14px; width: 26px; height: 26px; margin-left: -13px; border-radius: 50%; background: #FFD123; box-shadow: 0 4px 0 #C99C00; }

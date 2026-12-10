@@ -1,5 +1,5 @@
 // Offline cache for Foxlings. Every asset the app uses is listed in assets.json (built by tools/build_assets.js).
-const CACHE = 'foxlings-v12';
+const CACHE = 'foxlings-v15';
 
 self.addEventListener('install', e => {
   self.skipWaiting();
@@ -35,7 +35,9 @@ self.addEventListener('fetch', e => {
   // service worker answered (even a plain pass-through). The browser loads it directly instead.
   if (req.headers.has('range') || /\.(mp3|m4a|ogg|wav)(\?|$)/.test(req.url) || req.destination === 'audio') return;
   // Network-first for our own files so updates show up; fall back to the cache when offline.
-  e.respondWith(fetch(req).then(r => {
+  // cache: 'no-cache' makes the browser check with the server every time, instead of quietly reusing an old
+  // copy it kept from before (which left devices running yesterday's app.js after an update).
+  e.respondWith(fetch(req, { cache: 'no-cache' }).then(r => {
     if (r.status === 200) { const copy = r.clone(); caches.open(CACHE).then(c => c.put(req, copy)); }
     return r;
   }).catch(() => caches.match(req)));

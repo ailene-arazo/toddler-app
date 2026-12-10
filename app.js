@@ -1254,9 +1254,8 @@ function drumKitSvg(kit) {
     S('text', { x, y: y + 7, 'text-anchor': 'middle' }, [document.createTextNode(text)])]);
   const piece = (k, art, lx, ly) => {
     const p = kit.find(d => d.k === k), g = S('g', { class: 'dpiece dp-' + k, role: 'button', 'aria-label': p.w, tabindex: 0 }, [S('g', { class: 'dart' }, art), label(lx, ly, p.w)]);
-    const hit = e => { e.preventDefault(); p.play(); g.classList.remove('hit'); void g.getBBox(); g.classList.add('hit'); if (navigator.vibrate) navigator.vibrate(12); };
-    g.addEventListener('pointerdown', hit);
-    g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') hit(e); });
+    g._hit = () => { p.play(); g.classList.remove('hit'); void g.getBBox(); g.classList.add('hit'); if (navigator.vibrate) navigator.vibrate(12); };
+    g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); g._hit(); } });
     return g;
   };
   // stands go in first so the drums sit in front of them
@@ -1282,6 +1281,17 @@ function drumKitSvg(kit) {
     piece('floor', [line(670, 470, 662, 620, 9, CHROME), line(890, 470, 898, 620, 9, CHROME), drum(780, 370, 230, 165, 0)], 780, 340),
     piece('hat', [tripod(85, 280, 50), line(85, 280, 85, 230, 7, CHROME), cymbal(85, 262, 92, 0), cymbal(85, 246, 92, 0)], 85, 205),
   );
+  // One listener for the whole kit: a tap ON a drum plays that drum; a tap in a gap, on a stand or a label edge
+  // plays the nearest drum, so small fingers never hit "nothing".
+  const pieces = [...svg.querySelectorAll('.dpiece')];
+  svg.addEventListener('pointerdown', e => {
+    e.preventDefault();
+    const on = e.target.closest && e.target.closest('.dpiece');
+    if (on) return on._hit();
+    let best = null, bd = Infinity;
+    pieces.forEach(g => { const r = g.querySelector('.dart').getBoundingClientRect(), d = Math.hypot(e.clientX - (r.left + r.width / 2), e.clientY - (r.top + r.height / 2)); if (d < bd) { bd = d; best = g; } });
+    if (best) best._hit();
+  });
   return svg;
 }
 
@@ -1525,7 +1535,9 @@ function instrumentScreen(ins) {
       });
       pads.append(b);
     });
-    screen(ins.name, musicScreen, { replay: () => say(ins.line) }, pads, host('leo', ins.line));
+    // The drum kit, guitar and bells fill the whole width, so Leo would cover the hi-hat, headstock or first bell: leave him out.
+    const wide = ['drums', 'guitar', 'bells'].includes(ins.kit);
+    screen(ins.name, musicScreen, { replay: () => say(ins.line) }, pads, ...(wide ? [] : [host('leo', ins.line)]));
     say(ins.line);
   });
 }
