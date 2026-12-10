@@ -65,10 +65,17 @@ const ctx = () => (actx = actx || new (window.AudioContext || window.webkitAudio
 // Only touchend/click count as a real gesture on iOS (touchstart does not), so unlock there, once.
 try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch {}
 let unlockedAudio = false;
+// Throw the audio engine away; the next tap builds a new one. Decoded sounds (AudioBuffers) still work with it.
+function freshCtx() { const old = actx; actx = null; unlockedAudio = false; try { if (old && old.state !== 'closed') old.close(); } catch {} }
 function unlockAudio() {
   if (typeof unlockPlayer === 'function') unlockPlayer();
+  if (actx && actx.state === 'closed') freshCtx();
   const c = ctx();
-  if (c.state !== 'running') c.resume().catch(() => {});
+  if (c.state !== 'running') {
+    unlockedAudio = false;
+    // An engine iOS "interrupted" sometimes never wakes again: if it does not start, use a new one on the next tap.
+    c.resume().then(() => { if (c.state !== 'running' && actx === c) freshCtx(); }, () => { if (actx === c) freshCtx(); });
+  }
   if (!unlockedAudio) {
     const b = c.createBuffer(1, 1, 22050), s = c.createBufferSource();   // a silent blip starts the engine
     s.buffer = b; s.connect(c.destination); s.start(0);
@@ -76,8 +83,12 @@ function unlockAudio() {
   if (c.state === 'running') unlockedAudio = true;
 }
 ['touchend', 'click', 'keydown'].forEach(ev => document.addEventListener(ev, unlockAudio, { capture: true, passive: true }));
-// iOS suspends ("interrupted") audio when the app goes to the background; wake it again on return.
-document.addEventListener('visibilitychange', () => { if (!document.hidden && actx && actx.state !== 'running') actx.resume().catch(() => {}); });
+// iOS stops audio when the iPad locks, the app goes to the background, a call or Siri comes in, or another app plays
+// sound. After that the old engine can say "running" yet stay silent, so start a new one; the next tap unlocks it.
+let hiddenAt = 0;
+function backFromBackground() { if (IS_IOS && Date.now() - hiddenAt > 1000) { if (actx) freshCtx(); freshPlayer(); } }
+document.addEventListener('visibilitychange', () => { if (document.hidden) hiddenAt = Date.now(); else backFromBackground(); });
+window.addEventListener('pageshow', e => { if (e.persisted && IS_IOS) { hiddenAt = 0; freshCtx(); freshPlayer(); } });
 function pickVoice() {
   const all = (window.speechSynthesis ? speechSynthesis.getVoices() : []).filter(v => v.lang.startsWith('en'));
   voice = all.find(v => /Aria|Jenny|Samantha|Google US/.test(v.name)) || all.find(v => v.lang === 'en-US') || all[0] || null;
@@ -103,9 +114,14 @@ const preload = keys => { preloadQ.push(...keys); pump(); };
 // single element (unlocked on the "Tap to start" button) is the most reliable way on iOS, and media
 // playback is not muted by Silent mode the way Web Audio is.
 const IS_IOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-const player = new Audio();
-player.setAttribute('playsinline', ''); player.preload = 'auto';
-let playerUnlocked = false;
+let player, playerUnlocked = false;
+// After an interruption iOS can leave the <audio> element dead (play() refused or silent forever): build a new
+// one, and the next tap unlocks it again.
+function freshPlayer() {
+  if (player) { try { player.onended = player.onerror = player.onplaying = player.onloadedmetadata = null; player.pause(); player.removeAttribute('src'); player.load(); } catch {} }
+  player = new Audio(); player.setAttribute('playsinline', ''); player.preload = 'auto'; playerUnlocked = false;
+}
+freshPlayer();
 // Must be called synchronously inside a tap. Plays the shortest real clip at volume 0 (NOT muted: muted
 // playback does not count as a user-started sound on iOS). The first real sound then follows straight on.
 function unlockPlayer() {
@@ -118,15 +134,29 @@ function unlockPlayer() {
 }
 function playUrl(url, vol = 1) {
   return new Promise(resolve => {
-    let done = false, timer;
-    const end = () => { if (!done) { done = true; clearTimeout(timer); player.onended = player.onerror = null; resolve(); } };
-    player.onended = end; player.onerror = end;
-    player.muted = false; player.volume = vol; player.src = url;
-    const p = player.play(); if (p && p.catch) p.catch(end);
-    stopCurrent = () => { player.pause(); end(); };
+    const pl = player;
+    let done = false, started = false, viaBuffer = false, timer, startTimer;
+    const end = () => { if (!done) { done = true; clearTimeout(timer); clearTimeout(startTimer); pl.onended = pl.onerror = pl.onplaying = pl.onloadedmetadata = null; resolve(); } };
+    // The media player would not play (iOS refused it after an interruption): play the same clip through Web Audio,
+    // which the tap has just woken, and build a new player for next time.
+    const fallback = async () => {
+      if (done || started || viaBuffer) return;
+      viaBuffer = true; clearTimeout(startTimer); try { pl.pause(); } catch {}
+      if (pl === player) freshPlayer();
+      const buf = await loadFile(url);
+      if (done) return;
+      if (!buf) return end();
+      clearTimeout(timer); timer = setTimeout(end, buf.duration * 1000 + 800);
+      await playBuffer(buf, vol); end();
+    };
+    pl.onended = end; pl.onerror = fallback; pl.onplaying = () => { started = true; clearTimeout(startTimer); };
+    pl.muted = false; pl.volume = vol; pl.src = url;
+    const p = pl.play(); if (p && p.catch) p.catch(fallback);
+    stopCurrent = () => { try { pl.pause(); } catch {} end(); };
     // safety net only: end shortly after the clip's real length (or 9 s if unknown)
-    player.onloadedmetadata = () => { clearTimeout(timer); timer = setTimeout(end, (isFinite(player.duration) ? player.duration : 8) * 1000 + 800); };
+    pl.onloadedmetadata = () => { if (viaBuffer) return; clearTimeout(timer); timer = setTimeout(end, (isFinite(pl.duration) ? pl.duration : 8) * 1000 + 800); };
     timer = setTimeout(end, 9000);
+    startTimer = setTimeout(fallback, 2500);   // stuck: never started playing
   });
 }
 function playBuffer(buf, vol = 1) {
