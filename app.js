@@ -26,11 +26,37 @@ function el(tag, cls, text, kids) {
 function button(cls, text, onclick) { const b = el('button', cls, text); b.onclick = onclick; return b; }
 // A target that floats or moves (bubbles, balloons). iPhone/iPad Safari only fires "click" when the finger lifts on the same
 // spot it went down; a rising balloon has moved by then, so the tap is lost. These fire the moment a finger touches.
+// The browser's own hit-test is not trusted here (iOS Safari can miss a target that is mid-animation, and Kit's 3D
+// corner can sit over the spot where they rise in). Instead one listener for the whole screen looks at where each
+// target really is right now and pops the one under the finger, with a little extra room for small fingers.
 function touchButton(cls, text, onTouch) {
   const b = el('button', cls, text);
-  b.addEventListener('pointerdown', e => { if (e.button > 0) return; e.preventDefault(); onTouch(e); });
+  b._touch = onTouch;
+  b.onclick = e => { if (e.detail === 0) onTouch(e); };        // keyboard / switch access only; touch is handled below
   b.addEventListener('contextmenu', e => e.preventDefault());
   return b;
+}
+function floatTargets(field, sel) {
+  const SLOP = 18;
+  const hit = (x, y, e) => {
+    const r = field.getBoundingClientRect();
+    if (x < r.left || x > r.right || y < r.top - 60 || y > r.bottom) return false;
+    const list = [...field.querySelectorAll(sel)].filter(b => !b.dataset.p);
+    let best = null, bestD = Infinity;
+    for (const b of list) {
+      const q = b.getBoundingClientRect();
+      if (x < q.left - SLOP || x > q.right + SLOP || y < q.top - SLOP || y > q.bottom + SLOP) continue;
+      const d = Math.hypot(x - (q.left + q.right) / 2, y - (q.top + q.bottom) / 2);
+      if (d < bestD) { bestD = d; best = b; }
+    }
+    if (!best) return false;
+    e.preventDefault(); best._touch(e); return true;
+  };
+  const onPointer = e => { if (e.button > 0) return; if (e.target.closest && e.target.closest('.topbar')) return; hit(e.clientX, e.clientY, e); };
+  const onTouch = e => { if (e.target.closest && e.target.closest('.topbar')) return; for (const t of e.changedTouches) hit(t.clientX, t.clientY, e); };
+  const [type, fn] = window.PointerEvent ? ['pointerdown', onPointer] : ['touchstart', onTouch];
+  document.addEventListener(type, fn, { capture: true, passive: false });
+  onLeave(() => document.removeEventListener(type, fn, { capture: true }));
 }
 function img(src, cls, alt = '') { const i = el('img', cls); i.src = src; i.alt = alt; i.draggable = false; return i; }
 // Cast drawn in the "Backyard Buddies" style (tools/make_buddies.js). Kit the Fox (brand/foxlings/build_kit.py)
@@ -918,6 +944,7 @@ function balloonPop(L, back) {
       b.style.cssText = `left:${4 + Math.random() * 76}%;width:${size}px;height:${size * 1.2}px;animation-duration:${8 + Math.random() * 3}s;--b:${rand(BALLOON_HUES)}`;
       field.append(b); setTimeout(() => b.remove(), 12000);
     };
+    floatTargets(field, '.balloon.fly');
     spawn(); const id = setInterval(spawn, 1150);
     onLeave(() => clearInterval(id));
     say(line);
@@ -1670,6 +1697,7 @@ function bubbles() {
       b.style.cssText = `left:${Math.random() * 80}%;width:${size}px;height:${size}px;animation-duration:${7 + Math.random() * 4}s;--b:${rand(hues)}`;
       field.append(b); setTimeout(() => b.remove(), 12000);
     };
+    floatTargets(field, '.bubble');
     spawn(); const id = setInterval(spawn, 1000);
     onLeave(() => clearInterval(id));
   });
