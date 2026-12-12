@@ -385,6 +385,101 @@
   "text": "Find the big letter and the little letter!"
  },
  {
+  "key": "Pop the bubbles and count with me!",
+  "voice": "pip",
+  "text": "Pop the bubbles and count with me!"
+ },
+ {
+  "key": "Ten! You counted to ten!",
+  "voice": "pip",
+  "text": "Ten! You counted to ten!"
+ },
+ {
+  "key": "Let's flip it over!",
+  "voice": "pip",
+  "text": "Let's flip it over!"
+ },
+ {
+  "key": "Pop the colors I say!",
+  "voice": "pip",
+  "text": "Pop the colors I say!"
+ },
+ {
+  "key": "Pop the sound I say!",
+  "voice": "pip",
+  "text": "Pop the sound I say!"
+ },
+ {
+  "key": "Pick a pop it game!",
+  "voice": "pip",
+  "text": "Pick a pop it game!"
+ },
+ {
+  "key": "Watch me, then you try!",
+  "voice": "pip",
+  "text": "Watch me, then you try!"
+ },
+ {
+  "key": "Your turn!",
+  "voice": "pip",
+  "text": "Your turn!"
+ },
+ {
+  "key": "Night night. Great moving today!",
+  "voice": "pip",
+  "text": "Night night. Great moving today!"
+ },
+ {
+  "key": "Hello, sweetheart! Let's read together.",
+  "voice": "hettie",
+  "text": "Hello, sweetheart! Let's read together."
+ },
+ {
+  "key": "Tap each letter. Listen to its sound.",
+  "voice": "hettie",
+  "text": "Tap each letter. Listen to its sound."
+ },
+ {
+  "key": "Now let's blend the sounds!",
+  "voice": "hettie",
+  "text": "Now let's blend the sounds!"
+ },
+ {
+  "key": "What word is it?",
+  "voice": "hettie",
+  "text": "What word is it?"
+ },
+ {
+  "key": "Let's find the words you read!",
+  "voice": "hettie",
+  "text": "Let's find the words you read!"
+ },
+ {
+  "key": "Two letters, one sound!",
+  "voice": "hettie",
+  "text": "Two letters, one sound!"
+ },
+ {
+  "key": "Listen. Which word is it?",
+  "voice": "hettie",
+  "text": "Listen. Which word is it?"
+ },
+ {
+  "key": "You're a reader! Well done.",
+  "voice": "hettie",
+  "text": "You're a reader! Well done."
+ },
+ {
+  "key": "Pick a word to read with me.",
+  "voice": "hettie",
+  "text": "Pick a word to read with me."
+ },
+ {
+  "key": "Let's read three words first!",
+  "voice": "hettie",
+  "text": "Let's read three words first!"
+ },
+ {
   "key": "cow",
   "voice": "pip",
   "text": "cow"
@@ -4023,5 +4118,575 @@
   "key": "The angels sang! Jesus is God's gift of love.",
   "voice": "hoot",
   "text": "The angels sang! Jesus is God's gift of love."
+ },
+ {
+  "key": "Find S! S says sss.",
+  "voice": "ellie",
+  "text": "Find ess! ess says suh."
+ },
+ {
+  "key": "Find A! A says ah.",
+  "voice": "ellie",
+  "text": "Find ay! ay says ah."
+ },
+ {
+  "key": "Find T! T says tuh.",
+  "voice": "ellie",
+  "text": "Find tee! tee says tuh."
+ },
+ {
+  "key": "Find P! P says puh.",
+  "voice": "ellie",
+  "text": "Find pee! pee says pə."
+ },
+ {
+  "key": "Find I! I says ih.",
+  "voice": "ellie",
+  "text": "Find eye! eye says ih."
+ },
+ {
+  "key": "Find N! N says nuh.",
+  "voice": "ellie",
+  "text": "Find en! en says nuh."
+ },
+ {
+  "key": "Find M! M says mmm.",
+  "voice": "ellie",
+  "text": "Find em! em says mmm."
+ },
+ {
+  "key": "Find D! D says duh.",
+  "voice": "ellie",
+  "text": "Find dee! dee says duh."
+ },
+ {
+  "key": "Clap your hands!",
+  "voice": "pip",
+  "text": "Clap your hands!"
+ },
+ {
+  "key": "Great clapping!",
+  "voice": "pip",
+  "text": "Great clapping!"
+ },
+ {
+  "key": "Stomp your feet!",
+  "voice": "pip",
+  "text": "Stomp your feet!"
+ },
+ {
+  "key": "Super stomping!",
+  "voice": "pip",
+  "text": "Super stomping!"
+ },
+ {
+  "key": "March, march, march!",
+  "voice": "pip",
+  "text": "March, march, march!"
+ },
+ {
+  "key": "Great marching!",
+  "voice": "pip",
+  "text": "Great marching!"
+ },
+ {
+  "key": "Wave hello!",
+  "voice": "pip",
+  "text": "Wave hello!"
+ },
+ {
+  "key": "Hello to you too!",
+  "voice": "pip",
+  "text": "Hello to you too!"
+ },
+ {
+  "key": "Turn around slowly!",
+  "voice": "pip",
+  "text": "Turn around slowly!"
+ },
+ {
+  "key": "Lovely turning!",
+  "voice": "pip",
+  "text": "Lovely turning!"
+ },
+ {
+  "key": "Reach for the sky!",
+  "voice": "pip",
+  "text": "Reach for the sky!"
+ },
+ {
+  "key": "So tall!",
+  "voice": "pip",
+  "text": "So tall!"
+ },
+ {
+  "key": "Nod your head!",
+  "voice": "pip",
+  "text": "Nod your head!"
+ },
+ {
+  "key": "Great nodding!",
+  "voice": "pip",
+  "text": "Great nodding!"
+ },
+ {
+  "key": "Shake your head!",
+  "voice": "pip",
+  "text": "Shake your head!"
+ },
+ {
+  "key": "Great shaking!",
+  "voice": "pip",
+  "text": "Great shaking!"
+ },
+ {
+  "key": "Flap like a bird!",
+  "voice": "pip",
+  "text": "Flap like a bird!"
+ },
+ {
+  "key": "You can fly!",
+  "voice": "pip",
+  "text": "You can fly!"
+ },
+ {
+  "key": "Hug yourself tight!",
+  "voice": "pip",
+  "text": "Hug yourself tight!"
+ },
+ {
+  "key": "What a big hug!",
+  "voice": "pip",
+  "text": "What a big hug!"
+ },
+ {
+  "key": "You found your nose!",
+  "voice": "pip",
+  "text": "You found your nose!"
+ },
+ {
+  "key": "Let's dance!",
+  "voice": "pip",
+  "text": "Let's dance!"
+ },
+ {
+  "key": "Great dancing!",
+  "voice": "pip",
+  "text": "Great dancing!"
+ },
+ {
+  "key": "Shh! Now lie down and rest.",
+  "voice": "pip",
+  "text": "Shh! Now lie down and rest."
+ },
+ {
+  "key": "sound|a",
+  "voice": "hettie",
+  "text": "ah"
+ },
+ {
+  "key": "sound|b",
+  "voice": "hettie",
+  "text": "buh"
+ },
+ {
+  "key": "sound|c",
+  "voice": "hettie",
+  "text": "kuh"
+ },
+ {
+  "key": "sound|d",
+  "voice": "hettie",
+  "text": "duh"
+ },
+ {
+  "key": "sound|e",
+  "voice": "hettie",
+  "text": "eh"
+ },
+ {
+  "key": "sound|f",
+  "voice": "hettie",
+  "text": "fff"
+ },
+ {
+  "key": "sound|g",
+  "voice": "hettie",
+  "text": "guh"
+ },
+ {
+  "key": "sound|h",
+  "voice": "hettie",
+  "text": "huh"
+ },
+ {
+  "key": "sound|i",
+  "voice": "hettie",
+  "text": "ih"
+ },
+ {
+  "key": "sound|m",
+  "voice": "hettie",
+  "text": "mmm"
+ },
+ {
+  "key": "sound|n",
+  "voice": "hettie",
+  "text": "nnn"
+ },
+ {
+  "key": "sound|o",
+  "voice": "hettie",
+  "text": "o"
+ },
+ {
+  "key": "sound|p",
+  "voice": "hettie",
+  "text": "pə"
+ },
+ {
+  "key": "sound|r",
+  "voice": "hettie",
+  "text": "rrr"
+ },
+ {
+  "key": "sound|s",
+  "voice": "hettie",
+  "text": "sss"
+ },
+ {
+  "key": "sound|t",
+  "voice": "hettie",
+  "text": "tuh"
+ },
+ {
+  "key": "sound|u",
+  "voice": "hettie",
+  "text": "uh"
+ },
+ {
+  "key": "sound|v",
+  "voice": "hettie",
+  "text": "vvv"
+ },
+ {
+  "key": "sound|sh",
+  "voice": "hettie",
+  "text": "shh"
+ },
+ {
+  "key": "sound|ck",
+  "voice": "hettie",
+  "text": "kuh"
+ },
+ {
+  "key": "sound|oo",
+  "voice": "hettie",
+  "text": "ooo"
+ },
+ {
+  "key": "sound|ee",
+  "voice": "hettie",
+  "text": "eee"
+ },
+ {
+  "key": "hettie|cat",
+  "voice": "hettie",
+  "text": "cat!"
+ },
+ {
+  "key": "You read cat! I'm so proud of you!",
+  "voice": "hettie",
+  "text": "You read cat! I'm so proud of you!"
+ },
+ {
+  "key": "Yes! It says cat!",
+  "voice": "hettie",
+  "text": "Yes! It says cat!"
+ },
+ {
+  "key": "Yes! That says cat!",
+  "voice": "hettie",
+  "text": "Yes! That says cat!"
+ },
+ {
+  "key": "That says cat. Listen again.",
+  "voice": "hettie",
+  "text": "That says cat. Listen again."
+ },
+ {
+  "key": "hettie|pig",
+  "voice": "hettie",
+  "text": "pig!"
+ },
+ {
+  "key": "You read pig! I'm so proud of you!",
+  "voice": "hettie",
+  "text": "You read pig! I'm so proud of you!"
+ },
+ {
+  "key": "Yes! It says pig!",
+  "voice": "hettie",
+  "text": "Yes! It says pig!"
+ },
+ {
+  "key": "Yes! That says pig!",
+  "voice": "hettie",
+  "text": "Yes! That says pig!"
+ },
+ {
+  "key": "That says pig. Listen again.",
+  "voice": "hettie",
+  "text": "That says pig. Listen again."
+ },
+ {
+  "key": "hettie|sun",
+  "voice": "hettie",
+  "text": "sun!"
+ },
+ {
+  "key": "You read sun! I'm so proud of you!",
+  "voice": "hettie",
+  "text": "You read sun! I'm so proud of you!"
+ },
+ {
+  "key": "Yes! It says sun!",
+  "voice": "hettie",
+  "text": "Yes! It says sun!"
+ },
+ {
+  "key": "Yes! That says sun!",
+  "voice": "hettie",
+  "text": "Yes! That says sun!"
+ },
+ {
+  "key": "That says sun. Listen again.",
+  "voice": "hettie",
+  "text": "That says sun. Listen again."
+ },
+ {
+  "key": "hettie|dog",
+  "voice": "hettie",
+  "text": "dog!"
+ },
+ {
+  "key": "You read dog! I'm so proud of you!",
+  "voice": "hettie",
+  "text": "You read dog! I'm so proud of you!"
+ },
+ {
+  "key": "Yes! It says dog!",
+  "voice": "hettie",
+  "text": "Yes! It says dog!"
+ },
+ {
+  "key": "Yes! That says dog!",
+  "voice": "hettie",
+  "text": "Yes! That says dog!"
+ },
+ {
+  "key": "That says dog. Listen again.",
+  "voice": "hettie",
+  "text": "That says dog. Listen again."
+ },
+ {
+  "key": "hettie|hen",
+  "voice": "hettie",
+  "text": "hen!"
+ },
+ {
+  "key": "You read hen! I'm so proud of you!",
+  "voice": "hettie",
+  "text": "You read hen! I'm so proud of you!"
+ },
+ {
+  "key": "Yes! It says hen!",
+  "voice": "hettie",
+  "text": "Yes! It says hen!"
+ },
+ {
+  "key": "Yes! That says hen!",
+  "voice": "hettie",
+  "text": "Yes! That says hen!"
+ },
+ {
+  "key": "That says hen. Listen again.",
+  "voice": "hettie",
+  "text": "That says hen. Listen again."
+ },
+ {
+  "key": "hettie|van",
+  "voice": "hettie",
+  "text": "van!"
+ },
+ {
+  "key": "You read van! I'm so proud of you!",
+  "voice": "hettie",
+  "text": "You read van! I'm so proud of you!"
+ },
+ {
+  "key": "Yes! It says van!",
+  "voice": "hettie",
+  "text": "Yes! It says van!"
+ },
+ {
+  "key": "Yes! That says van!",
+  "voice": "hettie",
+  "text": "Yes! That says van!"
+ },
+ {
+  "key": "That says van. Listen again.",
+  "voice": "hettie",
+  "text": "That says van. Listen again."
+ },
+ {
+  "key": "hettie|fish",
+  "voice": "hettie",
+  "text": "fish!"
+ },
+ {
+  "key": "You read fish! I'm so proud of you!",
+  "voice": "hettie",
+  "text": "You read fish! I'm so proud of you!"
+ },
+ {
+  "key": "Yes! It says fish!",
+  "voice": "hettie",
+  "text": "Yes! It says fish!"
+ },
+ {
+  "key": "Yes! That says fish!",
+  "voice": "hettie",
+  "text": "Yes! That says fish!"
+ },
+ {
+  "key": "That says fish. Listen again.",
+  "voice": "hettie",
+  "text": "That says fish. Listen again."
+ },
+ {
+  "key": "hettie|duck",
+  "voice": "hettie",
+  "text": "duck!"
+ },
+ {
+  "key": "You read duck! I'm so proud of you!",
+  "voice": "hettie",
+  "text": "You read duck! I'm so proud of you!"
+ },
+ {
+  "key": "Yes! It says duck!",
+  "voice": "hettie",
+  "text": "Yes! It says duck!"
+ },
+ {
+  "key": "Yes! That says duck!",
+  "voice": "hettie",
+  "text": "Yes! That says duck!"
+ },
+ {
+  "key": "That says duck. Listen again.",
+  "voice": "hettie",
+  "text": "That says duck. Listen again."
+ },
+ {
+  "key": "hettie|bee",
+  "voice": "hettie",
+  "text": "bee!"
+ },
+ {
+  "key": "You read bee! I'm so proud of you!",
+  "voice": "hettie",
+  "text": "You read bee! I'm so proud of you!"
+ },
+ {
+  "key": "Yes! It says bee!",
+  "voice": "hettie",
+  "text": "Yes! It says bee!"
+ },
+ {
+  "key": "Yes! That says bee!",
+  "voice": "hettie",
+  "text": "Yes! That says bee!"
+ },
+ {
+  "key": "That says bee. Listen again.",
+  "voice": "hettie",
+  "text": "That says bee. Listen again."
+ },
+ {
+  "key": "hettie|moon",
+  "voice": "hettie",
+  "text": "moon!"
+ },
+ {
+  "key": "You read moon! I'm so proud of you!",
+  "voice": "hettie",
+  "text": "You read moon! I'm so proud of you!"
+ },
+ {
+  "key": "Yes! It says moon!",
+  "voice": "hettie",
+  "text": "Yes! It says moon!"
+ },
+ {
+  "key": "Yes! That says moon!",
+  "voice": "hettie",
+  "text": "Yes! That says moon!"
+ },
+ {
+  "key": "That says moon. Listen again.",
+  "voice": "hettie",
+  "text": "That says moon. Listen again."
+ },
+ {
+  "key": "hettie|nest",
+  "voice": "hettie",
+  "text": "nest!"
+ },
+ {
+  "key": "You read nest! I'm so proud of you!",
+  "voice": "hettie",
+  "text": "You read nest! I'm so proud of you!"
+ },
+ {
+  "key": "Yes! It says nest!",
+  "voice": "hettie",
+  "text": "Yes! It says nest!"
+ },
+ {
+  "key": "Yes! That says nest!",
+  "voice": "hettie",
+  "text": "Yes! That says nest!"
+ },
+ {
+  "key": "That says nest. Listen again.",
+  "voice": "hettie",
+  "text": "That says nest. Listen again."
+ },
+ {
+  "key": "hettie|frog",
+  "voice": "hettie",
+  "text": "frog!"
+ },
+ {
+  "key": "You read frog! I'm so proud of you!",
+  "voice": "hettie",
+  "text": "You read frog! I'm so proud of you!"
+ },
+ {
+  "key": "Yes! It says frog!",
+  "voice": "hettie",
+  "text": "Yes! It says frog!"
+ },
+ {
+  "key": "Yes! That says frog!",
+  "voice": "hettie",
+  "text": "Yes! That says frog!"
+ },
+ {
+  "key": "That says frog. Listen again.",
+  "voice": "hettie",
+  "text": "That says frog. Listen again."
  }
 ]

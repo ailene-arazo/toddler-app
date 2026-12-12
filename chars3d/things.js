@@ -2,7 +2,7 @@
 // Each builder returns a THREE.Group roughly 2.4 units tall, standing on y = 0, facing +Z.
 // Animals reuse the cast kit (body, face, ears) so they feel like members of the same world.
 import {
-  THREE, fur, gloss, matte, furVC, ball, mesh, lathe, tube, plump, gradeY, stick, face, body, feet, arms,
+  THREE, fur, gloss, matte, furVC, ball, mesh, lathe, tube, plump, gradeY, stick, face, body, feet, arms, eye,
 } from './kit3d.js';
 import { create as createCast } from './cast.js';
 
@@ -268,14 +268,35 @@ export const THINGS = {
   },
 };
 
+// Clownfish: a chubby orange body with three white bands edged in black (head, middle, tail), orange fins with black
+// tips, a rounded tail fan, big shiny eyes and a smile. Turned three-quarter so the child sees the face and the stripes.
 THINGS.fish = () => {
-  const g = G(), f = G(); f.position.set(0.15, 1.2, 0); g.add(f);
-  const b = ball(gloss(0xff8a2a), [0, 0, 0], [0.95, 0.7, 0.55]); f.add(b);
-  for (const x of [-0.15, 0.25]) f.add(ball(gloss(0xffffff), [x, 0, 0.02], [0.08, 0.66, 0.53]));
-  f.add(ball(gloss(0xff6a1a), [-1.2, 0.22, 0], [0.38, 0.16, 0.1], [0, 0, 0.6]), ball(gloss(0xff6a1a), [-1.2, -0.22, 0], [0.38, 0.16, 0.1], [0, 0, -0.6]));
-  f.add(ball(gloss(0xff6a1a), [0, 0.65, 0], [0.35, 0.18, 0.08], [0, 0, -0.3]));
-  face(f, [b], { eyeX: 0.22, eyeY: 0.12, eyeSize: 0.7, blushX: 0.42, blushY: -0.08, mouth: -0.15, mouthSize: 0.7 });
-  g.rotation.y = -0.25;
+  const g = G(), f = G(); f.position.set(0, 1.25, 0); g.add(f);
+  const OR = 0xff6a10, WH = 0xffffff, BK = 0x1a1240;
+  // body: a sphere with its poles on the X axis, so the texture's rows run nose to tail and the bands are clean rings
+  const geo = new THREE.SphereGeometry(1, 64, 48); geo.rotateZ(Math.PI / 2);
+  const H = 512, cv = document.createElement('canvas'); cv.width = 4; cv.height = H; const cx = cv.getContext('2d');
+  const bands = [[0.55, 0.12], [-0.02, 0.15], [-0.62, 0.09]];          // [centre x along the body, half width]
+  for (let r = 0; r < H; r++) {
+    const x = Math.cos(Math.PI * (1 - (r + 0.5) / H)); let hex = '#FF6A10';
+    for (const [m, w] of bands) { const d = Math.abs(x - m); if (d < w) hex = '#FFFFFF'; else if (d < w + 0.05) hex = '#1A1240'; }
+    cx.fillStyle = hex; cx.fillRect(0, r, 4, 1);
+  }
+  const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace;
+  const skin = new THREE.MeshPhysicalMaterial({ map: tex, roughness: 0.28, clearcoat: 1, clearcoatRoughness: 0.2 });
+  const body = mesh(geo, skin, [0, 0, 0], [1.05, 0.8, 0.62]); f.add(body);
+  // a fin = an orange paddle with a slightly bigger black one behind it (the black tip)
+  const fin = (p, sc, r) => { const h = G(); h.position.set(...p); h.rotation.set(...r);
+    h.add(ball(gloss(BK), [0, 0, 0], [sc[0] * 1.12, sc[1] * 1.14, sc[2] * 0.8]), ball(gloss(OR), [0.02, -0.02, 0], [sc[0], sc[1], sc[2]])); f.add(h); return h; };
+  fin([-1.12, 0, 0], [0.34, 0.46, 0.1], [0, 0, 0]);                            // tail fan
+  fin([-0.15, 0.74, 0], [0.5, 0.2, 0.08], [0, 0, -0.12]);                      // back fin
+  fin([-0.35, -0.68, 0], [0.26, 0.14, 0.08], [0, 0, 0.35]);                    // belly fin
+  for (const sd of [-1, 1]) fin([0.3, -0.22, sd * 0.6], [0.22, 0.13, 0.06], [sd * 0.5, 0, 0.6]);   // side fins
+  f.add(ball(gloss(OR), [-0.95, 0, 0], [0.2, 0.26, 0.22]));                  // tail stalk
+  // face on the front (+X), stuck onto the body so the eyes sit on its curve
+  const head = G(); head.rotation.y = Math.PI / 2; f.add(head); f.updateMatrixWorld(true);
+  face(head, [body], { eyeX: 0.3, eyeY: 0.18, eyeSize: 0.95, blushX: 0.46, blushY: -0.1, mouth: -0.2, mouthSize: 0.7 });
+  f.rotation.y = -0.45;                                                       // three-quarter view: face and stripes both show
   return g;
 };
 // Crescent moon: a fat sphere with a bite taken out (a second sphere carves it via the shape), sleepy smile, two stars.
@@ -390,6 +411,36 @@ THINGS.moon = () => {
   return g;
 };
 // Four-legged animal (horse, zebra): long body, four legs, neck, long muzzle head – distinct from the seated cast body.
+// Horse, toy style: a big friendly head with a long rounded muzzle, nostrils, tall pointed ears, a thick mane and
+// forelock, a round barrel body on four sturdy legs with dark hooves, and a full tail. Turned three-quarter to the child.
+function horse({ coat, muzzle, hoof, mane }) {
+  const g = G(), c = fur(coat), mn = fur(mane);
+  g.add(ball(c, [0, 1.15, 0], [0.92, 0.56, 0.54]));                                     // barrel body
+  for (const [x, z] of [[-0.55, 0.27], [-0.55, -0.27], [0.55, 0.27], [0.55, -0.27]]) {
+    g.add(mesh(new THREE.CapsuleGeometry(0.16, 0.42, 8, 16), c, [x, 0.52, z]));          // sturdy legs
+    g.add(mesh(cyl(0.18, 0.2, 0.2, 24), gloss(hoof), [x, 0.1, z]));
+    g.add(ball(gloss(hoof), [x, 0.2, z], [0.18, 0.04, 0.18]));
+  }
+  g.add(mesh(new THREE.CapsuleGeometry(0.3, 0.45, 8, 20), c, [0.72, 1.68, 0], [1, 1, 0.9], [0, 0, -0.45]));   // neck
+  // head: built facing +Z, then turned to look forward and towards the child
+  const head = G(); head.position.set(0.98, 2.2, 0); head.rotation.set(0.2, 0.35, 0, 'YXZ'); g.add(head);
+  const skull = ball(c, [0, 0.05, 0], [0.5, 0.52, 0.48]); head.add(skull);
+  const nose1 = ball(c, [0, -0.14, 0.4], [0.34, 0.32, 0.4]); head.add(nose1);
+  const snout = ball(fur(muzzle), [0, -0.24, 0.7], [0.33, 0.27, 0.26]); head.add(snout);
+  for (const sd of [-1, 1]) head.add(ball(matte(0x6a4232), [sd * 0.13, -0.17, 0.93], [0.06, 0.045, 0.03]));      // nostrils
+  for (const sd of [-1, 1]) {
+    head.add(mesh(lathe([[0, 0], [0.11, 0.02], [0.1, 0.16], [0.04, 0.32], [0, 0.36]], 24), c, [sd * 0.2, 0.4, -0.06], [1, 1, 0.6], [-0.2, 0, -sd * 0.25]));
+    head.add(mesh(lathe([[0, 0], [0.06, 0.02], [0.05, 0.12], [0, 0.24]], 24), fur(0xf3c6b0), [sd * 0.2, 0.43, -0.02], [1, 1, 0.4], [-0.2, 0, -sd * 0.25]));
+  }
+  face(head, [skull, nose1], { eyeX: 0.27, eyeY: 0.16, eyeSize: 1.0, blushX: 0.36, blushY: -0.12, mouth: -0.4, mouthSize: 0.6 });
+  // forelock and a thick mane down the back of the neck
+  head.add(ball(mn, [0, 0.44, 0.12], [0.16, 0.13, 0.12], [0.5, 0, 0]), ball(mn, [0.07, 0.36, 0.24], [0.1, 0.13, 0.08], [0.9, 0, -0.3]));
+  for (let k = 0; k < 6; k++) g.add(ball(mn, [0.8 - k * 0.1, 2.3 - k * 0.15, 0], [0.15, 0.2, 0.16], [0, 0, 0.45]));
+  // full tail
+  g.add(mesh(tube([[-0.88, 1.4, 0], [-1.12, 1.28, 0], [-1.22, 0.95, 0.02], [-1.15, 0.6, 0.04]], t => 0.13 + Math.sin(t * Math.PI) * 0.07), mn));
+  g.position.x = -0.15; g.rotation.y = 0.5;
+  return g;
+}
 function quadruped({ coat, muzzle, hoof, mane, stripes = false }) {
   const g = G(), c = fur(coat);
   const torso = ball(c, [0, 1.05, 0], [0.95, 0.55, 0.5]); g.add(torso);
@@ -421,7 +472,7 @@ function quadruped({ coat, muzzle, hoof, mane, stripes = false }) {
   g.rotation.y = 0.25;
   return g;
 }
-THINGS.horse = () => quadruped({ coat: 0xb0703f, muzzle: 0xe9c9a5, hoof: 0x3a2410, mane: 0x4a2c18 });
+THINGS.horse = () => horse({ coat: 0xb0703f, muzzle: 0xf0d6b8, hoof: 0x3a2410, mane: 0x3e2412 });
 THINGS.zebra = () => quadruped({ coat: 0xfafafa, muzzle: 0x9a9aa8, hoof: 0x232330, mane: 0x232330, stripes: true });
 // Van: rounded two-tone camper van, turned so its smiling front faces the child.
 THINGS.van = () => {

@@ -446,3 +446,8 @@ body[data-theme="space"] .choice, body[data-theme="space"] .card, .pbig { backgr
   .stage.trace ~ .nav { position: fixed; right: 16px; bottom: 12px; padding: 0; }   /* Next sits in the corner, not in a row of its own */ .pboard { --s: min(68vh, 50vw); }
   .lgames { flex-direction: column; } .lgame { width: 13vh; border-width: 4px; }
 }
+
+/* iPhone/iPad: floating targets (bubbles, balloons) take the touch at once; no scroll, no long-press menu or magnifier */
+.field { touch-action: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.bubble, .balloon.fly { touch-action: none; -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; }
+.balloon.fly .bl, .bubble * { pointer-events: none; }

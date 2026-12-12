@@ -180,6 +180,9 @@ export class Character {
     if (this.react < 0 || this.react > 0.6) this.startReact(0.9);   // ignore rapid re-taps mid-hop
   }
   startReact(len) { this.react = 0; this.reactLen = len; }
+  // act('clap' | 'jump' | 'stomp' | 'march' | 'spin' | 'turn' | 'reach' | 'nod' | 'shake' | 'hug' | 'flap' | null): loop an action for
+  // "Do as I do" until act(null). Blends in over ~0.35 s; moods (wave, dance, sleep) still come from play().
+  act(name) { if (name && name !== this.lastAct) this.actT = 0; this.action = name || null; if (name) { this.lastAct = name; this.react = -1; this.mood = 'idle'; } }
   // show('nose' | 'eyes' | 'mouth' | 'ears' | 'hand' | 'arm' | 'foot' | 'tooth'): Kit points the part out on itself
   // for ~2.4 s: the part glows softly and moves (blink, wiggle, wave, stomp, big smile, strong arms).
   show(part) { this.part = part; this.partT = 0; this.mood = 'idle'; this.react = -1; this.glow(this.partObjs(part), true); }
@@ -237,6 +240,25 @@ export class Character {
 
     // body-part demo (show())
     let partScale = null, footLift = 0, mouthScale = 1, noseWig = 0, headTurn = 0;
+    // looping action (act()): arms can also swing forward (fwd, rotation.x) so hands meet in front for clap and hug
+    let fwd = 0, footL = 0, tilt = 0;
+    this.actW = (this.actW || 0) + ((this.action ? 1 : 0) - (this.actW || 0)) * (1 - Math.exp(-dt * 7));   // blend in and out
+    if (this.lastAct && this.actW > 0.005) {
+      const at = (this.actT += dt), u = ease(this.actW), mix = (a, b) => a * (1 - u) + b * u;
+      switch (this.lastAct) {
+        case 'clap': { const c = Math.abs(Math.sin(at * 5)); fwd = -1.25 * u; armL = armR = mix(armL, -1.3 + c * 1.0); y += 0.02 * c * u; headX += 0.04 * c * u; break; }
+        case 'jump': { const j = Math.abs(Math.sin(at * 3.4)); y += j * 0.5 * u; squash += (j < 0.25 ? -(0.25 - j) * 0.28 : 0.02) * u; armL = armR = mix(armL, 1.5 + j * 0.8); earX += j * 0.15 * u; break; }
+        case 'stomp': { const st = Math.sin(at * 5.5); footLift = Math.max(0, st) * u; footL = Math.max(0, -st) * u; y += Math.abs(st) * 0.03 * u; armL = mix(armL, 0.25 + st * 0.25); armR = mix(armR, 0.25 - st * 0.25); tilt = st * 0.06 * u; break; }
+        case 'march': { const st = Math.sin(at * 3.6); footLift = Math.max(0, st) * 1.4 * u; footL = Math.max(0, -st) * 1.4 * u; armL = mix(armL, 0.5 - st * 0.6); armR = mix(armR, 0.5 + st * 0.6); y += Math.abs(st) * 0.04 * u; break; }
+        case 'turn': spin = mix(spin, at * 1.3); armL = armR = mix(armL, 0.7); break;   // slow, one turn every ~5 s
+        case 'spin': spin = mix(spin, at * 3.6); y += Math.abs(Math.sin(at * 3.6)) * 0.05 * u; armL = armR = mix(armL, 1.1); break;
+        case 'reach': { const r = Math.sin(at * 2.2); armL = armR = mix(armL, 2.75 + r * 0.12); squash += 0.05 * u; y += (0.06 + r * 0.03) * u; headX -= 0.14 * u; tilt = r * 0.05 * u; break; }
+        case 'nod': headX += Math.sin(at * 5) * 0.28 * u; break;
+        case 'shake': headTurn = Math.sin(at * 6) * 0.5 * u; break;
+        case 'hug': fwd = -1.05 * u; armL = armR = mix(armL, -1.5); tilt = Math.sin(at * 2.2) * 0.1 * u; headZ += Math.sin(at * 2.2) * 0.1 * u; squash -= 0.02 * u; break;
+        case 'flap': { const f = Math.sin(at * 9); armL = armR = mix(armL, 0.75 + f * 0.75); y += (0.5 + 0.5 * f) * 0.07 * u; break; }
+      }
+    }
     if (this.part) {
       const p = (this.partT += dt) / 2.4, u = ease(Math.min(p / 0.15, 1)) * ease(Math.min((1 - p) / 0.15, 1));
       spin *= 1 - u; // face the child
@@ -256,15 +278,16 @@ export class Character {
 
     this.bob.position.y = y;
     this.bob.rotation.y = spin;
+    this.bob.rotation.z = tilt;
     this.body.scale.set(1 - squash * 0.8, 1 + squash, 1 - squash * 0.8);
     this.head.position.y = this.headY + squash * 1.2;
     this.head.rotation.set(B(this.head).x + headX, B(this.head).y + headTurn, B(this.head).z + headZ);
     if (this.nose) { this.nose.userData.p0 = this.nose.userData.p0 || this.nose.position.clone(); this.nose.position.copy(this.nose.userData.p0); this.nose.position.y += noseWig * 0.025; this.nose.scale.setScalar(1 + (this.part === 'nose' ? this.noseGrow || 0 : 0) + Math.abs(noseWig) * 0.15); }
     if (this.mouth) this.mouth.scale.set(mouthScale, mouthScale, 1);
-    this.feet.forEach((f, i) => { f.userData.y0 ??= f.position.y; const side = i ? 1 : -1; f.position.y = f.userData.y0 + (side > 0 ? footLift : 0) * 0.22; f.rotation.x = -(side > 0 ? footLift : 0) * 0.5; });
+    this.feet.forEach((f, i) => { f.userData.y0 ??= f.position.y; const side = i ? 1 : -1; const lift = side > 0 ? footLift : footL; f.position.y = f.userData.y0 + lift * 0.22; f.rotation.x = -lift * 0.5; });
     this.ears.forEach(({ obj, axis = 'x' }, i) => { obj.rotation[axis] = B(obj)[axis] + (i ? earX : -earX) * (axis === 'y' ? 2.5 : 1); });
     if (this.tail) this.tail.rotation.y = B(this.tail).y + tailY;
-    this.arms.forEach(a => { a.rotation.z = B(a).z + a.userData.side * (a.userData.side > 0 ? armR : armL); });
+    this.arms.forEach(a => { a.rotation.z = B(a).z + a.userData.side * (a.userData.side > 0 ? armR : armL); a.rotation.x = B(a).x + fwd; });
 
     // eyes: blink, or closed while asleep
     let open = 1;

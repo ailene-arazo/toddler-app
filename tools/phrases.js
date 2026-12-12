@@ -2,7 +2,7 @@
 // key = what app.js passes to say(); text = what the voice reads; voice = which cast member says it.
 const fs = require('fs'), path = require('path');
 const src = fs.readFileSync(path.join(__dirname, '..', 'data.js'), 'utf8');
-const D = new Function(src + '; return { ANIMALS, SKY_ITEMS, PLANETS, COLOR_ITEMS, SHAPE_ITEMS, WORD_SETS, LETTERS, COUNT_THINGS, INSTRUMENTS, PHONICS, phonicsLine, phonicsVoice, SONG, FEELINGS, FAITH_ABC, PRAYERS, STORIES, LINES, PRAISE, NUM_WORDS, BIG_SMALL };')();
+const D = new Function(src + '; return { ANIMALS, SKY_ITEMS, PLANETS, COLOR_ITEMS, SHAPE_ITEMS, WORD_SETS, LETTERS, COUNT_THINGS, INSTRUMENTS, PHONICS, phonicsLine, phonicsVoice, SONG, FEELINGS, FAITH_ABC, PRAYERS, STORIES, LINES, PRAISE, NUM_WORDS, BIG_SMALL, ACTIONS, ACTION_REST, POP_ROWS, POP_LETTERS, popAsk, popAskVoice, READ_WORDS, READ_SOUNDS, READ_VOICE, READ_LINES, HK, SK };')();
 
 const LET = ['ay', 'bee', 'see', 'dee', 'ee', 'eff', 'gee', 'aitch', 'eye', 'jay', 'kay', 'ell', 'em', 'en', 'oh', 'pee', 'cue', 'are',
   'ess', 'tee', 'you', 'vee', 'double you', 'ex', 'why', 'zee'];
@@ -13,7 +13,7 @@ const add = (key, voice = 'pip', text = key) => { if (!out.has(key)) out.set(key
 for (let n = 1; n <= 10; n++) add(String(n), 'pip', D.NUM_WORDS[n]);
 LET.forEach((w, i) => add(String.fromCharCode(65 + i), 'ellie', w));
 D.PRAISE.forEach(p => add(p));
-const HOST_LINE = { pip: 'pip', ellie: 'ellie', leo: 'leo', dovey: 'dovey', hoot: 'hoot', hettie: 'hettie', dusty: 'dusty',
+const HOST_LINE = { pip: 'pip', ellie: 'ellie', leo: 'leo', dovey: 'dovey', hoot: 'hoot', hettie: 'hettie', dusty: 'dusty', readHello: 'hettie', readTap: 'hettie', readFast: 'hettie', readSayIt: 'hettie', readFind: 'hettie', readAll: 'hettie', readPick: 'hettie', readFirst: 'hettie', readTwo: 'hettie', readListen: 'hettie', restDone: 'pip',
   snuggle: 'hettie', goodbye: 'hettie', breathe: 'dovey', in: 'dovey', out: 'dovey', pray: 'dovey', lightAdded: 'dovey',
   planetsOrder: 'hoot', matchTwo: 'ellie', letterGames: 'ellie', traceHow: 'ellie', puzzleHow: 'dusty', matchLetters: 'ellie', sunFirst: 'hoot', skyFact: 'hoot', shapes: 'dusty', music: 'leo', songTime: 'leo', phonics: 'ellie', phonicsEnd: 'ellie', bigger: 'leo', smaller: 'leo', noah: 'ellie' };
 Object.entries(D.LINES).forEach(([k, v]) => add(v, HOST_LINE[k] || 'pip'));
@@ -65,6 +65,18 @@ D.FEELINGS.forEach(f => { add(f.w, 'dovey'); add(f.f, 'dovey'); add(`Who feels $
 // Prayers and stories
 D.PRAYERS.forEach(p => add(p.text, p.id === 'bedtime' ? 'hettie' : 'dovey'));
 D.STORIES.forEach(s => s.pages.forEach(p => add(p.t, 'hoot')));
+
+// Pop It (Kit): colours, and letters sound first ("Find S! S says sss.", then the phonics line "S says sss, sss, Sun!")
+D.POP_ROWS.forEach(w => { add(w); add(`Find ${w}!`); add(`Yes! ${w}!`); });
+D.POP_LETTERS.forEach(L => { const i = L.charCodeAt(0) - 65; add(D.popAsk(L), 'ellie', D.popAskVoice(L, LET[i])); });
+// Do as I do (Kit)
+[...D.ACTIONS, D.ACTION_REST].forEach(a => { add(a.t); if (a.p) add(a.p); });
+// Read with Mama Hettie: her own keys (HK) for single sounds and words, so other voices never answer for her.
+Object.keys(D.READ_SOUNDS).forEach(g => add(D.SK(g), 'hettie', D.READ_VOICE[g]));   // stand-ins until a grown-up records them
+D.READ_WORDS.forEach(w => {
+  const L = D.READ_LINES(w); add(D.HK(w.w), 'hettie', w.w + '!');
+  L.proud.forEach(p => add(p, 'hettie')); add(L.yes, 'hettie'); add(L.look, 'hettie');
+});
 
 const list = [...out].map(([key, v]) => ({ key, ...v }));
 fs.writeFileSync(path.join(__dirname, 'phrases.json'), JSON.stringify(list, null, 1));

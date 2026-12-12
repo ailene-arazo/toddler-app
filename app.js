@@ -24,6 +24,14 @@ function el(tag, cls, text, kids) {
   return e;
 }
 function button(cls, text, onclick) { const b = el('button', cls, text); b.onclick = onclick; return b; }
+// A target that floats or moves (bubbles, balloons). iPhone/iPad Safari only fires "click" when the finger lifts on the same
+// spot it went down; a rising balloon has moved by then, so the tap is lost. These fire the moment a finger touches.
+function touchButton(cls, text, onTouch) {
+  const b = el('button', cls, text);
+  b.addEventListener('pointerdown', e => { if (e.button > 0) return; e.preventDefault(); onTouch(e); });
+  b.addEventListener('contextmenu', e => e.preventDefault());
+  return b;
+}
 function img(src, cls, alt = '') { const i = el('img', cls); i.src = src; i.alt = alt; i.draggable = false; return i; }
 // Cast drawn in the "Backyard Buddies" style (tools/make_buddies.js). Kit the Fox (brand/foxlings/build_kit.py)
 // is the guide now and stands in wherever Pip used to: pip, pip-giggle and pip-sleepy all show Kit.
@@ -517,6 +525,7 @@ function learnMenu() {
       tile(I('palette'), 'Colors', '#FFD123', colorsMeet),
       tile(I('shapes'), 'Shapes', '#8A3FFC', shapesMeet),
       tile(I('apple'), 'Words', '#FF8A3D', wordsMenu),
+      tile(C('hettie'), 'Read with Hettie', '#8A3FFC', readMenu),
     );
     screen('Learn', home, {}, grid);
   });
@@ -783,6 +792,7 @@ const gameArt = {
   puzzle: () => letterArt('E', 'pieces'),
   find: () => el('div', 'tart-row', null, [chip('B', '#FFFFFF', 'ltr'), chip('D', '#FFE680', 'ltr glow')]),
   match: () => el('div', 'tart-row', null, [chip('G', '#FFFFFF', 'ltr'), chip('g', '#FFFFFF', 'ltr')]),
+  read: () => el('div', 'tart-row', null, [chip('c', '#FFFFFF', 'ltr'), chip('a', '#FFFFFF', 'ltr'), chip('t', '#FFFFFF', 'ltr')]),
 };
 function letterGames() {
   go(() => {
@@ -794,6 +804,7 @@ function letterGames() {
       tile(gameArt.puzzle(), 'Letter puzzle', '#FF6B1A', () => puzzleScreen(seq('puzzle.next'), letterGames, true)),
       tile(gameArt.find(), 'Find the letter', '#FF407D', () => findLetter(letterGames)),
       tile(gameArt.match(), 'Big & little', '#8A3FFC', () => letterMatch(letterGames)),
+      tile(gameArt.read(), 'Read words', '#00E5C8', readMenu),
     );
     screen('Letter games', () => lettersMenu(LETTERS, 'Letters', learnMenu), {}, grid, host('ellie'));
   });
@@ -890,7 +901,7 @@ function balloonPop(L, back) {
       sinceTarget = isT ? 0 : sinceTarget + 1;
       const ch = isT ? L : rand(LKEYS.filter(x => x !== L));
       const txt = mixed && Math.random() < .5 ? ch.toLowerCase() : ch;
-      const b = button('balloon fly', null, async () => {
+      const b = touchButton('balloon fly', null, async () => {
         if (b.dataset.p || over) return;
         if (isT) {
           b.dataset.p = 1; b.classList.add('burst'); setTimeout(() => b.remove(), 260);
@@ -900,7 +911,7 @@ function balloonPop(L, back) {
             await say(rand(PRAISE)); if (mine !== run) return;
             await giveSticker('balloons'); if (mine === run) back();
           } else say(L);
-        } else { wobble(b); sfx.soft(); say(ch); }
+        } else { wobble(b.firstChild); sfx.soft(); say(ch); }
       });
       b.append(el('span', 'bl', txt));
       const size = 104 + Math.random() * 34;
@@ -1114,6 +1125,8 @@ function playMenu() {
       tile(I('apple'), 'How many?', '#FF6B1A', howMany),
       tile(I('bubbles'), 'Bubbles', '#00E5C8', bubbles),
       tile(I('cow'), 'Who says that?', '#8A3FFC', whoSays),
+      tile(I('popit'), 'Pop It', '#FF407D', popItMenu),
+      tile(C('kit'), 'Do as I do', '#FF6B1A', () => doAsIDo()),
     );
     screen('Play', home, {}, grid, host('kit'));
   });
@@ -1649,7 +1662,7 @@ function bubbles() {
     screen('Bubbles', playMenu, {}, score, field);
     const hues = BALLOON_HUES;
     const spawn = () => {
-      const b = button('bubble', null, () => {
+      const b = touchButton('bubble', null, () => {
         if (b.dataset.p) return; b.dataset.p = 1; b.classList.add('burst');
         score.textContent = ++popped; if (popped <= 10) say(String(popped)); setTimeout(() => b.remove(), 250);
       });
@@ -1864,6 +1877,7 @@ function recordScreen() {
       ['Praise', PRAISE],
       ['Letters', Array.from({ length: 26 }, (_, i) => String.fromCharCode(65 + i))],
       ['Animals', ANIMALS.map(a => a.w)],
+      ['Reading sounds (say the sound, not the letter name)', Object.keys(READ_SOUNDS).map(SK)],
       ['Prayers', PRAYERS.map(p => p.text)],
     ];
     const list = el('div', 'plist');
@@ -1873,7 +1887,8 @@ function recordScreen() {
   }, 'grown');
 }
 function recRow(phrase) {
-  const row = el('div', 'rrow'), label = el('span', 'rlab', phrase.length > 40 ? phrase.slice(0, 38) + '…' : phrase);
+  const shown = phrase.startsWith('sound|') ? READ_SOUND_HINT[phrase.slice(6)] : phrase;     // reading sounds show a word to copy from
+  const row = el('div', 'rrow'), label = el('span', 'rlab', shown.length > 40 ? shown.slice(0, 38) + '…' : shown);
   const play = button('rsm', '▶', () => say(phrase)), rec = button('rsm rec', '●', null), del = button('rsm', '✕', async () => { await delRec(phrase); sync(); });
   const sync = () => { const has = recs.has(phrase); row.classList.toggle('has', has); del.style.visibility = has ? 'visible' : 'hidden'; };
   let mr, chunks, active = false;

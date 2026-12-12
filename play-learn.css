@@ -1,0 +1,111 @@
+/* Pop It, Do as I do, Read with Hettie (play-learn.js).
+   Built on the existing pieces: .grid.big/.tile menus, .qpill, .starrow, .bignum, .card/.choice surfaces, .rbtn nav,
+   the corner .host and the slow .playnow glow. Only what those don't cover lives here. Palette: foxlings.css. */
+
+/* ---------- Pop It: the board is an indigo panel card (brand §7), domes are glossy balloons in the brand hues ---------- */
+.popstage { flex: 1; min-height: 0; align-content: center; padding-bottom: 150px; }
+.popit { --cols: 4; --rows: 3; display: grid; grid-template-columns: repeat(var(--cols), 1fr); gap: clamp(10px, 1.6vw, 16px); flex: none;
+  width: min(100%, 620px, max(calc(var(--cols) * 96px), calc((100vh - 330px) * var(--cols) / var(--rows)))); padding: clamp(14px, 2.4vw, 22px);
+  background: var(--panel); border: 2px solid var(--line); border-radius: 40px; box-shadow: 0 7px 0 rgba(10, 5, 30, .4);
+  transition: transform .45s ease-in-out; }
+.popit.flip { transform: rotateY(180deg) scale(.92); }
+/* the dome reuses the balloon gloss (style.css .balloon): one highlight, a soft lower shade, a darker 3D edge */
+.pop { --p: var(--orange); aspect-ratio: 1; min-width: 80px; border: 0; border-radius: 50%; padding: 0; display: grid; place-items: center; touch-action: manipulation;
+  background: radial-gradient(circle at 32% 26%, rgba(255, 255, 255, .7) 0 9%, transparent 10%), var(--p);
+  box-shadow: inset 0 -7px 0 rgba(0, 0, 0, .14), 0 7px 0 color-mix(in srgb, var(--p) 55%, #1A1240); transition: transform .12s, box-shadow .12s, filter .12s; }
+.pop:active { transform: none; }
+.pop.down { transform: translateY(5px) scale(.9); filter: brightness(.82);
+  background: radial-gradient(circle at 50% 64%, rgba(255, 255, 255, .28) 0 16%, transparent 34%), var(--p);
+  box-shadow: inset 0 8px 10px rgba(0, 0, 0, .3), 0 1px 0 color-mix(in srgb, var(--p) 55%, #1A1240); }
+.popl { font-family: "Andika", "Fredoka", sans-serif; font-weight: 700; color: var(--ink); line-height: 1; font-size: clamp(2rem, 5.5vw, 3rem); pointer-events: none; }
+.bignum.popcount { font-size: clamp(3.4rem, min(14vw, 9vh), 7rem); flex: none; }
+.popswatch { display: inline-block; width: 1em; height: 1em; border-radius: 50%; vertical-align: -.12em; margin-right: .3em; box-shadow: inset 0 -3px 0 rgba(0, 0, 0, .15); }
+.wantpill .wantl { margin-left: .3em; }
+
+/* ---------- Do as I do ---------- */
+.actpill { max-width: calc(100% - 32px); text-align: center; }
+.actpill .aw { display: inline-block; margin: 0 .14em; }
+.actpill.speaking { background: #fff; color: var(--ink); }           /* the words light one by one instead of the whole pill */
+.actpill.speaking .aw { animation: wordpop 2.4s ease-in-out; }
+.actpill .aw:nth-child(2) { animation-delay: .25s; } .actpill .aw:nth-child(3) { animation-delay: .5s; } .actpill .aw:nth-child(4) { animation-delay: .75s; }
+@keyframes wordpop { 0%, 100% { color: var(--ink); } 15%, 35% { color: var(--orange); } }
+.actstage { position: relative; flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; }
+.actkit { height: min(100%, 52vh); max-height: 520px; aspect-ratio: 276 / 284; }
+.yourturn { position: absolute; top: 4%; right: 6%; background: var(--yellow); color: var(--ink); font-weight: 700; border-radius: 999px; padding: 8px 22px;
+  font-size: clamp(1.3rem, 4vw, 2rem); transform: scale(0); transition: transform .3s cubic-bezier(.3, 1.6, .5, 1); box-shadow: 0 7px 0 #C99C00; }
+.yourturn.show { transform: scale(1); }
+.beats { position: absolute; bottom: 4%; left: 50%; transform: translateX(-50%); display: flex; gap: 14px; opacity: 0; transition: opacity .3s; }
+.beats.show { opacity: 1; }
+.beats span { width: 26px; height: 26px; border-radius: 50%; background: rgba(255, 255, 255, .2); transition: background .15s, transform .15s; }
+.beats span.on { background: var(--yellow); transform: scale(1.25); }
+.actstage + .nav { padding: 4px 0 16px; }
+
+/* ---------- Read with Hettie ---------- */
+.readmenu { flex: 1; overflow-y: auto; padding-bottom: 150px; }
+.readhead { margin: 10px 22px 0; font-size: clamp(1.3rem, 3.6vw, 1.8rem); font-weight: 600; color: #fff; }
+.grid.readgrid { flex: none; overflow: visible; padding: 12px 22px 8px; grid-template-columns: repeat(auto-fill, minmax(min(200px, 38vw), 1fr)); }
+.readgrid .tile { min-height: 150px; }
+.rwtile { font-family: "Andika", sans-serif; font-weight: 700; font-size: clamp(3rem, 9vw, 4.4rem); color: #fff; line-height: 1.1; }
+.readview { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; gap: clamp(10px, 3vw, 40px); padding: 0 18px; }
+.teachbox { position: relative; display: flex; flex-direction: column; align-items: center; flex: none; width: clamp(150px, 26vw, 280px); }
+.teacher { width: 100%; }
+.rbubble { position: relative; background: #fff; color: var(--ink); border-radius: 24px; padding: 10px 16px; font-weight: 600; font-size: clamp(1rem, 2.6vw, 1.35rem);
+  line-height: 1.25; text-align: center; opacity: 0; transition: opacity .25s; margin-bottom: 10px; min-height: 2.6em; box-shadow: 0 7px 0 rgba(10, 5, 30, .4); }
+.rbubble.show { opacity: 1; }
+.rbubble::after { content: ""; position: absolute; bottom: -12px; left: 50%; transform: translateX(-50%); border: 12px solid transparent; border-top-color: #fff; border-bottom: 0; }
+/* the lesson board is a white .card surface with the board radius (.traceboard / .pboard) */
+.rboard { display: flex; flex-direction: column; align-items: center; gap: clamp(10px, 2vh, 20px); background: #fff; border-radius: 40px; min-width: 0;
+  padding: clamp(16px, 3vw, 30px); box-shadow: 0 7px 0 rgba(10, 5, 30, .4); width: min(100%, 560px); }
+.rletters { display: flex; gap: clamp(8px, 1.6vw, 16px); transition: gap .4s; max-width: 100%; }
+.rletters.joined { gap: 2px; }
+.rtile { position: relative; border: 0; border-radius: 28px; background: var(--cream); min-width: clamp(72px, 14vw, 130px); padding: 6px 10px 24px;
+  box-shadow: 0 6px 0 rgba(26, 18, 64, .15); display: flex; flex-direction: column; align-items: center; transition: background .2s, box-shadow .2s, transform .2s; }
+.rtile .rg { font-family: "Andika", sans-serif; font-weight: 700; font-size: clamp(3.2rem, 11vw, 6rem); line-height: 1.1; color: var(--ink); }
+.rtile .rsnd { position: absolute; bottom: 4px; opacity: 0; transition: opacity .2s; }
+.rtile .rsnd .ico { width: 22px; height: 22px; fill: var(--violet); color: var(--violet); }
+.rtile.lit { background: #FFF3C4; } .rtile.lit .rsnd { opacity: 1; }
+.rtile.hint:not(.lit) { animation: glow 1.6s ease-in-out 3; }
+.rtile.sweep { background: var(--yellow); transform: translateY(-6px); box-shadow: 0 10px 0 #C99C00; }
+.joined .rtile { box-shadow: none; border-radius: 14px; }
+/* "say it fast" slider: an orange action button track (brand: Fox Orange primary), 80 px tall */
+.rarrow { position: relative; width: min(100%, 420px); height: 80px; border: 0; border-radius: 999px; background: var(--cream); display: flex; align-items: center; justify-content: flex-end;
+  padding: 0 16px; opacity: .5; transition: opacity .3s; box-shadow: inset 0 4px 0 rgba(26, 18, 64, .08); }
+.rarrow .ico { width: 42px; height: 42px; fill: var(--orange); color: var(--orange); }
+.rarrow .rdot { position: absolute; left: 10px; width: 60px; height: 60px; border-radius: 50%; background: var(--orange); box-shadow: 0 5px 0 #C24A05; }
+.rarrow.ready { opacity: 1; animation: glow 1.6s ease-in-out 3; }
+.rarrow.slide .rdot { left: calc(100% - 70px); transition: left 2.6s linear; }
+.rpicbox { width: 0; height: 0; opacity: 0; transition: opacity .4s; }
+.rpicbox.show { width: clamp(140px, min(24vw, 24vh), 230px); height: clamp(140px, min(24vw, 24vh), 230px); opacity: 1; }
+.rpicbox .readpic, .rfindpic .readpic { width: 100%; height: 100%; }
+.readpic .art { width: 100%; height: 100%; object-fit: contain; }
+.rnext.ready { animation: glow 1.6s ease-in-out 3; }
+/* Find it: the listen button sits on a white card, then the 3D picture appears there as the reward */
+.rfindpic { align-self: center; flex: none; width: clamp(140px, min(26vw, 24vh), 240px); height: clamp(140px, min(26vw, 24vh), 240px); background: #fff; border-radius: 40px;
+  padding: 10px; display: grid; place-items: center; box-shadow: 0 7px 0 rgba(10, 5, 30, .4); }
+.rfindear { width: 60%; height: 60%; border: 0; border-radius: 50%; background: var(--yellow); display: grid; place-items: center; box-shadow: 0 7px 0 #C99C00; }
+.rfindear .ico { width: 55%; height: 55%; fill: var(--ink); color: var(--ink); }
+.choice.rword { font-family: "Andika", sans-serif; font-weight: 700; font-size: clamp(2.6rem, 8vw, 4rem); color: var(--ink); aspect-ratio: auto;
+  width: clamp(130px, 28vw, 230px); height: clamp(90px, 14vh, 150px); }
+.rfindpic ~ .stage.choices { flex: none; padding-bottom: 150px; }
+
+@media (max-width: 700px) {
+  .readview { flex-direction: column; gap: 6px; padding: 0 12px; }
+  .teachbox { flex-direction: row; width: 100%; max-width: 420px; min-width: 0; align-items: flex-end; gap: 8px; }
+  .teacher { width: 100px; flex: none; order: -1; }
+  .rbubble { flex: 1; min-width: 0; margin: 0 0 16px; }
+  .rbubble::after { left: -10px; bottom: 14px; transform: none; border: 12px solid transparent; border-right-color: #fff; border-left: 0; }
+  .rboard { width: 100%; padding: 14px 10px; }
+  .rtile { min-width: 0; flex: 1 1 0; max-width: 110px; padding: 4px 6px 22px; }
+}
+@media (max-width: 520px) {
+  .grid.readgrid { grid-template-columns: 1fr 1fr; gap: 12px; padding: 10px 14px; } .readgrid .tile { min-height: 120px; }
+  .rfindpic ~ .stage.choices { padding-left: 120px; padding-right: 8px; gap: 10px; } .choice.rword { width: 118px; }
+  .popstage { padding: 6px 10px 150px; }
+}
+@media (prefers-reduced-motion: reduce) { .popit.flip { transform: none; } .rarrow.slide .rdot { transition: none; } }
+/* lesson order: only the next letter is live, the ones after it wait (dimmed, not hidden) */
+.rtile.wait { opacity: .45; }
+.rtile.two .rg { letter-spacing: -.02em; }
+.rtile.two::after { content: ""; position: absolute; left: 22%; right: 22%; bottom: 20px; height: 4px; border-radius: 4px; background: var(--violet); opacity: .5; }
+.readnote { margin: 6px 22px 0; padding: 10px 16px; border-radius: 16px; background: var(--panel); border: 2px solid var(--line); color: #fff;
+  font-family: "Nunito", "Fredoka", sans-serif; font-size: 1rem; line-height: 1.35; }

@@ -4,9 +4,9 @@ const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..');
 const read = f => fs.readFileSync(path.join(ROOT, f), 'utf8');
 const D = new Function(read('data.js') + '; return { ANIMALS, SKY_ITEMS, PLANETS, COLOR_ITEMS, SHAPE_ITEMS, WORD_SETS, LETTERS, COUNT_THINGS, BIG_SMALL, INSTRUMENTS, FAITH_ABC, NOAH, PRAYERS, STORIES, STICKERS, LINES, PRAISE, FEELINGS, SONG, NUM_WORDS };')();
-const app = read('app.js'), css = read('style.css') + read('foxlings.css');
+const app = read('app.js') + read('play-learn.js'), css = read('style.css') + read('foxlings.css');
 
-const files = new Set(['index.html', 'style.css', 'foxlings.css', 'data.js', 'app.js', 'manifest.webmanifest']);
+const files = new Set(['index.html', 'style.css', 'foxlings.css', 'data.js', 'app.js', 'manifest.webmanifest', 'play-learn.js', 'play-learn.css']);
 // 3D cast (loaded on demand by buddy3d in app.js)
 ['chars3d/kit3d.js', 'chars3d/cast.js', 'chars3d/things.js', 'vendor/three.module.min.js'].forEach(f => files.add(f));
 // My Body photos (bodyPhoto in app.js), only those that exist
@@ -18,6 +18,7 @@ for (const m of css.matchAll(/url\("([^"]+)"\)/g)) files.add(m[1]);
 // cast: C('name') in app.js, plus feelings faces
 for (const m of app.matchAll(/C\('([a-z-]+)'\)/g)) files.add(`brand/kit/buddies/${m[1]}.svg`);
 for (const m of app.matchAll(/(?:host\(|hostName: |buddy3d\()'([a-z-]+)'/g)) files.add(`brand/kit/buddies/${m[1]}.svg`);   // hosts named by string
+['cat', 'dog', 'pig', 'sun', 'bee', 'moon', 'fish', 'duck', 'frog'].forEach(i => files.add(`brand/kit/items/${i}.svg`));   // Read with Hettie fallbacks
 D.FEELINGS.forEach(f => files.add(`brand/kit/buddies/${f.id === 'happy' ? 'dovey' : 'dovey-' + f.id}.svg`));
 // items: I('name') in app.js and every i/icon in the data
 for (const m of app.matchAll(/I\('([a-z-]+)'\)/g)) files.add(`brand/kit/items/${m[1]}.svg`);

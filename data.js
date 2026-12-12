@@ -206,3 +206,72 @@ const PRAISE = ['Great job!', 'Yay!', 'Wonderful!', 'You did it!', 'Hooray!'];
 // Kit's Sticker Book: one sticker per finished activity (collect only, never lose).
 const STICKERS = ['star', 'heart-item', 'rainbow', 'sun', 'moon', 'flower', 'balloon', 'apple', 'rocket', 'saturn', 'earth', 'bee',
   'duck', 'lion', 'cow', 'fish', 'boat', 'candle', 'strawberry', 'bell', 'drum', 'cloud', 'train', 'owl'];
+
+// ---------------- NEW: Pop It, Do as I do, Read with Hettie (screens in play-learn.js) ----------------
+// Pop It: rows use these COLOR_ITEMS words, top to bottom.
+const POP_ROWS = ['red', 'orange', 'yellow', 'green', 'blue', 'purple'];
+// Pop It letters: the first phonics set (s a t p i n, then m d), sound first: "Find S! S says sss."
+const POP_LETTERS = ['S', 'A', 'T', 'P', 'I', 'N', 'M', 'D'];
+const popAsk = L => { const p = PHONICS[L.charCodeAt(0) - 65]; return `Find ${L}! ${L} says ${p.s}.`; };
+const popAskVoice = (L, name) => { const p = PHONICS[L.charCodeAt(0) - 65]; return `Find ${name}! ${name} says ${p.v || p.s}.`; };
+
+// Do as I do: Kit acts each phrase out in 3D, says it, then the child copies. p = praise that names the action.
+// act = a looping action in chars3d/kit3d.js (Character.act), mood = a mood (wave, dance, sleep), part = show(part).
+// Safe to do with a tablet nearby: no fast spinning and no jumping.
+const ACTIONS = [
+  { t: 'Clap your hands!', act: 'clap', p: 'Great clapping!' },
+  { t: 'Stomp your feet!', act: 'stomp', p: 'Super stomping!' },
+  { t: 'March, march, march!', act: 'march', p: 'Great marching!' },
+  { t: 'Wave hello!', mood: 'wave', p: 'Hello to you too!' },
+  { t: 'Turn around slowly!', act: 'turn', p: 'Lovely turning!' },
+  { t: 'Reach for the sky!', act: 'reach', p: 'So tall!' },
+  { t: 'Nod your head!', act: 'nod', p: 'Great nodding!' },
+  { t: 'Shake your head!', act: 'shake', p: 'Great shaking!' },
+  { t: 'Flap like a bird!', act: 'flap', p: 'You can fly!' },
+  { t: 'Hug yourself tight!', act: 'hug', p: 'What a big hug!' },
+  { t: 'Touch your nose!', part: 'nose', p: 'You found your nose!' },
+  { t: "Let's dance!", mood: 'dance', p: 'Great dancing!' },
+];
+const ACTION_SET = 4;                                     // actions per round, then the calm cool-down below
+const ACTION_REST = { t: 'Shh! Now lie down and rest.', mood: 'sleep' };
+
+// Read with Hettie: decodable words. g = the letter tiles, one sound each (sh, ck, oo, ee: two letters, one sound).
+// m = the 3D model shown once the word is read (chars3d: an animal/thing key, or cast:<name>).
+// Teaching order follows Letters and Sounds: s a t p i n first, then other single letters, then digraphs, then clusters.
+// IMPORTANT: a text-to-speech voice cannot say a lone phonics sound reliably (it reads "ah" as the "a" in "car", adds
+// "uh" to b/d/g/t). The right source is a person: Grown-ups > My voice > "Reading sounds" records each one, and the
+// lesson plays those recordings. READ_VOICE is only the stand-in the computer voice reads until a sound is recorded.
+const READ_SOUNDS = { a: 'a', b: 'b', c: 'c', d: 'd', e: 'e', f: 'f', g: 'g', h: 'h', i: 'i', m: 'm', n: 'n', o: 'o',
+  p: 'p', r: 'r', s: 's', t: 't', u: 'u', v: 'v', sh: 'sh', ck: 'ck', oo: 'oo', ee: 'ee' };
+const READ_VOICE = { a: 'ah', b: 'buh', c: 'kuh', d: 'duh', e: 'eh', f: 'fff', g: 'guh', h: 'huh', i: 'ih', m: 'mmm', n: 'nnn', o: 'o',
+  p: 'pə', r: 'rrr', s: 'sss', t: 'tuh', u: 'uh', v: 'vvv', sh: 'shh', ck: 'kuh', oo: 'ooo', ee: 'eee' };
+// what a grown-up should say when recording each sound (a word to copy the sound from)
+const READ_SOUND_HINT = { a: 'a as in ant', b: 'b as in bat', c: 'c as in cat', d: 'd as in dog', e: 'e as in egg', f: 'f as in fish',
+  g: 'g as in goat', h: 'h as in hat', i: 'i as in insect', m: 'm as in moon', n: 'n as in net', o: 'o as in octopus',
+  p: 'p as in pig', r: 'r as in rabbit', s: 's as in sun', t: 't as in tap', u: 'u as in up', v: 'v as in van',
+  sh: 'sh as in ship', ck: 'ck as in duck', oo: 'oo as in moon', ee: 'ee as in bee' };
+const READ_LEVELS = [[1, 'First words'], [2, 'More words'], [3, 'Two letters, one sound'], [4, 'Big reader words']];
+const READ_WORDS = [
+  { w: 'cat', g: ['c', 'a', 't'], m: 'cat', lvl: 1 }, { w: 'pig', g: ['p', 'i', 'g'], m: 'pig', lvl: 1 },
+  { w: 'sun', g: ['s', 'u', 'n'], m: 'sun', lvl: 1 }, { w: 'dog', g: ['d', 'o', 'g'], m: 'dog', lvl: 1 },
+  { w: 'hen', g: ['h', 'e', 'n'], m: 'cast:hettie', lvl: 2 }, { w: 'van', g: ['v', 'a', 'n'], m: 'van', lvl: 2 },
+  { w: 'fish', g: ['f', 'i', 'sh'], m: 'fish', lvl: 3 }, { w: 'duck', g: ['d', 'u', 'ck'], m: 'duck', lvl: 3 },
+  { w: 'bee', g: ['b', 'ee'], m: 'bee', lvl: 3 }, { w: 'moon', g: ['m', 'oo', 'n'], m: 'moon', lvl: 3 },
+  { w: 'nest', g: ['n', 'e', 's', 't'], m: 'nest', lvl: 4 }, { w: 'frog', g: ['f', 'r', 'o', 'g'], m: 'frog', lvl: 4 },
+];
+// the key say() uses for one sound / one word, in Hettie's own voice (so no other cast member answers for her)
+const HK = t => 'hettie|' + t;
+const SK = g => 'sound|' + g;
+const READ_LINES = w => ({
+  proud: [`You read ${w.w}! I'm so proud of you!`, `Yes! It says ${w.w}!`],
+  yes: `Yes! That says ${w.w}!`, look: `That says ${w.w}. Listen again.` });
+
+Object.assign(LINES, {
+  popCount: 'Pop the bubbles and count with me!', popTen: 'Ten! You counted to ten!', popFlip: "Let's flip it over!",
+  popColors: 'Pop the colors I say!', popLetters: 'Pop the sound I say!', popPick: 'Pick a pop it game!',
+  doAsIDo: 'Watch me, then you try!', yourTurn: 'Your turn!', restDone: 'Night night. Great moving today!',
+  readHello: "Hello, sweetheart! Let's read together.", readTap: 'Tap each letter. Listen to its sound.',
+  readFast: "Now let's blend the sounds!", readSayIt: 'What word is it?', readFind: "Let's find the words you read!",
+  readTwo: 'Two letters, one sound!', readListen: 'Listen. Which word is it?',
+  readAll: "You're a reader! Well done.", readPick: 'Pick a word to read with me.', readFirst: "Let's read three words first!",
+});
